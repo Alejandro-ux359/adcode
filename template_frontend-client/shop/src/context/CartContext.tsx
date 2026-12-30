@@ -65,7 +65,10 @@ function cartReducer(state: CartState, action: CartAction): CartState {
       return { ...state, currency: action.payload };
 
     case "cart/ADD_ITEM": {
-      const { product, variant, attributes = [], quantity = 1 } = action.payload;
+      const { product, quantity = 1 } = action.payload;
+      // Desde la tarjeta no llega variante: se usa la primera para no duplicar líneas.
+      const variant = action.payload.variant ?? product.variants?.[0];
+      const attributes = action.payload.attributes ?? variant?.attributes ?? [];
       const variantId = variant?.id;
       const key = `${product.id}|${variantId ?? ""}`;
       const existing = state.items.find((i) => cartItemKey(i) === key);

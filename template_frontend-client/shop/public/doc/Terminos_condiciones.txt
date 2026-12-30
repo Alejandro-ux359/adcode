@@ -1,0 +1,279 @@
+# TÉRMINOS Y CONDICIONES DE USO DE ADCode CMS
+
+**Última actualización:** 30 de diciembre de 2026  
+**Proveedor del servicio:** ADCode  
+**País de referencia:** República de Cuba
+
+## 1. Identificación y objeto
+
+ADCode es el desarrollador y proveedor de una solución tecnológica destinada a la creación, configuración y administración de catálogos comerciales en Internet.
+
+ADCode CMS es un sistema de gestión de contenidos desarrollado por ADCode, que permite a los propietarios de negocios disponer de un espacio digital propio para presentar sus productos, servicios, información comercial y medios de contacto.
+
+Mediante la contratación del servicio, el cliente obtiene acceso al CMS, a las plantillas disponibles y al alojamiento correspondiente, de acuerdo con las condiciones del servicio contratado.
+
+Estos términos regulan la relación entre ADCode y las personas naturales o jurídicas que contraten o utilicen sus servicios.
+
+## 2. Naturaleza del servicio
+
+ADCode proporciona una herramienta tecnológica para la publicación y administración de catálogos digitales.
+
+El servicio puede incluir:
+
+- Acceso al CMS desarrollado por ADCode.
+- Utilización de las plantillas disponibles.
+- Alojamiento del sitio web.
+- Dirección o dominio de acceso asignado.
+- Herramientas para administrar productos, categorías, imágenes, precios y descripciones.
+- Funcionalidad de carrito para seleccionar productos individualmente o en conjunto.
+- Opciones para contactar directamente al negocio mediante WhatsApp u otros canales externos.
+- Actualizaciones y mejoras técnicas del sistema, según el servicio contratado.
+
+ADCode no actúa como vendedor, distribuidor, intermediario comercial, representante ni agente de los negocios que utilizan la plataforma.
+
+El CMS no procesa ni formaliza compraventas entre los propietarios de los catálogos y sus visitantes.
+
+## 3. Contratación del servicio
+
+La contratación se realiza mediante contacto directo entre el interesado y ADCode.
+
+Una vez acordadas las condiciones económicas y efectuado el pago correspondiente, ADCode proporciona:
+
+1. La dirección de acceso al CMS.
+2. Las instrucciones técnicas necesarias para comenzar a utilizarlo.
+3. La información correspondiente al alojamiento contratado.
+
+El cliente establece sus propias credenciales de acceso durante el proceso de configuración de su cuenta.
+
+El acceso se considera habilitado cuando ADCode proporciona los datos necesarios para utilizar el servicio.
+
+## 4. Cuentas y credenciales
+
+Cada cliente es responsable de crear, mantener y proteger sus credenciales de acceso.
+
+El usuario se compromete a:
+
+- Utilizar contraseñas seguras.
+- No compartir sus credenciales con personas no autorizadas.
+- Mantener actualizada su información de contacto.
+- Notificar a ADCode cualquier acceso no autorizado del que tenga conocimiento.
+- Responder por las actividades realizadas mediante su cuenta, sin perjuicio de los supuestos de responsabilidad que correspondan a ADCode.
+
+ADCode no solicita las contraseñas personales del cliente como requisito para contratar el alojamiento.
+
+El cliente debe utilizar las herramientas de recuperación de acceso disponibles, cuando existan, o contactar con el soporte técnico para recibir asistencia.
+
+## 5. Propiedad intelectual
+
+El CMS, su código fuente, estructura, arquitectura, diseño, componentes originales, funcionalidades, documentación técnica y plantillas desarrolladas por ADCode constituyen propiedad intelectual protegida por la legislación aplicable.
+
+ADCode conserva los derechos que legalmente le correspondan sobre estos elementos.
+
+La contratación del servicio no supone la venta, transferencia ni cesión de la propiedad del CMS o de sus plantillas.
+
+El cliente recibe una autorización limitada, no exclusiva, no transferible y condicionada al cumplimiento de estos términos para utilizar el sistema durante la vigencia del servicio contratado.
+
+Queda prohibido:
+
+- Copiar o distribuir el código fuente sin autorización.
+- Revender o sublicenciar el CMS.
+- Comercializar las plantillas como productos propios.
+- Eliminar o alterar avisos de propiedad intelectual cuando su conservación sea exigible.
+- Realizar ingeniería inversa con fines de apropiación, explotación o distribución no autorizada.
+- Utilizar el sistema para desarrollar o distribuir copias no autorizadas.
+- Facilitar el acceso al software a terceros para su explotación comercial independiente sin autorización de ADCode.
+
+Estas restricciones no afectan a los derechos que la legislación reconozca a los usuarios ni a las licencias de componentes de terceros que puedan formar parte del sistema.
+
+## 6. Contenido publicado por los clientes
+
+El cliente conserva la responsabilidad sobre los contenidos que incorpora a su sitio web.
+
+Esto incluye:
+
+- Productos y servicios.
+- Fotografías e imágenes.
+- Logotipos y elementos gráficos.
+- Precios y promociones.
+- Descripciones comerciales.
+- Información de contacto.
+- Textos y cualquier otro material publicado.
+
+El cliente declara que dispone de los derechos, autorizaciones o permisos necesarios para utilizar y publicar dichos contenidos.
+
+Asimismo, se compromete a no publicar contenido ilícito, engañoso, fraudulento, discriminatorio o que infrinja derechos de terceros.
+
+ADCode no verifica individualmente la exactitud, legalidad, disponibilidad ni calidad de cada producto o servicio publicado.
+
+## 7. Responsabilidad comercial
+
+Los propietarios de los negocios son los únicos responsables de las actividades comerciales que realizan mediante sus catálogos.
+
+ADCode no participa en:
+
+- La negociación entre compradores y vendedores.
+- La confirmación de pedidos.
+- La aceptación de ofertas.
+- La fijación de precios.
+- La recepción de pagos por productos.
+- La facturación de las ventas.
+- La preparación y entrega de mercancías.
+- Las devoluciones y reembolsos comerciales.
+- Las garantías de productos o servicios.
+- La atención de reclamaciones de compradores.
+
+Cuando un visitante utiliza el carrito y selecciona la opción de contacto mediante WhatsApp u otro canal externo, la comunicación se establece directamente con el negocio correspondiente.
+
+La selección de productos en el carrito no constituye, por sí misma, una compraventa formalizada a través de ADCode CMS.
+
+El propietario del negocio debe cumplir las disposiciones legales aplicables a su actividad comercial y atender directamente las obligaciones que contraiga con sus compradores.
+
+## 8. Servicios de terceros
+
+El CMS puede incorporar enlaces, botones o integraciones que permitan acceder a servicios externos, como WhatsApp u otros canales de comunicación.
+
+Estos servicios son proporcionados y administrados por sus respectivos titulares.
+
+ADCode no controla sus políticas, disponibilidad, funcionamiento, condiciones de uso ni tratamiento de datos personales.
+
+El usuario que accede a dichos servicios queda sujeto a las condiciones establecidas por sus respectivos proveedores.
+
+## 9. Alojamiento y disponibilidad
+
+ADCode proporciona alojamiento para el funcionamiento de los sitios web contratados.
+
+Se realizarán esfuerzos razonables para mantener la disponibilidad y el correcto funcionamiento de la infraestructura.
+
+Sin embargo, pueden producirse interrupciones derivadas de:
+
+- Mantenimiento técnico.
+- Actualizaciones del sistema.
+- Fallos de infraestructura.
+- Problemas de conectividad.
+- Incidencias de proveedores externos.
+- Ataques informáticos.
+- Situaciones de fuerza mayor.
+
+ADCode procurará informar sobre interrupciones programadas cuando sea posible.
+
+No se garantiza una disponibilidad ininterrumpida del servicio salvo que exista un compromiso específico por escrito.
+
+## 10. Actualizaciones y mantenimiento
+
+ADCode podrá realizar modificaciones, correcciones, mejoras y actualizaciones en el CMS y sus plantillas para garantizar su evolución técnica y seguridad.
+
+Estas modificaciones podrán incluir cambios en funcionalidades, interfaces, componentes o requisitos técnicos.
+
+ADCode procurará mantener la compatibilidad y continuidad del servicio, sin que ello implique la obligación de conservar indefinidamente todas las versiones anteriores.
+
+## 11. Obligaciones del cliente
+
+El cliente se compromete a:
+
+1. Utilizar el CMS conforme a su finalidad.
+2. Proporcionar información veraz.
+3. Mantener actualizadas sus credenciales.
+4. Publicar contenido legal y legítimo.
+5. Respetar los derechos de propiedad intelectual.
+6. No utilizar el alojamiento para distribuir malware, realizar ataques informáticos o desarrollar actividades fraudulentas.
+7. No intentar comprometer la seguridad o estabilidad de la infraestructura.
+8. Cumplir las obligaciones comerciales, fiscales y administrativas correspondientes a su actividad.
+9. Mantener una relación directa y transparente con sus compradores.
+10. Cumplir las disposiciones aplicables en materia de protección de datos personales.
+
+## 12. Precio, pagos y renovación
+
+El servicio de alojamiento se contrata conforme a los precios, períodos y condiciones comunicados por ADCode al cliente.
+
+El cliente debe realizar los pagos correspondientes para mantener activo el servicio.
+
+Las condiciones de renovación, modificaciones de precios y modalidades de pago serán comunicadas previamente.
+
+Los servicios adicionales que no estén incluidos en el plan contratado podrán tener un coste independiente.
+
+El pago del alojamiento no supone la adquisición de la propiedad intelectual del CMS ni de sus plantillas.
+
+## 13. Suspensión del servicio
+
+ADCode podrá suspender temporalmente el acceso al alojamiento o al CMS cuando:
+
+- Exista un incumplimiento de las condiciones contratadas.
+- Se produzca una falta de pago.
+- Se detecte una actividad que comprometa la seguridad de la infraestructura.
+- El contenido publicado infrinja la legislación aplicable.
+- Exista una solicitud u orden de autoridad competente.
+- Se utilice el servicio para actividades fraudulentas o ilícitas.
+
+Cuando las circunstancias lo permitan, ADCode comunicará previamente la suspensión y las medidas necesarias para solucionar el incumplimiento.
+
+La suspensión no implica automáticamente la eliminación de los contenidos almacenados.
+
+## 14. Cancelación del servicio
+
+El cliente puede solicitar la cancelación del servicio mediante los canales de contacto de ADCode.
+
+La cancelación implica la finalización del alojamiento y del acceso al CMS conforme al período y las condiciones contratadas.
+
+Una vez finalizado el servicio, ADCode podrá desactivar el sitio web y, transcurrido el período de conservación aplicable, eliminar los datos asociados.
+
+El cliente es responsable de solicitar y conservar copias de su contenido antes de la finalización del servicio.
+
+Las condiciones de devolución de pagos, cuando procedan, se determinarán conforme a lo acordado en la contratación y a la legislación aplicable.
+
+## 15. Limitación de responsabilidad
+
+ADCode proporciona una herramienta tecnológica y un servicio de alojamiento.
+
+En consecuencia, no será responsable de las obligaciones comerciales asumidas directamente por los negocios frente a sus compradores.
+
+Tampoco garantiza:
+
+- Un volumen determinado de visitas.
+- Un número específico de ventas.
+- Resultados comerciales o económicos.
+- La posición de los sitios web en buscadores.
+- La disponibilidad permanente de servicios externos.
+- La exactitud de los contenidos publicados por los clientes.
+
+Esta limitación no excluye las responsabilidades que legalmente correspondan a ADCode por sus propios actos, incumplimientos o negligencia, ni los derechos irrenunciables reconocidos por la legislación aplicable.
+
+## 16. Seguridad
+
+ADCode adoptará medidas técnicas y organizativas razonables para proteger la infraestructura y los servicios que administra.
+
+No obstante, ningún sistema conectado a Internet está completamente exento de riesgos.
+
+El cliente también debe contribuir a la seguridad mediante el uso responsable de sus credenciales, dispositivos y contenidos.
+
+## 17. Modificaciones de los términos
+
+ADCode podrá actualizar estos términos para reflejar cambios tecnológicos, comerciales o legales.
+
+Las modificaciones serán publicadas por los canales correspondientes y entrarán en vigor en la fecha indicada.
+
+Cuando los cambios afecten sustancialmente las condiciones del servicio, se procurará informar a los clientes.
+
+## 18. Legislación aplicable
+
+Estos términos se interpretarán conforme a la legislación vigente de la República de Cuba, incluyendo las disposiciones aplicables en materia de:
+
+- Protección de datos personales.
+- Derecho de autor y programas informáticos.
+- Contratación de servicios.
+- Comercio y actividad económica.
+- Obligaciones y responsabilidades civiles.
+
+En particular, se tendrán en cuenta la Ley 149/2022, de Protección de Datos Personales; la Ley 154/2022, de los Derechos del Autor y del Artista Intérprete; y las demás disposiciones que resulten aplicables.
+
+## 19. Contacto
+
+Para consultas, solicitudes de soporte, reclamaciones relacionadas con el servicio o cuestiones sobre estos términos, el cliente puede contactar con ADCode mediante:
+
+**Correo electrónico:** [CORREO OFICIAL]  
+**Teléfono:** [NÚMERO DE CONTACTO]  
+**Sitio web:** [DOMINIO OFICIAL]
+
+---
+
+**ADCode**  
+Desarrollo de software y soluciones tecnológicas.

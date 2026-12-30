@@ -1,0 +1,241 @@
+# POLÍTICA DE PRIVACIDAD DE ADCode CMS
+
+**Última actualización:** 30 de diciembre de 2026  
+**Responsable del servicio:** ADCode  
+**País de referencia:** República de Cuba
+
+## 1. Introducción
+
+En ADCode respetamos la privacidad de nuestros clientes y usuarios.
+
+La presente Política de Privacidad explica cómo se recopila, utiliza, almacena y protege la información personal relacionada con la contratación y utilización de ADCode CMS.
+
+ADCode desarrolla y proporciona una plataforma tecnológica para la creación y administración de catálogos comerciales digitales.
+
+Nuestro principio es recopilar únicamente la información necesaria para proporcionar el servicio contratado, gestionar el soporte técnico y mantener el funcionamiento de la plataforma.
+
+Esta política se establece tomando como referencia la Ley 149/2022, de Protección de Datos Personales de la República de Cuba, y las demás disposiciones aplicables.
+
+## 2. Información que recopilamos
+
+ADCode aplica un principio de recopilación mínima de información.
+
+### 2.1. Datos de contacto de los clientes
+
+Para gestionar la contratación y prestación del servicio, ADCode puede recopilar:
+
+- Dirección de correo electrónico.
+- Número de teléfono.
+
+Estos datos se utilizan para:
+
+- Contactar con el propietario del negocio.
+- Coordinar la contratación del alojamiento.
+- Proporcionar información sobre el servicio.
+- Atender solicitudes de soporte técnico.
+- Comunicar incidencias, actualizaciones y avisos importantes.
+
+### 2.2. Credenciales de acceso
+
+El cliente establece sus propias credenciales para acceder al CMS.
+
+ADCode proporciona la dirección de acceso y las instrucciones técnicas necesarias para completar la configuración.
+
+Las credenciales se utilizan para autenticar al usuario y permitirle administrar su sitio web.
+
+ADCode no solicita que los clientes comuniquen sus contraseñas personales por correo electrónico, teléfono u otros canales de comunicación.
+
+### 2.3. Información publicada en las tiendas
+
+Los propietarios de los negocios pueden incorporar voluntariamente información a sus sitios web, incluyendo:
+
+- Nombre comercial.
+- Productos y servicios.
+- Fotografías e imágenes.
+- Precios.
+- Descripciones.
+- Categorías.
+- Correo electrónico comercial.
+- Número de teléfono.
+- Enlaces a WhatsApp y otros medios de contacto.
+
+Esta información es introducida y administrada por el propio cliente.
+
+ADCode proporciona la infraestructura tecnológica necesaria para alojar y mostrar los contenidos.
+
+### 2.4. Información que no solicitamos
+
+ADCode CMS no requiere para su funcionamiento ordinario:
+
+- Número de carné de identidad.
+- Número de tarjetas bancarias.
+- Contraseñas bancarias.
+- Información de cuentas bancarias.
+- Documentación personal de los compradores.
+- Información financiera de los compradores.
+
+ADCode no ofrece un sistema propio de procesamiento de pagos de las compras realizadas a los negocios alojados.
+
+## 3. Información de los compradores
+
+Los sitios web creados mediante ADCode CMS funcionan como catálogos digitales.
+
+Los visitantes pueden consultar productos, seleccionar artículos mediante el carrito y utilizar las opciones disponibles para contactar directamente con el negocio.
+
+La comunicación comercial se realiza mediante canales externos, como WhatsApp, teléfono u otros medios habilitados por el propietario.
+
+ADCode no recibe directamente los pedidos mediante un sistema propio de contratación, no procesa pagos de esas compras y no interviene en la relación comercial entre compradores y vendedores.
+
+Cuando un comprador contacta al negocio mediante WhatsApp u otro servicio externo, sus datos son tratados conforme a las condiciones de ese servicio y a las prácticas del propietario del negocio.
+
+ADCode no controla el tratamiento que el negocio realiza de la información recibida directamente de sus compradores.
+
+## 4. Finalidad del tratamiento de datos
+
+La información personal que ADCode recopila directamente se utiliza exclusivamente para finalidades relacionadas con la prestación del servicio.
+
+Estas finalidades incluyen:
+
+1. Gestionar las solicitudes de contratación.
+2. Mantener la comunicación con los clientes.
+3. Coordinar la habilitación del alojamiento.
+4. Proporcionar soporte técnico.
+5. Comunicar incidencias y actualizaciones.
+6. Atender solicitudes relacionadas con la privacidad.
+7. Proteger el funcionamiento y la seguridad de la infraestructura.
+
+ADCode no comercializa los datos personales de sus clientes ni los utiliza para enviar publicidad no solicitada.
+
+## 5. Almacenamiento de la información
+
+La información necesaria para proporcionar el servicio puede almacenarse en los sistemas utilizados por ADCode y en la infraestructura tecnológica de sus proveedores de alojamiento.
+
+Los contenidos publicados en las tiendas se conservan mientras el servicio se encuentre activo, de acuerdo con las condiciones contratadas.
+
+La información de contacto se conserva durante el tiempo necesario para gestionar la relación comercial, prestar soporte y cumplir las obligaciones legales que correspondan.
+
+Cuando finaliza la relación contractual, la información podrá eliminarse o conservarse durante el período que resulte necesario conforme a las obligaciones legales y operativas aplicables.
+
+## 6. Protección de la información
+
+ADCode adopta medidas técnicas y organizativas razonables para proteger la información que administra frente a:
+
+- Accesos no autorizados.
+- Alteración de información.
+- Pérdida de datos.
+- Divulgación indebida.
+- Uso no autorizado de los sistemas.
+
+El acceso a la información se limita a las personas y sistemas que lo necesitan para prestar el servicio.
+
+Sin embargo, ningún sistema informático puede garantizar una seguridad absoluta frente a todos los riesgos existentes.
+
+## 7. Comunicación de información a terceros
+
+ADCode no vende, alquila ni comercializa información personal de sus clientes.
+
+La información podrá ser procesada por proveedores tecnológicos cuando resulte necesario para:
+
+- Proporcionar alojamiento.
+- Mantener la infraestructura.
+- Garantizar el funcionamiento del CMS.
+- Proteger los sistemas.
+- Realizar tareas de mantenimiento técnico.
+
+Estos proveedores podrán acceder a la información únicamente en la medida necesaria para prestar los servicios correspondientes y conforme a las condiciones aplicables.
+
+Asimismo, la información podrá comunicarse cuando exista una obligación legal o un requerimiento válido de autoridad competente.
+
+## 8. Servicios externos
+
+Los sitios web pueden incluir enlaces o botones para acceder a servicios externos como:
+
+- WhatsApp.
+- Servicios de correo electrónico.
+- Plataformas de comunicación.
+- Redes sociales.
+- Otros servicios de terceros.
+
+Estos servicios tienen sus propias políticas de privacidad y condiciones de uso.
+
+ADCode no controla la información que los usuarios proporcionan directamente a dichos proveedores.
+
+Recomendamos consultar las políticas de privacidad de cada servicio externo antes de utilizarlo.
+
+## 9. Cookies y tecnologías similares
+
+ADCode podrá utilizar cookies o tecnologías similares cuando sean necesarias para el funcionamiento, autenticación, seguridad o mantenimiento de los sitios web.
+
+Cuando se utilicen tecnologías adicionales de seguimiento o análisis, se informará sobre su finalidad y el tratamiento correspondiente, conforme a las disposiciones aplicables.
+
+Los servicios externos incorporados en los sitios también pueden utilizar sus propias tecnologías de seguimiento.
+
+## 10. Derechos de los titulares de datos
+
+De conformidad con la legislación cubana sobre protección de datos personales, los titulares pueden ejercer los derechos que les correspondan, incluyendo:
+
+- Acceder a sus datos personales.
+- Solicitar la corrección de información inexacta.
+- Solicitar la actualización de sus datos.
+- Solicitar la cancelación cuando proceda.
+- Solicitar información sobre el tratamiento de sus datos.
+- Oponerse al tratamiento en los supuestos legalmente establecidos.
+
+Las solicitudes podrán realizarse mediante los canales oficiales de contacto de ADCode.
+
+ADCode analizará cada solicitud y responderá conforme a los procedimientos y plazos establecidos en la legislación aplicable.
+
+Cuando la información sea administrada directamente por el propietario de un negocio, la solicitud deberá dirigirse a dicho propietario.
+
+## 11. Responsabilidad sobre los datos de los compradores
+
+Cada propietario de un negocio es responsable de la información personal que recibe directamente de sus compradores mediante WhatsApp, teléfono, correo electrónico u otros canales externos.
+
+En consecuencia, corresponde al propietario:
+
+- Utilizar los datos recibidos para fines legítimos.
+- Respetar la privacidad de sus compradores.
+- Evitar la divulgación no autorizada.
+- Adoptar medidas razonables de seguridad.
+- Cumplir las obligaciones legales relacionadas con el tratamiento de datos personales.
+
+ADCode no asume la administración de las comunicaciones comerciales que se desarrollan fuera del CMS.
+
+Cuando ADCode aloje contenidos que incluyan datos personales introducidos por el negocio, tratará esa información en la medida necesaria para prestar el servicio tecnológico, sin que ello elimine las responsabilidades que correspondan a cada parte conforme a la legislación.
+
+## 12. Conservación y eliminación
+
+La información se conservará durante el tiempo necesario para cumplir las finalidades descritas en esta política.
+
+Cuando un cliente solicite la cancelación del servicio, ADCode podrá desactivar el alojamiento y proceder posteriormente a la eliminación de los contenidos y datos asociados, conforme a las condiciones contractuales y obligaciones legales.
+
+El cliente es responsable de solicitar y conservar las copias de seguridad de los contenidos que desee mantener antes de la cancelación definitiva.
+
+## 13. Privacidad de menores de edad
+
+ADCode CMS no está diseñado específicamente para recopilar información personal de menores de edad.
+
+Los propietarios de los negocios deben evitar solicitar o publicar información personal de menores sin contar con las autorizaciones y condiciones legalmente exigibles.
+
+## 14. Modificaciones de la política
+
+ADCode podrá modificar esta Política de Privacidad cuando resulte necesario por cambios tecnológicos, operativos o legislativos.
+
+Las modificaciones serán publicadas en los canales oficiales de ADCode, indicando la fecha de actualización.
+
+Se recomienda consultar periódicamente este documento para conocer las condiciones vigentes.
+
+## 15. Contacto y solicitudes de privacidad
+
+Para realizar consultas, solicitar información o ejercer derechos relacionados con los datos personales, puedes contactar con ADCode mediante:
+
+**Correo electrónico:** [CORREO OFICIAL]  
+**Teléfono:** [NÚMERO DE CONTACTO]  
+**Sitio web:** [DOMINIO OFICIAL]
+
+---
+
+**ADCode**  
+Desarrollo de software y soluciones tecnológicas.
+
+La protección de la información y el respeto a la privacidad forman parte de nuestro compromiso con los clientes que utilizan nuestras soluciones tecnológicas.

@@ -7,6 +7,7 @@ import { products } from "../data/product";
 import { cmsConfig } from "../data/cms.mock";
 import { getPrecioVigente } from "../utils/price";
 import { formatPrice } from "../utils/formatPrice";
+import { urlPedido } from "../utils/whatsapp";
 import { brandPalette } from "../theme";
 import { useCart } from "../context/CartContext";
 
@@ -56,10 +57,12 @@ const Detalle = ({ id }: { id?: string }) => {
   const fotos = product.images.length ? product.images : [{ src: product.image, alt: product.title }];
   const sku = variant?.sku ?? product.sku;
   const opcion = variant?.attributes.map((a) => a.value).join(", ");
-  const mensaje = agotado
-    ? `Hola, ¿cuándo vuelve a estar disponible "${product.title}" (SKU: ${sku})?`
-    : `Hola, quiero pedir ${cantidad} x "${product.title}"${opcion ? ` (${opcion})` : ""} (SKU: ${sku}). Total: ${formatPrice(precio * cantidad, product.currency)}.`;
-  const whatsappUrl = `https://wa.me/${cmsConfig.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+  const whatsappUrl = agotado
+    ? `https://wa.me/${cmsConfig.whatsapp}?text=${encodeURIComponent(`Hola, ¿cuándo vuelve a estar disponible "${product.title}" (${product.category})?`)}`
+    : urlPedido(
+        [{ categoria: product.category, nombre: product.title, cantidad, opciones: variant?.attributes.map((at) => `${at.name}: ${at.value}`).join(", ") }],
+        formatPrice(precio * cantidad, product.currency)
+      );
   const relacionados = products
     .filter((p) => p.category === product.category && p.id !== product.id)
     .slice(0, 4);

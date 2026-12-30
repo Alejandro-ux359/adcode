@@ -23,7 +23,8 @@ import {
 import { useCart } from "../../context/CartContext";
 import type { CartItem } from "../../types";
 import { formatPrice } from "../../utils/formatPrice";
-import { cmsConfig } from "../../data/cms.mock";
+import { products } from "../../data/product";
+import { urlPedido } from "../../utils/whatsapp";
 import { brandPalette } from "../../theme";
 
 const CartDrawer = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
@@ -32,12 +33,15 @@ const CartDrawer = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
   // La moneda es la de los productos agregados, no la del selector.
   const currency = items[0]?.currency ?? state.currency;
 
-  const detalle = items.map((item) => {
-    const opciones = item.attributes.map((a) => `${a.name}: ${a.value}`).join(", ");
-    return `- ${item.quantity} x ${item.title}${opciones ? ` (${opciones})` : ""}: ${formatPrice(item.price * item.quantity, item.currency)}`;
-  });
-  const mensaje = ["Hola, quiero hacer este pedido:", ...detalle, `Total: ${formatPrice(total, currency)}`].join("\n");
-  const whatsappUrl = `https://wa.me/${cmsConfig.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+  const whatsappUrl = urlPedido(
+    items.map((item) => ({
+      categoria: products.find((p) => p.id === item.productId)?.category ?? "Otros",
+      nombre: item.title,
+      cantidad: item.quantity,
+      opciones: item.attributes.map((a) => `${a.name}: ${a.value}`).join(", "),
+    })),
+    formatPrice(total, currency)
+  );
 
   const handleRemove = (item: CartItem) => () => {
     removeItem({ productId: item.productId, variantId: item.variantId });
