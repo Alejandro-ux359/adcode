@@ -7,6 +7,8 @@ import HomePage from "./pages/HomePage";
 import ProductsPage from "./pages/ProductsPage";
 import ContactoPage from "./pages/ContactoPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
+import PrivacidadPage from "./pages/PrivacidadPage";
+import TerminosPage from "./pages/TerminosPage";
 import Footer from "./components/layout/Footer";
 import { useCart } from "./context/CartContext";
 
@@ -25,6 +27,8 @@ function AppContent() {
           <Route path="/productos" element={<ProductsPage />} />
           <Route path="/contacto" element={<ContactoPage />} />
           <Route path="/producto/:id" element={<ProductDetailPage />} />
+          <Route path="/terminos" element={<TerminosPage />} />
+          <Route path="/privacidad" element={<PrivacidadPage />} />
         </Routes>
       </Box>
       {mostrarFooter && <Footer />}
