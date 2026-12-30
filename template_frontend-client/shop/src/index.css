@@ -1,0 +1,22 @@
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+
+:root {
+  --color-fondo: #FAF7F1;
+  --color-superficie: #FFFFFF;
+  --color-texto: #1C1612;
+  --color-secundario: #6B5E52;
+  --color-acento: #B85C2E;
+  --color-footer: #1C1612;
+  --radio-tarjeta: 12px;
+  --radio-boton: 8px;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
