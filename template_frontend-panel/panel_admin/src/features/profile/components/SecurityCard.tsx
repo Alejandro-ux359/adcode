@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react'
-import { ShieldCheck, Wrench, ShieldAlert, RefreshCw, Shield, Check, Lock } from 'lucide-react'
+import { useState, useEffect, type ReactNode } from 'react'
+import { Check, Download, Lock, RefreshCw, Shield, ShieldCheck, Wrench } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { ToggleSwitch } from '@/components/ui/toggle-switch'
@@ -9,14 +9,36 @@ import { RecoveryCodesModal } from './RecoveryCodesModal'
 import { getProfileState, subscribe } from '../profile-store'
 import { t } from '../i18n'
 
+const ACTION_CLASS =
+  'h-[46px] w-[130px] gap-2 rounded-[10px] border border-[#9db7f4] bg-white font-semibold text-[#1d5cf0] transition-colors hover:bg-[#eef6ff] disabled:pointer-events-none disabled:opacity-50'
+
+type SecurityRowProps = {
+  icon: ReactNode
+  title: string
+  subtitle: string
+  children: ReactNode
+}
+
+function SecurityRow({ icon, title, subtitle, children }: SecurityRowProps) {
+  return (
+    <div className="flex items-center gap-5 border-b border-[#eef1fa] py-4 last:border-0 last:pb-0">
+      <div className="flex w-8 shrink-0 justify-center text-[#0b1434]">{icon}</div>
+      <div className="min-w-0 flex-1">
+        <span className="block text-[15px] font-semibold text-[#0b1434]">{title}</span>
+        <p className="text-[13px] text-[#64708f]">{subtitle}</p>
+      </div>
+      <div className="shrink-0">{children}</div>
+    </div>
+  )
+}
+
 export function SecurityCard() {
-  const profile = getProfileState()
   const [openPassword, setOpenPassword] = useState(false)
   const [openTotp, setOpenTotp] = useState(false)
   const [openRecovery, setOpenRecovery] = useState(false)
 
   // Se mantiene sincronizado con el store (p. ej. tras activar TOTP desde el modal).
-  const [totpEnabled, setTotpEnabled] = useState<boolean>(profile.totpEnabled)
+  const [totpEnabled, setTotpEnabled] = useState<boolean>(() => getProfileState().totpEnabled)
 
   useEffect(() => {
     const unsub = subscribe(() => setTotpEnabled(getProfileState().totpEnabled))
@@ -25,106 +47,73 @@ export function SecurityCard() {
 
   return (
     <section>
-      <Card className="rounded-[14px] border border-[#e5e9f5] bg-white p-6 shadow-sm">
-        <CardHeader className="grid gap-1">
-          <div className="flex items-center gap-2.5">
-            <ShieldCheck className="size-5 text-[#1d5cf0]" strokeWidth={2} />
-            <CardTitle className="text-[18px] font-semibold text-[#0b1434]">
-              {t('card.security.title')}
-            </CardTitle>
-            <CardDescription className="text-[13.5px] text-[#64708f]">
-              {t('card.security.subtitle')}
-            </CardDescription>
+      <Card className="gap-0 lg:min-h-[384px] rounded-[14px] border border-[#e5e9f5] bg-white p-6 shadow-sm">
+        <CardHeader className="p-0">
+          <div className="flex items-center gap-5">
+            <ShieldCheck
+              className="size-8 shrink-0 text-[#0b1434] [&>path:last-child]:stroke-white"
+              fill="currentColor"
+            />
+            <div className="flex flex-col gap-0.5">
+              <CardTitle className="text-[18px] font-semibold text-[#0b1434]">
+                {t('card.security.title')}
+              </CardTitle>
+              <CardDescription className="text-[13.5px] text-[#64708f]">
+                {t('card.security.subtitle')}
+              </CardDescription>
+            </div>
           </div>
         </CardHeader>
-        <CardContent className="pt-0">
-          <div className="grid gap-4">
-            {/* 5.1 Contraseña */}
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2">
-                <div className="rounded-full bg-[#f1f4fb] flex items-center justify-center size-5 text-[#1d5cf0]">
-                  <Lock className="size-4" strokeWidth={2} />
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <CardTitle className="text-[15px] font-semibold text-[#0b1434] leading-none">
-                    {t('security.password.title')}
-                  </CardTitle>
-                  <p className="text-[12.5px] text-[#64708f]">
-                    {t('security.password.subtitle')}
-                  </p>
-                </div>
-              </div>
-              <Button
-                onClick={() => setOpenPassword(true)}
-                className="w-full py-2.5 rounded-[10px] border border-[#9db7f4] bg-white text-[#1d5cf0] font-semibold hover:bg-[#eef6ff] transition-colors flex items-center justify-center gap-2"
-              >
-                <Wrench className="size-4" strokeWidth={2} />
-                {t('security.password.button')}
-              </Button>
-            </div>
 
-            <div className="border-t border-[#eef1fa] pt-4"></div>
+        <CardContent className="mt-2 p-0">
+          <SecurityRow
+            icon={<Lock className="size-6 [&>rect]:fill-current" />}
+            title={t('security.password.title')}
+            subtitle={t('security.password.subtitle')}
+          >
+            <Button onClick={() => setOpenPassword(true)} className={ACTION_CLASS}>
+              <Wrench className="size-4" />
+              {t('security.password.button')}
+            </Button>
+          </SecurityRow>
 
-            {/* 5.2 Doble autenticación (TOTP) */}
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2">
-                <div className="rounded-full bg-[#f1f4fb] flex items-center justify-center size-5 text-[#6a4fd8]">
-                  <Shield className="size-4" strokeWidth={2} />
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <CardTitle className="text-[15px] font-semibold text-[#0b1434] leading-none">
-                    {t('security.totp.title')}
-                  </CardTitle>
-                  <p className="text-[12.5px] text-[#64708f]">
-                    {t('security.totp.subtitle')}
-                  </p>
-                </div>
-                <ToggleSwitch
-                  checked={totpEnabled}
-                  label={t('security.totp.title')}
-                  onClick={() => setOpenTotp(true)}
-                />
-              </div>
-              {totpEnabled && (
-                <div className="flex items-center gap-2 mt-2 text-[12px] text-[#1c9d53]">
-                  <Check className="size-4" strokeWidth={2} />
-                  <span>Cuenta protegida con doble autenticación.</span>
-                </div>
-              )}
-            </div>
+          <SecurityRow
+            icon={<Shield className="size-6" fill="currentColor" />}
+            title={t('security.totp.title')}
+            subtitle={t('security.totp.subtitle')}
+          >
+            <ToggleSwitch
+              checked={totpEnabled}
+              label={t('security.totp.title')}
+              onClick={() => setOpenTotp(true)}
+            />
+          </SecurityRow>
 
-            <div className="border-t border-[#eef1fa] pt-4"></div>
+          <SecurityRow
+            icon={<RefreshCw className="size-6" />}
+            title={t('security.recovery.title')}
+            subtitle={t('security.recovery.subtitle')}
+          >
+            <Button
+              disabled={!totpEnabled}
+              onClick={() => setOpenRecovery(true)}
+              className={ACTION_CLASS}
+            >
+              <Download className="size-4" />
+              {t('security.recovery.button')}
+            </Button>
+          </SecurityRow>
 
-            {/* 5.3 Códigos de recuperación */}
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2">
-                <div className="rounded-full bg-[#f1f4fb] flex items-center justify-center size-5 text-[#1d5cf0]">
-                  <RefreshCw className="size-4" strokeWidth={2} />
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <CardTitle className="text-[15px] font-semibold text-[#0b1434] leading-none">
-                    {t('security.recovery.title')}
-                  </CardTitle>
-                  <p className="text-[12.5px] text-[#64708f]">
-                    {t('security.recovery.subtitle')}
-                  </p>
-                </div>
-              </div>
-              <Button
-                disabled={!totpEnabled}
-                onClick={() => setOpenRecovery(true)}
-                className="w-full py-2.5 rounded-[10px] border border-[#9db7f4] bg-white text-[#1d5cf0] font-semibold flex items-center justify-center gap-2 hover:bg-[#eef6ff] transition-colors disabled:opacity-50 disabled:pointer-events-none"
-              >
-                <ShieldAlert className="size-4" strokeWidth={2} />
-                {t('security.recovery.button')}
-              </Button>
-              {!totpEnabled && (
-                <p className="text-[12px] text-[#64708f]">
-                  Activa primero la doble autenticación (TOTP).
-                </p>
-              )}
-            </div>
-          </div>
+          {totpEnabled ? (
+            <p className="mt-3 flex items-center gap-2 text-[12px] text-[#1c9d53]">
+              <Check className="size-4" />
+              Cuenta protegida con doble autenticación.
+            </p>
+          ) : (
+            <p className="mt-3 text-[12px] text-[#64708f]">
+              Activa primero la doble autenticación (TOTP).
+            </p>
+          )}
         </CardContent>
       </Card>
 

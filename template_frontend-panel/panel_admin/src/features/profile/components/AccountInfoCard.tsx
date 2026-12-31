@@ -1,37 +1,29 @@
-import { Calendar, Clock, Diamond } from 'lucide-react'
+import { useState, useEffect, type ReactNode } from 'react'
+import { Calendar, Clock, Gem, Info } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { PANEL_VERSION } from '@/lib/version'
-import { cn } from '@/lib/utils'
 import { getProfileState, subscribe } from '../profile-store'
-import { useState, useEffect } from 'react'
 import { t } from '../i18n'
 
-type AccountRow = {
-  icon: React.ReactNode
+type AccountRowProps = {
+  icon: ReactNode
   label: string
   value: string
   variant?: 'default' | 'version'
 }
 
-function AccountRow({ icon, label, value, variant = 'default' }: AccountRow) {
+function AccountRow({ icon, label, value, variant = 'default' }: AccountRowProps) {
   return (
-    <div className="flex items-center gap-3 py-2.5 border-b border-[#eef1fa] last:border-0">
-      <div
-        className={cn(
-          'shrink-0 rounded-full flex items-center justify-center size-6 text-[#1d5cf0]',
-          variant === 'version' && 'bg-[#eef6ff]',
-        )}
-      >
-        {icon}
-      </div>
-      <span className="text-[14.5px] font-medium text-[#0b1434]">{label}</span>
+    <div className="flex items-center gap-5 border-b border-[#eef1fa] py-3 last:border-0">
+      <div className="flex w-8 shrink-0 justify-center text-[#0b1434]">{icon}</div>
+      <span className="text-[14.5px] font-semibold text-[#0b1434]">{label}</span>
       <div className="ml-auto text-right">
         {variant === 'version' ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1d5cf0]/20 bg-[#eef6ff] px-2.5 py-0.5 text-[12px] font-semibold text-[#1d5cf0]">
+          <span className="inline-flex rounded-full bg-[#eef6ff] px-3 py-0.5 text-[13px] font-semibold text-[#1d5cf0]">
             {value}
           </span>
         ) : (
-          <span className="text-[14px] text-[#64708f]">{value}</span>
+          <span className="text-[14px] font-medium text-[#0b1434]">{value}</span>
         )}
       </div>
     </div>
@@ -67,40 +59,41 @@ export function AccountInfoCard() {
 
   return (
     <section>
-      <Card className="rounded-[14px] border border-[#e5e9f5] bg-white p-6 shadow-sm">
-        <CardHeader className="grid gap-1">
-          <div className="flex items-center gap-2.5">
-            <Diamond className="size-5 text-[#1d5cf0]" strokeWidth={2} />
-            <CardTitle className="text-[18px] font-semibold text-[#0b1434]">
-              {t('card.account.title')}
-            </CardTitle>
-            <CardDescription className="text-[13.5px] text-[#64708f]">
-              {t('card.account.subtitle')}
-            </CardDescription>
+      <Card className="gap-0 lg:min-h-[256px] rounded-[14px] border border-[#e5e9f5] bg-white p-6 shadow-sm">
+        <CardHeader className="p-0">
+          <div className="flex items-center gap-5">
+            <Info
+              className="size-8 shrink-0 text-[#0b1434] [&>path]:stroke-white"
+              fill="currentColor"
+            />
+            <div className="flex flex-col gap-0.5">
+              <CardTitle className="text-[18px] font-semibold text-[#0b1434]">
+                {t('card.account.title')}
+              </CardTitle>
+              <CardDescription className="text-[13.5px] text-[#64708f]">
+                {t('card.account.subtitle')}
+              </CardDescription>
+            </div>
           </div>
         </CardHeader>
-        <CardContent className="pt-0">
-          <div className="grid gap-0">
-            <AccountRow
-              icon={<Calendar className="size-4" strokeWidth={2} />}
-              label={t('account.registered')}
-              value={registered || '—'}
-            />
-            <AccountRow
-              icon={<Clock className="size-4" strokeWidth={2} />}
-              label={t('account.lastAccess')}
-              value={lastAccess || '—'}
-            />
-            <AccountRow
-              icon={<Diamond className="size-4" strokeWidth={2} />}
-              label={t('account.version')}
-              value={PANEL_VERSION}
-              variant="version"
-            />
-          </div>
-          <p className="mt-3 text-[12px] text-[#64708f]">
-            Información de solo lectura obtenida del sistema de autenticación.
-          </p>
+
+        <CardContent className="mt-3 p-0">
+          <AccountRow
+            icon={<Calendar className="size-5" />}
+            label={t('account.registered')}
+            value={registered || '—'}
+          />
+          <AccountRow
+            icon={<Clock className="size-5" />}
+            label={t('account.lastAccess')}
+            value={lastAccess || '—'}
+          />
+          <AccountRow
+            icon={<Gem className="size-5" />}
+            label={t('account.version')}
+            value={PANEL_VERSION}
+            variant="version"
+          />
         </CardContent>
       </Card>
     </section>

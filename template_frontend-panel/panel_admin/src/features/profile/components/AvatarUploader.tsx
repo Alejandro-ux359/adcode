@@ -40,7 +40,6 @@ export function AvatarUploader({ photoUrl, onChange, className }: AvatarUploader
       const objectUrl = URL.createObjectURL(file)
       setPreview(objectUrl)
 
-      // Simula una breve operación de subida/guardado.
       const reader = new FileReader()
       reader.readAsDataURL(file)
       reader.onloadend = () => {
@@ -66,25 +65,26 @@ export function AvatarUploader({ photoUrl, onChange, className }: AvatarUploader
   return (
     <section
       className={[
-        'rounded-[12px] border border-[#e5e9f5] bg-white p-4 flex flex-col items-center gap-3 shadow-sm',
+        'rounded-[12px] border border-[#e5e9f5] bg-white p-4 flex flex-col items-center gap-2 shadow-sm',
         className,
       ].join(' ')}
     >
+      {/* Foto / placeholder */}
       <div className="relative flex items-center justify-center">
         {preview ? (
           <>
             <img
               src={preview}
               alt="Vista previa de la foto"
-              className="size-[140px] rounded-full object-cover border border-[#e5e9f5]"
+              className="size-[100px] rounded-full object-cover border border-[#e5e9f5]"
             />
             <button
               type="button"
               onClick={handleRemove}
               aria-label="Eliminar foto"
-              className="absolute -right-1 -bottom-1 size-6 rounded-full bg-white border border-[#e5e9f5] flex items-center justify-center shadow-sm hover:bg-[#eef6ff] transition-colors"
+              className="absolute -right-1 -bottom-1 size-5 rounded-full bg-white border border-[#e5e9f5] flex items-center justify-center shadow-sm hover:bg-[#eef6ff] transition-colors"
             >
-              <X className="size-4 text-[#0b1434]" strokeWidth={2} />
+              <X className="size-3_5" strokeWidth={2} />
             </button>
           </>
         ) : photoUrl ? (
@@ -92,24 +92,24 @@ export function AvatarUploader({ photoUrl, onChange, className }: AvatarUploader
             <img
               src={photoUrl}
               alt="Foto de perfil"
-              className="size-[140px] rounded-full object-cover border border-[#e5e9f5]"
+              className="size-[100px] rounded-full object-cover border border-[#e5e9f5]"
             />
             <button
               type="button"
               onClick={handleRemove}
               aria-label="Eliminar foto"
-              className="absolute -right-1 -bottom-1 size-6 rounded-full bg-white border border-[#e5e9f5] flex items-center justify-center shadow-sm hover:bg-[#eef6ff] transition-colors"
+              className="absolute -right-1 -bottom-1 size-5 rounded-full bg-white border border-[#e5e9f5] flex items-center justify-center shadow-sm hover:bg-[#eef6ff] transition-colors"
             >
-              <X className="size-4 text-[#0b1434]" strokeWidth={2} />
+              <X className="size-3_5" strokeWidth={2} />
             </button>
           </>
         ) : (
-          <>
-            <div className="size-[140px] rounded-full bg-[#f1f4fb] flex items-center justify-center border border-[#dfe5f3]">
-              <Image className="size-[44px] text-[#64708f]" strokeWidth={1.6} />
+          <div className="flex flex-col items-center gap-1">
+            <div className="size-[100px] rounded-full bg-[#f1f4fb] flex items-center justify-center border border-[#dfe5f3]">
+              <Image className="size-[36px] text-[#64708f]" strokeWidth={1.6} />
             </div>
-            <p className="text-[13px] text-[#64708f]">Sin fotografía</p>
-          </>
+            <p className="text-[12.5px] text-[#64708f]">Sin fotografía</p>
+          </div>
         )}
       </div>
 
@@ -120,39 +120,41 @@ export function AvatarUploader({ photoUrl, onChange, className }: AvatarUploader
         </Alert>
       ) : null}
 
-      <div className="w-full flex items-center gap-2">
-        <input
-          type="file"
-          accept="image/jpeg,image/jpg,image/png,image/webp"
-          className="sr-only"
-          onChange={(e) => {
-            const file = e.currentTarget.files?.[0]
-            if (file) handleFile(file)
-            e.currentTarget.value = ''
-          }}
-        />
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={uploading}
-          onClick={() => {
-            const input = document.querySelector('input[type="file"]')
-            if (input) (input as HTMLInputElement).click()
-          }}
-        >
-          {uploading ? (
-            <>
-              <CheckCircle className="size-4 shrink-0" strokeWidth={2} />
-              {uploading && 'Procesando...'}
-            </>
-          ) : (
-            <>
-              <Camera className="size-4 shrink-0" strokeWidth={2} />
-              Cambiar foto
-            </>
-          )}
-        </Button>
-      </div>
+      {/* Selector de archivo oculto */}
+      <input
+        type="file"
+        accept="image/jpeg,image/jpg,image/png,image/webp"
+        className="sr-only"
+        onChange={(e) => {
+          const file = e.currentTarget.files?.[0]
+          if (file) handleFile(file)
+          e.currentTarget.value = ''
+        }}
+      />
+
+      {/* Botón cambiar foto */}
+      <Button
+        variant="outline"
+        size="sm"
+        disabled={uploading}
+        onClick={() => {
+          const input = document.querySelector('input[type="file"]')
+          if (input) (input as HTMLInputElement).click()
+        }}
+        className="w-full md:w-auto"
+      >
+        {uploading ? (
+          <>
+            <CheckCircle className="size-4 shrink-0" strokeWidth={2} />
+            Procesando...
+          </>
+        ) : (
+          <>
+            <Camera className="size-4 shrink-0 mr-1.5" strokeWidth={2} />
+            Cambiar foto
+          </>
+        )}
+      </Button>
     </section>
   )
 }
