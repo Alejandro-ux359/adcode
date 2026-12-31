@@ -38,7 +38,7 @@ L1: "vamos a desarrollar el contenido del profile siguiendo las intrucciones cor
 L2: [completado] Módulo Mi Perfil implementado e integrado:
 - T1 header banner + grid 2 columnas + botón Guardar cambios con dirty state.
 - T2 servicio de perfil y persistencia (localStorage), tipos de datos.
-- T3 tarjeta Información personal (nombre, correo, teléfono) con validación zod + react-hook-form.
+- T3 tarjeta Información personal (nombre, correo, teléfono) con validación zod + react-hook-form; fotografía a la derecha de los campos en escritorio (grid 2 columnas) y apilada en móvil.
 - T4 subir fotografía de perfil (archivo, vista previa, validación JPG/JPEG/PNG/WEBP ≤2 MB, URL separada del registro de usuario).
 - T5 tarjeta Preferencias: modo oscuro (toggle app-wide + persistencia .dark) e idioma (selector es/en + persistencia, i18n ligero).
 - T6 tarjeta Información de la cuenta (registro, último acceso, versión centralizada PANEL_VERSION).
@@ -48,3 +48,5 @@ L2: [completado] Módulo Mi Perfil implementado e integrado:
 - T10 UserAvatar muestra foto del perfil en topbar y sidebar footer, versión centralizada, último acceso al cargar, build + lint limpios.
 
 Riesgos cubiertos: item 1 (datos de usuario) y item 2 (seguridad). No se modificaron sidebar, navegación ni otras páginas.
+
+L3: [ajuste] Tarjeta Información personal: fotografía en el lado derecho de los campos Nombre/Correo/Teléfono en escritorio (grid 2 columnas con separador sutil), apilada en móvil. Quitado import innecesario de Separator.

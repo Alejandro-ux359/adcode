@@ -3,7 +3,6 @@ import { User, AlertCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Separator } from '@/components/ui/separator'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { AvatarUploader } from './AvatarUploader'
 import { t } from '../i18n'
@@ -74,7 +73,7 @@ export function PersonalInfoCard({ profile }: { profile: UserProfile }) {
           </CardDescription>
         </CardHeader>
         <CardContent className="pt-0">
-          <div className="grid gap-4 md:grid-cols-2 md:gap-x-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-x-6 items-start">
             <div className="flex flex-col gap-4">
               <Field
                 id="name"
@@ -107,8 +106,8 @@ export function PersonalInfoCard({ profile }: { profile: UserProfile }) {
                 defaultValue={profile.phone ?? ''}
               />
             </div>
-            <Separator orientation="vertical" className="hidden md:block" />
-            <div className="flex flex-col gap-3">
+            <div className="hidden md:block w-[1px] bg-[#e5e9f5] self-stretch mx-2" />
+            <div className="flex flex-col gap-3 md:max-w-[340px]">
               <AvatarUploader
                 photoUrl={profile.photoUrl ?? null}
                 onChange={() => {
