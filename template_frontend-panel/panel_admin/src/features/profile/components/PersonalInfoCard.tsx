@@ -1,123 +1,95 @@
-import { useFormContext, type UseFormRegister } from 'react-hook-form'
-import { User, AlertCircle } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { AvatarUploader } from './AvatarUploader'
-import { t } from '../i18n'
+import { useEffect, useState, type ChangeEvent } from 'react'
+import { Camera, User, UserRound } from 'lucide-react'
 import type { UserProfile } from '../profile.service'
 
-type FieldProps = {
-  label: string
-  id: string
-  fieldName: 'name' | 'email' | 'phone'
-  placeholder?: string
-  type?: string
-  error?: string
-  register: UseFormRegister<{ name: string; email: string; phone: string }>
-  defaultValue?: string
+type PersonalInfo = { name: string; email: string; phone: string }
+
+type Props = {
+  profile?: UserProfile
+  initialValues?: PersonalInfo
+  onChange?: (values: PersonalInfo) => void
+  onPhotoChange?: (file: File) => void
 }
 
-function Field({ label, id, fieldName, placeholder, type = 'text', error, register, defaultValue }: FieldProps) {
+const FIELDS = [
+  { key: 'name', label: 'Nombre', type: 'text' },
+  { key: 'email', label: 'Correo electrónico', type: 'email' },
+  { key: 'phone', label: 'Teléfono (opcional)', type: 'tel' },
+] as const
+
+export function PersonalInfoCard({
+  profile,
+  initialValues,
+  onChange,
+  onPhotoChange,
+}: Props) {
+  const defaultValues = profile
+    ? { name: profile.name, email: profile.email, phone: profile.phone ?? '' }
+    : { name: '', email: '', phone: '' }
+  const [values, setValues] = useState(initialValues ?? defaultValues)
+  const [preview, setPreview] = useState<string | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (preview) URL.revokeObjectURL(preview)
+    }
+  }, [preview])
+
+  const update = (key: keyof PersonalInfo, value: string) => {
+    const next = { ...values, [key]: value }
+    setValues(next)
+    onChange?.(next)
+  }
+
+  const handlePhoto = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setPreview(URL.createObjectURL(file))
+    onPhotoChange?.(file)
+  }
+
   return (
-    <div className="flex flex-col gap-2">
-      <Label htmlFor={id} className="text-[14.5px] font-medium text-[#0b1434]">
-        {label}
-      </Label>
-      <div className="relative">
-        <Input
-          id={id}
-          type={type}
-          placeholder={placeholder}
-          defaultValue={defaultValue}
-          {...register(fieldName)}
-          className={cn(
-            'h-[46px] rounded-[10px] border px-3 text-[15px]',
-            error ? 'border-[#dc2626] focus-visible:ring-[#dc2626]' : 'border-[#dfe5f3] focus-visible:ring-[#1d5cf0]',
-          )}
-        />
-        {error && (
-          <p className="mt-1 flex items-center gap-1 text-[12px] text-[#dc2626]">
-            <AlertCircle className="size-4" strokeWidth={2} />
-            {error}
-          </p>
-        )}
+    <section>
+      <div className="lg:min-h-[384px] rounded-[14px] border border-[#e5e9f5] bg-white p-6 shadow-sm">
+        <header className="mb-4 flex items-center gap-5">
+          <User className="size-8 shrink-0 text-[#0b1434]" fill="currentColor" />
+          <div>
+            <h2 className="text-[18px] font-semibold text-[#0b1434]">Información personal</h2>
+            <p className="text-[13.5px] text-[#64708f]">Actualiza tus datos personales.</p>
+          </div>
+        </header>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_150px]">
+          <div className="flex min-w-0 flex-col gap-3">
+            {FIELDS.map((field) => (
+              <label key={field.key} className="flex flex-col gap-1.5 text-[14px] font-semibold text-[#0b1434]">
+                {field.label}
+                <input
+                  type={field.type}
+                  value={values[field.key]}
+                  onChange={(e) => update(field.key, e.target.value)}
+                  className="h-[44px] w-full rounded-[10px] border border-[#dfe5f3] bg-white px-3 text-[14px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-[#1d5cf0]/30"
+                />
+              </label>
+            ))}
+          </div>
+
+          <div className="flex flex-col items-center gap-3 self-start rounded-[12px] bg-[#f1f4fb] px-3 py-5">
+            <div className="flex size-[104px] items-center justify-center overflow-hidden rounded-full bg-[#0b1434] text-white">
+              {preview ? (
+                <img src={preview} alt="Foto de perfil" className="size-full object-cover" />
+              ) : (
+                <UserRound className="size-16" />
+              )}
+            </div>
+            <label className="flex cursor-pointer items-center gap-2 rounded-[10px] border border-[#dfe5f3] bg-white px-3 py-2 text-[13px] font-semibold text-[#1d5cf0] focus-within:ring-2 focus-within:ring-[#1d5cf0]/30">
+              <Camera className="size-4" />
+              Cambiar foto
+              <input type="file" accept="image/*" onChange={handlePhoto} className="sr-only" />
+            </label>
+          </div>
+        </div>
       </div>
-    </div>
-  )
-}
-
-export function PersonalInfoCard({ profile }: { profile: UserProfile }) {
-  const {
-    register,
-    formState: { errors },
-  } = useFormContext<{
-    name: string
-    email: string
-    phone: string
-  }>()
-
-  return (
-    <section className="flex flex-col gap-4">
-      <Card className="rounded-[14px] border border-[#e5e9f5] bg-white p-6 shadow-sm">
-        <CardHeader className="grid gap-1">
-          <div className="flex items-center gap-2.5">
-            <User className="size-5 text-[#1d5cf0]" strokeWidth={2} />
-            <CardTitle className="text-[18px] font-semibold text-[#0b1434]">
-              {t('card.personal.title')}
-            </CardTitle>
-          </div>
-          <CardDescription className="text-[13.5px] text-[#64708f]">
-            {t('card.personal.subtitle')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="pt-0">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-x-6 items-start">
-            <div className="flex flex-col gap-4">
-              <Field
-                id="name"
-                fieldName="name"
-                label={t('field.name')}
-                placeholder="Alejandro Rodríguez"
-                type="text"
-                error={errors.name?.message}
-                register={register}
-                defaultValue={profile.name}
-              />
-              <Field
-                id="email"
-                fieldName="email"
-                label={t('field.email')}
-                placeholder="alejandro@adcode.app"
-                type="email"
-                error={errors.email?.message}
-                register={register}
-                defaultValue={profile.email}
-              />
-              <Field
-                id="phone"
-                fieldName="phone"
-                label={t('field.phone')}
-                placeholder="+53 53498765"
-                type="tel"
-                error={errors.phone?.message}
-                register={register}
-                defaultValue={profile.phone ?? ''}
-              />
-            </div>
-            <div className="hidden md:block w-[1px] bg-[#e5e9f5] self-stretch mx-2" />
-            <div className="flex flex-col gap-3 md:max-w-[340px]">
-              <AvatarUploader
-                photoUrl={profile.photoUrl ?? null}
-                onChange={() => {
-                  /* la persistencia se gestiona dentro de AvatarUploader */
-                }}
-              />
-            </div>
-          </div>
-        </CardContent>
-      </Card>
     </section>
   )
 }
