@@ -4,10 +4,11 @@ import { cn } from '@/lib/utils'
 type PaginationProps = {
   pages: number[]
   activePage: number
+  onPageChange?: (page: number) => void
   className?: string
 }
 
-export function Pagination({ pages, activePage, className }: PaginationProps) {
+export function Pagination({ pages, activePage, onPageChange, className }: PaginationProps) {
   return (
     <nav
       aria-label="Paginación"
@@ -15,8 +16,13 @@ export function Pagination({ pages, activePage, className }: PaginationProps) {
     >
       <button
         type="button"
+        disabled={activePage <= 1}
         aria-label="Página anterior"
-        className="grid size-[38px] place-items-center rounded-[10px] border border-[#e2e7f4] bg-white text-[#0b1434] shadow-[0_1px_4px_rgba(15,29,66,0.04)]"
+        onClick={() => onPageChange?.(activePage - 1)}
+        className={cn(
+          'grid size-[38px] place-items-center rounded-[10px] border border-[#e2e7f4] bg-white text-[#0b1434] shadow-[0_1px_4px_rgba(15,29,66,0.04)]',
+          activePage <= 1 && 'opacity-50 pointer-events-none',
+        )}
       >
         <ChevronLeft className="size-[18px]" strokeWidth={2.2} />
       </button>
@@ -27,6 +33,7 @@ export function Pagination({ pages, activePage, className }: PaginationProps) {
             key={page}
             type="button"
             aria-current={active ? 'page' : undefined}
+            onClick={() => onPageChange?.(page)}
             className={cn(
               'grid size-[38px] place-items-center rounded-[10px] text-[15.5px] font-semibold',
               active
@@ -40,8 +47,13 @@ export function Pagination({ pages, activePage, className }: PaginationProps) {
       })}
       <button
         type="button"
+        disabled={activePage >= pages.length}
         aria-label="Página siguiente"
-        className="grid size-[38px] place-items-center rounded-[10px] border border-[#e2e7f4] bg-white text-[#0b1434] shadow-[0_1px_4px_rgba(15,29,66,0.04)]"
+        onClick={() => onPageChange?.(activePage + 1)}
+        className={cn(
+          'grid size-[38px] place-items-center rounded-[10px] border border-[#e2e7f4] bg-white text-[#0b1434] shadow-[0_1px_4px_rgba(15,29,66,0.04)]',
+          activePage >= pages.length && 'opacity-50 pointer-events-none',
+        )}
       >
         <ChevronRight className="size-[18px]" strokeWidth={2.2} />
       </button>
