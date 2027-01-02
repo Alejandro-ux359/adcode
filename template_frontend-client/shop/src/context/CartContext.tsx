@@ -1,14 +1,13 @@
-import { createContext, useContext, useReducer, useCallback, useEffect } from "react";
+import { createContext, useContext, useReducer, useCallback, useEffect, useRef } from "react";
 import type { Cart, CartItem, Currency, Product, ProductAttribute, ProductVariant } from "../types";
-import { cmsConfig } from "../data/cms.mock";
 import { getPrecioVigente } from "../utils/price";
+import { useShop } from "./ShopContext";
 
 export interface CartState {
   items: CartItem[];
   currency: Currency;
   isDrawerOpen: boolean;
 }
-
 export type CartAction =
   | { type: "cart/SET_CURRENCY"; payload: Currency }
   | { type: "cart/ADD_ITEM"; payload: { product: Product; variant?: ProductVariant; attributes?: ProductAttribute[]; quantity?: number } }
@@ -22,30 +21,35 @@ const CURRENCY_STORAGE_KEY = "shop_currency";
 // v2: descarta carritos guardados con la moneda equivocada.
 const CART_STORAGE_KEY = "shop_cart_v2";
 
-const MONEDAS_VALIDAS = cmsConfig.monedas.map((m) => m.code);
-const MONEDA_BASE = cmsConfig.monedaBase;
-
-function loadCurrency(): Currency {
+/** Carga la moneda persistida si es válida según la configuración actual. */
+function loadCurrency(monedas: Currency[], monedaBase: string): Currency {
+  const findBase = () => monedas.find((m) => m.code === monedaBase) ?? monedas[0];
   try {
     const raw = localStorage.getItem(CURRENCY_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Currency;
-      if (parsed.code && (MONEDAS_VALIDAS as readonly string[]).includes(parsed.code)) return parsed;
+      if (parsed.code && monedas.some((m) => m.code === parsed.code)) return parsed;
     }
   } catch {
     // ignore
   }
-  return cmsConfig.monedas.find((m) => m.code === MONEDA_BASE)!;
+  return findBase();
 }
 
-function loadCart(defaultCurrency: Currency): CartState {
+function loadCart(monedas: Currency[], monedaBase: string): CartState {
+  const defaultCurrency = loadCurrency(monedas, monedaBase);
   try {
     const raw = localStorage.getItem(CART_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
+      const savedCurrency: Currency | undefined = parsed.currency;
+      const currency =
+        savedCurrency?.code && monedas.some((m) => m.code === savedCurrency.code)
+          ? savedCurrency
+          : defaultCurrency;
       return {
         items: parsed.items ?? [],
-        currency: parsed.currency ?? defaultCurrency,
+        currency,
         isDrawerOpen: false,
       };
     }
@@ -54,16 +58,13 @@ function loadCart(defaultCurrency: Currency): CartState {
   }
   return { items: [], currency: defaultCurrency, isDrawerOpen: false };
 }
-
 function cartItemKey(item: CartItem): string {
   return `${item.productId}|${item.variantId ?? ""}`;
 }
-
 function cartReducer(state: CartState, action: CartAction): CartState {
   switch (action.type) {
     case "cart/SET_CURRENCY":
       return { ...state, currency: action.payload };
-
     case "cart/ADD_ITEM": {
       const { product, quantity = 1 } = action.payload;
       // Desde la tarjeta no llega variante: se usa la primera para no duplicar líneas.
@@ -72,13 +73,11 @@ function cartReducer(state: CartState, action: CartAction): CartState {
       const variantId = variant?.id;
       const key = `${product.id}|${variantId ?? ""}`;
       const existing = state.items.find((i) => cartItemKey(i) === key);
-
       // Misma regla de precio que la página de producto.
       const precioBase = variant?.price ?? product.price;
       const price = precioBase === product.price ? getPrecioVigente(product) : precioBase;
       const image = variant?.image ?? product.images[0]?.src ?? product.image;
       const title = product.title;
-
       const newItem: CartItem = {
         productId: product.id,
         variantId,
@@ -89,7 +88,6 @@ function cartReducer(state: CartState, action: CartAction): CartState {
         attributes,
         currency: product.currency,
       };
-
       if (existing) {
         return {
           ...state,
@@ -98,10 +96,8 @@ function cartReducer(state: CartState, action: CartAction): CartState {
           ),
         };
       }
-
       return { ...state, items: [...state.items, newItem] };
     }
-
     case "cart/REMOVE_ITEM": {
       const { productId, variantId } = action.payload;
       return {
@@ -111,7 +107,6 @@ function cartReducer(state: CartState, action: CartAction): CartState {
         ),
       };
     }
-
     case "cart/UPDATE_QUANTITY": {
       const { productId, variantId, quantity } = action.payload;
       if (quantity <= 0) {
@@ -131,21 +126,16 @@ function cartReducer(state: CartState, action: CartAction): CartState {
         ),
       };
     }
-
     case "cart/CLEAR_CART":
       return { ...state, items: [] };
-
     case "cart/TOGGLE_DRAWER":
       return { ...state, isDrawerOpen: action.payload ?? !state.isDrawerOpen };
-
     case "cart/LOAD":
       return { ...action.payload, isDrawerOpen: state.isDrawerOpen };
-
     default:
       return state;
   }
 }
-
 // eslint-disable-next-line react-refresh/only-export-components
 export const CartContext = createContext<{
   state: CartState;
@@ -160,19 +150,23 @@ export const CartContext = createContext<{
 } | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const initialCurrency = loadCurrency();
-  const [state, dispatch] = useReducer(cartReducer, {
+  // Las monedas válidas y la moneda base provienen de la configuración de la
+  // tienda (fuente única de verdad), nunca de un valor fijo de módulo.
+  const { config } = useShop();
+  const [state, dispatch] = useReducer(cartReducer, null, (): CartState => ({
     items: [],
-    currency: initialCurrency,
+    currency: config.monedas.find((m) => m.code === config.monedaBase) ?? config.monedas[0],
     isDrawerOpen: false,
-  } as CartState);
-
-  // Hidratar carrito desde localStorage una sola vez
+  }));
+  // Hidratar carrito desde localStorage una sola vez.
+  const hydratedRef = useRef(false);
   useEffect(() => {
-    const saved = loadCart(loadCurrency());
+    if (hydratedRef.current) return;
+    hydratedRef.current = true;
+    const saved = loadCart(config.monedas, config.monedaBase);
     dispatch({ type: "cart/LOAD", payload: saved });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
   // Persistir carrito y moneda cada cambio
   useEffect(() => {
     try {
@@ -182,43 +176,35 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       // ignore
     }
   }, [state.items, state.currency]);
-
   const total = state.items.reduce((acc, item) => acc + item.price * item.quantity, 0);
   const itemCount = state.items.reduce((acc, item) => acc + item.quantity, 0);
-
   const addItem = useCallback(
     (payload: Extract<CartAction, { type: "cart/ADD_ITEM" }>["payload"]) => {
       dispatch({ type: "cart/ADD_ITEM", payload });
     },
     []
   );
-
   const removeItem = useCallback(
     (payload: Extract<CartAction, { type: "cart/REMOVE_ITEM" }>["payload"]) => {
       dispatch({ type: "cart/REMOVE_ITEM", payload });
     },
     []
   );
-
   const updateQuantity = useCallback(
     (payload: Extract<CartAction, { type: "cart/UPDATE_QUANTITY" }>["payload"]) => {
       dispatch({ type: "cart/UPDATE_QUANTITY", payload });
     },
     []
   );
-
   const clearCart = useCallback(() => {
     dispatch({ type: "cart/CLEAR_CART" });
   }, []);
-
   const toggleDrawer = useCallback((open?: boolean) => {
     dispatch({ type: "cart/TOGGLE_DRAWER", payload: open });
   }, []);
-
   const setCurrency = useCallback((currency: Currency) => {
     dispatch({ type: "cart/SET_CURRENCY", payload: currency });
   }, []);
-
   const value = {
     state,
     addItem,
@@ -230,10 +216,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     total,
     itemCount,
   };
-
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
-
 // eslint-disable-next-line react-refresh/only-export-components
 export function useCart() {
   const ctx = useContext(CartContext);

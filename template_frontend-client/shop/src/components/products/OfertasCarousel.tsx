@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 import { Box, IconButton, Typography, useMediaQuery } from "@mui/material";
 import { KeyboardArrowLeft, KeyboardArrowRight } from "@mui/icons-material";
 import { useCart } from "../../context/CartContext";
-import { products } from "../../data/product";
+import { useShop } from "../../context/ShopContext";
 import { getPrecioVigente } from "../../utils/price";
 import { formatPrice } from "../../utils/formatPrice";
-import { brandPalette } from "../../theme";
+import { brandPalette } from "../../theme/palette";
 import type { Currency, Product } from "../../types";
 
 /** Lado máximo de la foto (las fotos del catálogo son cuadradas). */
@@ -146,6 +146,7 @@ const estiloFlecha = {
 
 export default function OfertasCarousel() {
   const { state } = useCart();
+  const { products } = useShop();
   const currency = state.currency;
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 

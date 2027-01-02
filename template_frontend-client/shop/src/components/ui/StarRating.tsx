@@ -1,6 +1,6 @@
 import { Star as StarIcon, StarBorder as StarBorderIcon, StarHalf as StarHalfIcon } from "@mui/icons-material";
 import { Box, Typography } from "@mui/material";
-import { brandPalette } from "../../theme";
+import { brandPalette } from "../../theme/palette";
 
 interface StarRatingProps {
   rating: number;

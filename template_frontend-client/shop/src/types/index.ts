@@ -52,7 +52,6 @@ export interface Cart {
 export interface Product {
   id: number | string;
   title: string;
-  name: string;
   description?: string;
   shortDescription: string;
   longDescription: string;

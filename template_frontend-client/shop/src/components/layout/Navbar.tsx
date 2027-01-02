@@ -16,20 +16,22 @@ import {
   Search as SearchIcon,
 } from "@mui/icons-material";
 import { useCart } from "../../context/CartContext";
+import { useShop } from "../../context/ShopContext";
 import { Link, useLocation } from "react-router-dom";
-import { brandPalette } from "../../theme";
-import { cmsConfig } from "../../data/cms.mock";
+import { brandPalette } from "../../theme/palette";
 import { SearchDialog } from "../common/SearchDialog";
 
 const Navbar = () => {
   const { toggleDrawer, itemCount } = useCart();
+  const { config } = useShop();
   const location = useLocation();
   const [mobileAnchorEl, setMobileAnchorEl] = React.useState<null | HTMLElement>(null);
   const [searchOpen, setSearchOpen] = React.useState(false);
 
-  const isHome = location.pathname === "/";
-  const isProductos = location.pathname === "/productos";
-  const isContacto = location.pathname === "/contacto";
+  // Menú administrado por la configuración de la tienda (CMS):
+  // label, destino, visibilidad y orden.
+  const enlaces = config.navegacion.filter((item) => item.visible !== false);
+  const esActivo = (href: string) => location.pathname === href;
 
   const handleMobileMenu = (event: React.MouseEvent<HTMLElement>) => {
     setMobileAnchorEl(event.currentTarget);
@@ -102,8 +104,8 @@ const Navbar = () => {
                 }}
               >
                 <img
-                  src={cmsConfig.logo}
-                  alt={cmsConfig.logoAlt}
+                  src={config.logo}
+                  alt={config.logoAlt}
                   style={{
                     width: 32,
                     height: 32,
@@ -121,28 +123,22 @@ const Navbar = () => {
                     lineHeight: 1.2,
                   }}
                 >
-                  {cmsConfig.nombre}
+                  {config.nombre}
                 </Typography>
               </Link>
             </Box>
 
             {/* Columna 2: enlaces centrados (centro exacto) */}
             <Box sx={{ justifySelf: "center", display: "flex", gap: 4 }}>
-              <Link to="/" style={{ ...linkStyle(isHome), whiteSpace: "nowrap" }}>
-                Inicio
-              </Link>
-              <Link
-                to="/productos"
-                style={{ ...linkStyle(isProductos), whiteSpace: "nowrap" }}
-              >
-                Catálogo
-              </Link>
-              <Link
-                to="/contacto"
-                style={{ ...linkStyle(isContacto), whiteSpace: "nowrap" }}
-              >
-                Contacto
-              </Link>
+              {enlaces.map((item) => (
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  style={{ ...linkStyle(esActivo(item.href)), whiteSpace: "nowrap" }}
+                >
+                  {item.label}
+                </Link>
+              ))}
             </Box>
 
             {/* Columna 3: lupa y carrito (derecha, borde derecho del contenedor) */}
@@ -194,8 +190,8 @@ const Navbar = () => {
                 }}
               >
                 <img
-                  src={cmsConfig.logo}
-                  alt={cmsConfig.logoAlt}
+                  src={config.logo}
+                  alt={config.logoAlt}
                   style={{
                     width: 32,
                     height: 32,
@@ -213,7 +209,7 @@ const Navbar = () => {
                     lineHeight: 1.2,
                   }}
                 >
-                  {cmsConfig.nombre}
+                  {config.nombre}
                 </Typography>
               </Link>
             </Box>
@@ -259,15 +255,17 @@ const Navbar = () => {
           border: `1px solid ${brandPalette.border}`,
         }}
       >
-        <MenuItem component={Link} to="/" selected={isHome} sx={{ py: 1.5, fontWeight: 600, fontSize: "0.95rem", display: "block", width: "100%" }}>
-          Inicio
-        </MenuItem>
-        <MenuItem component={Link} to="/productos" selected={isProductos} sx={{ py: 1.5, fontWeight: 600, fontSize: "0.95rem", display: "block", width: "100%" }}>
-          Catálogo
-        </MenuItem>
-        <MenuItem component={Link} to="/contacto" selected={isContacto} sx={{ py: 1.5, fontWeight: 600, fontSize: "0.95rem", display: "block", width: "100%" }}>
-          Contacto
-        </MenuItem>
+        {enlaces.map((item) => (
+          <MenuItem
+            key={item.href}
+            component={Link}
+            to={item.href}
+            selected={esActivo(item.href)}
+            sx={{ py: 1.5, fontWeight: 600, fontSize: "0.95rem", display: "block", width: "100%" }}
+          >
+            {item.label}
+          </MenuItem>
+        ))}
         <Divider sx={{ my: 0.5 }} />
         <MenuItem
           component="button"

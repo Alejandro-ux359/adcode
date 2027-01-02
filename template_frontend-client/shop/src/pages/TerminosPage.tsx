@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Box, Typography, CircularProgress, Alert } from "@mui/material";
-import { brandPalette } from "../theme";
+import { brandPalette } from "../theme/palette";
 import MarkdownRenderer from "../components/legal/MarkdownRenderer";
 
 /**

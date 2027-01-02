@@ -1,6 +1,6 @@
 import { Box, Typography } from "@mui/material";
 import { Build } from "@mui/icons-material";
-import { brandPalette } from "../theme";
+import { brandPalette } from "../theme/palette";
 
 /**
  * Pantalla de mantenimiento.

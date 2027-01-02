@@ -5,12 +5,14 @@ import {
 } from "@mui/material";
 import { Email as EmailIcon, Phone as PhoneIcon, LocationOn as LocationOnIcon } from "@mui/icons-material";
 import { Link } from "react-router-dom";
-import { brandPalette } from "../../theme";
-import { cmsConfig } from "../../data/cms.mock";
+import { brandPalette } from "../../theme/palette";
+import { useShop } from "../../context/ShopContext";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const { nombre, logo, logoAlt, contacto, enlacesFooter, empresaDesarrolladora } = cmsConfig;
+  // Identidad, enlaces y contacto administrados por la configuración de la tienda.
+  const { config } = useShop();
+  const { nombre, logo, logoAlt, contacto, enlacesFooter, empresaDesarrolladora } = config;
 
   const linkStyle = {
     color: "#D9CFC3" as const,
@@ -122,7 +124,7 @@ const Footer = () => {
               Navegación
             </Typography>
             <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-              {(enlacesFooter ?? []).map((enlace) => (
+              {enlacesFooter.filter((enlace) => enlace.visible !== false).map((enlace) => (
                 <Box
                   key={enlace.label}
                   component={Link}

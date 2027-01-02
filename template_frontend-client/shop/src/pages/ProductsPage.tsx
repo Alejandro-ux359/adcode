@@ -1,4 +1,4 @@
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect, useMemo, type ReactNode } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import {
   Box,
@@ -20,14 +20,14 @@ import {
   Close as CloseIcon,
   Tune as TuneIcon,
 } from "@mui/icons-material";
-import { products } from "../data/product";
-import { categories } from "../data/categories";
-import { cmsConfig } from "../data/cms.mock";
+import type { Product } from "../types";
 import { getPrecioVigente } from "../utils/price";
 import { formatPrice } from "../utils/formatPrice";
-import { brandPalette } from "../theme";
+import { brandPalette } from "../theme/palette";
 import ProductCard from "../components/products/ProductCard";
 import { useCart } from "../context/CartContext";
+import { useShop } from "../context/ShopContext";
+import { ErrorState, LoadingState } from "../components/common/DataStates";
 import OfertasCarousel from "../components/products/OfertasCarousel";
 
 const ORDENES = [
@@ -38,9 +38,7 @@ const ORDENES = [
 ] as const;
 
 type Orden = (typeof ORDENES)[number]["value"];
-type Producto = (typeof products)[number];
-
-const listaCategorias = categories.filter((c) => c.slug !== "todas");
+type Producto = Product;
 
 const descuento = (p: Producto) =>
   p.price > 0
@@ -51,7 +49,14 @@ const ProductsPage = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { state, setCurrency } = useCart();
+  // Productos, categorías y monedas provienen de la capa de datos de la
+  // tienda (configuración administrable), no de una fuente fija.
+  const { products, categories, config, status, error, reload } = useShop();
   const currency = state.currency;
+  const listaCategorias = useMemo(
+    () => categories.filter((c) => c.slug !== "todas"),
+    [categories],
+  );
 
   // ---------- Filtros (valores iniciales desde la URL) ----------
   const [seleccionadas, setSeleccionadas] = useState<Set<string>>(
@@ -82,7 +87,7 @@ const ProductsPage = () => {
 
   useEffect(() => {
     const code = searchParams.get("moneda");
-    const moneda = cmsConfig.monedas.find((m) => m.code === code);
+    const moneda = config.monedas.find((m) => m.code === code);
     if (moneda) setCurrency(moneda);
     // Solo al montar
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -116,8 +121,8 @@ const ProductsPage = () => {
 
   // ---------- Datos derivados ----------
   const precios = products.map((p) => getPrecioVigente(p));
-  const minPrice = Math.min(...precios);
-  const maxPrice = Math.max(...precios);
+  const minPrice = precios.length > 0 ? Math.min(...precios) : 0;
+  const maxPrice = precios.length > 0 ? Math.max(...precios) : 0;
 
   const texto = search.trim().toLowerCase();
   const resultados = products
@@ -220,6 +225,11 @@ const ProductsPage = () => {
       onRemove: () => setValoracionMin(""),
     });
 
+  // ---------- Estados de carga y error (fuente de datos) ----------
+  if (status === "loading") return <LoadingState message="Cargando el catálogo…" />;
+  if (status === "error") {
+    return <ErrorState message={error?.message} detail={error?.kind} onRetry={reload} />;
+  }
   // ---------- Panel de filtros (escritorio y móvil) ----------
   const filtros = (
     <Box>
@@ -317,7 +327,7 @@ const ProductsPage = () => {
       </Seccion>
 
       <Seccion titulo="Moneda">
-        {cmsConfig.monedas.map((m) => (
+        {config.monedas.map((m) => (
           <FormControlLabel
             key={m.code}
             label={m.code}

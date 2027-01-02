@@ -3,10 +3,11 @@ import { Box, Typography } from "@mui/material";
 import { LocalOffer as LocalOfferIcon } from "@mui/icons-material";
 import type { Product } from "../../types";
 import ProductCard from "./ProductCard";
-import { products } from "../../data/product";
-import { brandPalette } from "../../theme";
+import { useShop } from "../../context/ShopContext";
+import { brandPalette } from "../../theme/palette";
 
 const ProductGrid = memo(() => {
+  const { products } = useShop();
   const featured = products.filter((p: Product) => p.isFeatured).slice(0, 8);
 
   return (

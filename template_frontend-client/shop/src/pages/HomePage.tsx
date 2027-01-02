@@ -3,25 +3,30 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import Hero from "../components/layout/Hero";
 import ProductCard from "../components/products/ProductCard";
-import { products } from "../data/product";
+import { useShop } from "../context/ShopContext";
+import { ErrorState, LoadingState } from "../components/common/DataStates";
 import { getPrecioVigente } from "../utils/price";
-import { brandPalette } from "../theme";
+import { brandPalette } from "../theme/palette";
+import type { HomeSectionTipo } from "../services";
 
 const HomePage = () => {
+  // Productos y estructura de secciones provienen de la configuración de la
+  // tienda (capa de datos), no de una fuente fija de módulo.
+  const { products, config, status, error, reload } = useShop();
+
   const masVendidos = useMemo(
     () =>
       products
         .filter((p) => (p.salesCount ?? 0) > 0)
         .sort((a, b) => (b.salesCount ?? 0) - (a.salesCount ?? 0))
         .slice(0, 3),
-    [],
+    [products],
   );
 
-  const idsMasVendidos = new Set(masVendidos.map((p) => p.id));
-
   const enPromocion = useMemo(
-    () =>
-      products
+    () => {
+      const idsMasVendidos = new Set(masVendidos.map((p) => p.id));
+      return products
         .filter((p) => {
           const precio = getPrecioVigente(p);
           const esPromo =
@@ -30,8 +35,9 @@ const HomePage = () => {
             precio === p.salePrice;
           return esPromo && !idsMasVendidos.has(p.id);
         })
-        .slice(0, 3),
-    [],
+        .slice(0, 3);
+    },
+    [products, masVendidos],
   );
 
   // Si una sección está vacía, la otra muestra hasta 6.
@@ -113,29 +119,38 @@ const HomePage = () => {
     );
   };
 
+  // Secciones de la página de inicio administradas por la configuración:
+  // cada tipo tiene su componente y opciones; la configuración controla
+  // visibilidad y orden.
+  const definicionSecciones: Record<
+    HomeSectionTipo,
+    { titulo: string; filtro: string; items: typeof products }
+  > = {
+    "mas-vendidos": { titulo: "Más vendidos", filtro: "mas-vendidos", items: seccionMasVendidos },
+    promociones: { titulo: "En promoción", filtro: "promo", items: seccionPromocion },
+  };
+  const seccionesVisibles = config.inicio.secciones.filter((s) => s.visible !== false);
+
+  if (status === "loading") return <LoadingState message="Cargando la tienda…" />;
+  if (status === "error") {
+    return <ErrorState message={error?.message} detail={error?.kind} onRetry={reload} />;
+  }
+
   return (
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100%" }}>
       <Hero />
-
       {/* Contenedor común para todas las secciones del cuerpo */}
       <Box sx={{ flex: 1, maxWidth: 1280, mx: "auto", px: { xs: 2, md: 3 } }}>
-
-        {renderSeccion({
-          titulo: "Más vendidos",
-          items: seccionMasVendidos,
-          filtro: "mas-vendidos",
-          mt: { xs: 5, md: 10 },
-          mb: { xs: 5, md: 10 },
+        {seccionesVisibles.map((seccion) => {
+          const definicion = definicionSecciones[seccion.tipo];
+          return renderSeccion({
+            titulo: definicion.titulo,
+            items: definicion.items,
+            filtro: definicion.filtro,
+            mt: { xs: 5, md: 10 },
+            mb: { xs: 5, md: 10 },
+          });
         })}
-
-        {renderSeccion({
-          titulo: "En promoción",
-          items: seccionPromocion,
-          filtro: "promo",
-          mt: { xs: 5, md: 10 },
-          mb: { xs: 5, md: 10 },
-        })}
-
         {!hayAlgunaSeccion && (
           <Box sx={{ my: 4, textAlign: "center" }}>
             <Button
@@ -161,5 +176,4 @@ const HomePage = () => {
     </Box>
   );
 };
-
 export default HomePage;

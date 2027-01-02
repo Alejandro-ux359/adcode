@@ -1,5 +1,3 @@
-import { cmsConfig } from "../data/cms.mock";
-
 export interface LineaPedido {
   categoria: string;
   nombre: string;
@@ -7,8 +5,14 @@ export interface LineaPedido {
   opciones?: string;
 }
 
-/** Enlace de WhatsApp con el pedido agrupado por categoría. */
-export function urlPedido(lineas: LineaPedido[], total: string): string {
+/**
+ * Enlace de WhatsApp con el pedido agrupado por categoría.
+ *
+ * El número de WhatsApp se recibe como parámetro (proveniente de la
+ * configuración de la tienda vía `useShop`) para no depender de una fuente
+ * fija de módulo. Formato esperado: código de país, solo dígitos.
+ */
+export function urlPedido(lineas: LineaPedido[], total: string, whatsapp: string): string {
   const grupos = new Map<string, string[]>();
   lineas.forEach(({ categoria, nombre, cantidad, opciones }) => {
     const linea = `- ${nombre}${opciones ? ` (${opciones})` : ""}\n  Cantidad: ${cantidad}`;
@@ -21,5 +25,5 @@ export function urlPedido(lineas: LineaPedido[], total: string): string {
     `*Total: ${total}*`,
   ].join("\n\n");
 
-  return `https://wa.me/${cmsConfig.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+  return `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensaje)}`;
 }

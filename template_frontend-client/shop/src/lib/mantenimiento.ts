@@ -1,9 +1,16 @@
 /**
- * Estado de mantenimiento de la tienda.
+ * Respaldo local del modo mantenimiento (desarrollo).
  *
- * El CMS del dueño debe escribir/borrar esta clave cuando active o
- * desactive el modo mantenimiento. De momento usa localStorage como
- * prueba de concepto; reemplázala por tu endpoint o estado real del CMS.
+ * La fuente de verdad es la configuración remota de la tienda
+ * (`ShopConfig.mantenimiento.activo`, administrable desde ADCode CMS) que
+ * consume `App.tsx`. Esta función solo cubre el desarrollo local: permite
+ * activar/desactivar el modo mantenimiento sin backend.
+ *
+ * Regla de aplicación (en App.tsx):
+ *   mantenimiento = config.mantenimiento.activo || estaEnModoMantenimiento()
+ *
+ * El mantenimiento oculta el layout público (navbar, carrito, footer) y
+ * muestra MantenimientoPage en la ruta "/", sin afectar la ruta 404.
  */
 const CLAVE = "gentle-ai:shop:mantenimiento";
 

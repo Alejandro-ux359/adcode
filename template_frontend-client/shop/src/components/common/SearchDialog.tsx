@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
-import { products } from "../../data/product";
+import { useShop } from "../../context/ShopContext";
 import { getPrecioVigente } from "../../utils/price";
 import { formatPrice } from "../../utils/formatPrice";
 import { Search as SearchIcon, X as XIcon } from "lucide-react";
@@ -11,7 +11,7 @@ import {
   Typography,
   IconButton,
 } from "@mui/material";
-import { brandPalette } from "../../theme";
+import { brandPalette } from "../../theme/palette";
 
 interface SearchDialogProps {
   open: boolean;
@@ -23,25 +23,25 @@ const MAX_RESULTS = 5;
 export function SearchDialog({ open, onClose }: SearchDialogProps) {
   const navigate = useNavigate();
   const { state } = useCart();
+  // El catálogo indexado por la búsqueda proviene de la capa de datos.
+  const { products } = useShop();
   const currency = state.currency;
   const [term, setTerm] = useState("");
   const [results, setResults] = useState<typeof products>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Abrir con foco automático en el campo.
+  // Abrir con foco automático.
   useEffect(() => {
     if (open && inputRef.current) {
       inputRef.current.focus();
     }
   }, [open]);
 
-  // Limpiar al cerrar.
-  useEffect(() => {
-    if (!open) {
-      setTerm("");
-      setResults([]);
-    }
-  }, [open]);
+  const handleClose = () => {
+    setTerm("");
+    setResults([]);
+    onClose();
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
@@ -63,12 +63,12 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!term.trim()) return;
-    onClose();
+    handleClose();
     navigate(`/productos?search=${encodeURIComponent(term)}`);
   };
 
   const handleResultClick = (product: (typeof products)[number]) => {
-    onClose();
+    handleClose();
     navigate(`/productos?search=${encodeURIComponent(product.title)}`);
   };
 
@@ -142,7 +142,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
   return (
     <Dialog
       open={open}
-      onClose={onClose}
+      onClose={handleClose}
       maxWidth={false}
       sx={{
         "& .MuiDialog-container": {

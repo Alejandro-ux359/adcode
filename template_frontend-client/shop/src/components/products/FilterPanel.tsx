@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { categories } from "../../data/categories";
+import { useShop } from "../../context/ShopContext";
 
 interface FilterPanelProps {
   selectedCategory: string;
@@ -24,6 +24,7 @@ const FilterPanel = ({
   isMobileOpen,
   onMobileClose,
 }: FilterPanelProps) => {
+  const { categories } = useShop();
   const [isRendered, setIsRendered] = useState(false);
 
  

@@ -9,7 +9,7 @@ import { useCart } from "../../context/CartContext";
 import type { Product } from "../../types";
 import { getPrecioVigente } from "../../utils/price";
 import { formatPrice } from "../../utils/formatPrice";
-import { brandPalette } from "../../theme";
+import { brandPalette } from "../../theme/palette";
 
 interface ProductCardProps {
   product: Product;

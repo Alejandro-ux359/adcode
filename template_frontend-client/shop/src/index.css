@@ -5,18 +5,20 @@
 @import "@fontsource/dm-sans/500.css";
 @import "@fontsource/dm-sans/600.css";
 
-:root {
-  --color-fondo: #FAF7F1;
-  --color-superficie: #FFFFFF;
-  --color-texto: #1C1612;
-  --color-secundario: #6B5E52;
-  --color-acento: #B85C2E;
-  --color-footer: #1C1612;
-  --radio-tarjeta: 12px;
-  --radio-boton: 8px;
-}
-
+/*
+ * Estilos globales.
+ *
+ * Los colores NO se definen aquí: el ThemeProvider los proyecta como
+ * variables CSS desde la configuración de la tienda (única fuente de
+ * verdad). Los respaldos `var(--x, valor)` de abajo son únicamente para el
+ * primer pintado, antes de que el ThemeProvider ejecute su efecto.
+ *
+ * Tipografías predeterminadas del template (DM Sans / Playfair Display).
+ * Si una tienda configura familias propias, el ThemeProvider actualiza
+ * --font-body / --font-display y la carga de los archivos de fuente
+ * corresponde a la integración (index.html o @fontsource del proyecto).
+ */
 body {
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
+  background-color: var(--color-fondo, #FAF7F1);
+  color: var(--color-texto, #1C1612);
 }

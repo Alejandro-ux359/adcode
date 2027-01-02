@@ -3,12 +3,12 @@ import { useParams, Link as RouterLink } from "react-router-dom";
 import { Box, Breadcrumbs, Button, IconButton, Link, Rating, Typography } from "@mui/material";
 import { Add, Remove, ShoppingCart, WhatsApp } from "@mui/icons-material";
 import ProductCard from "../components/products/ProductCard";
-import { products } from "../data/product";
-import { cmsConfig } from "../data/cms.mock";
+import { useShop } from "../context/ShopContext";
+import { ErrorState, LoadingState } from "../components/common/DataStates";
 import { getPrecioVigente } from "../utils/price";
 import { formatPrice } from "../utils/formatPrice";
 import { urlPedido } from "../utils/whatsapp";
-import { brandPalette } from "../theme";
+import { brandPalette } from "../theme/palette";
 import { useCart } from "../context/CartContext";
 
 const panel = {
@@ -24,6 +24,8 @@ const titulo = { fontSize: "1.25rem", fontWeight: 700, color: brandPalette.textP
 
 const Detalle = ({ id }: { id?: string }) => {
   const { addItem } = useCart();
+  // El catálogo y la configuración provienen de la capa de datos de la tienda.
+  const { products, config, status, error, reload } = useShop();
   const product = products.find((p) => String(p.id) === id);
 
   const [imagen, setImagen] = useState(0);
@@ -35,6 +37,10 @@ const Detalle = ({ id }: { id?: string }) => {
     window.scrollTo(0, 0);
   }, []);
 
+  if (status === "loading") return <LoadingState message="Cargando el producto…" />;
+  if (status === "error") {
+    return <ErrorState message={error?.message} detail={error?.kind} onRetry={reload} />;
+  }
   if (!product) {
     return (
       <Box sx={{ textAlign: "center", py: 10, px: 2 }}>
@@ -58,10 +64,11 @@ const Detalle = ({ id }: { id?: string }) => {
   const sku = variant?.sku ?? product.sku;
   const opcion = variant?.attributes.map((a) => a.value).join(", ");
   const whatsappUrl = agotado
-    ? `https://wa.me/${cmsConfig.whatsapp}?text=${encodeURIComponent(`Hola, ¿cuándo vuelve a estar disponible "${product.title}" (${product.category})?`)}`
+    ? `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(`Hola, ¿cuándo vuelve a estar disponible "${product.title}" (${product.category})?`)}`
     : urlPedido(
         [{ categoria: product.category, nombre: product.title, cantidad, opciones: variant?.attributes.map((at) => `${at.name}: ${at.value}`).join(", ") }],
-        formatPrice(precio * cantidad, product.currency)
+        formatPrice(precio * cantidad, product.currency),
+        config.whatsapp
       );
   const relacionados = products
     .filter((p) => p.category === product.category && p.id !== product.id)

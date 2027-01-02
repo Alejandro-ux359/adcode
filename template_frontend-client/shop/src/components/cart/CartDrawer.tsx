@@ -21,14 +21,15 @@ import {
   WhatsApp as WhatsAppIcon,
 } from "@mui/icons-material";
 import { useCart } from "../../context/CartContext";
+import { useShop } from "../../context/ShopContext";
 import type { CartItem } from "../../types";
 import { formatPrice } from "../../utils/formatPrice";
-import { products } from "../../data/product";
 import { urlPedido } from "../../utils/whatsapp";
-import { brandPalette } from "../../theme";
+import { brandPalette } from "../../theme/palette";
 
 const CartDrawer = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
   const { state, removeItem, updateQuantity, clearCart, total, itemCount } = useCart();
+  const { products, config } = useShop();
   const { items } = state;
   // La moneda es la de los productos agregados, no la del selector.
   const currency = items[0]?.currency ?? state.currency;
@@ -40,7 +41,8 @@ const CartDrawer = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
       cantidad: item.quantity,
       opciones: item.attributes.map((a) => `${a.name}: ${a.value}`).join(", "),
     })),
-    formatPrice(total, currency)
+    formatPrice(total, currency),
+    config.whatsapp
   );
 
   const handleRemove = (item: CartItem) => () => {

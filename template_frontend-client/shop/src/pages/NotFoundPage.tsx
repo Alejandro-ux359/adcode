@@ -1,6 +1,6 @@
 import { Box, Button, Typography } from "@mui/material";
 import { ErrorOutlined } from "@mui/icons-material";
-import { brandPalette } from "../theme";
+import { brandPalette } from "../theme/palette";
 import { Link as RouterLink } from "react-router-dom";
 
 /**

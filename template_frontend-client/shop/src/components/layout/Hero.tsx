@@ -1,9 +1,11 @@
 import { Box, Typography } from "@mui/material";
-import { cmsConfig } from "../../data/cms.mock";
-import { brandPalette } from "../../theme";
+import { useShop } from "../../context/ShopContext";
+import { brandPalette } from "../../theme/palette";
 
 const Hero = () => {
-  const { titulo, subtitulo, imagen, imagenAlt } = cmsConfig.hero;
+  // Textos e imagen del hero administrados por la configuración de la tienda.
+  const { config } = useShop();
+  const { titulo, subtitulo, imagen, imagenAlt, destacado } = config.hero;
   const hasImage = Boolean(imagen);
 
   return (
@@ -31,18 +33,20 @@ const Hero = () => {
               ...(!hasImage && { width: "100%" }),
             }}
           >
-            <Typography
-              variant="overline"
-              sx={{
-                color: brandPalette.accent,
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-              }}
-            >
-              ENVÍOS A TODO EL PAÍS
-            </Typography>
+            {destacado && (
+              <Typography
+                variant="overline"
+                sx={{
+                  color: brandPalette.accent,
+                  fontSize: "0.75rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                }}
+              >
+                {destacado}
+              </Typography>
+            )}
             <Typography
               variant="h1"
               component="h1"

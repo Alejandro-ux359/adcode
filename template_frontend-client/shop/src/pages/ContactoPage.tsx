@@ -1,8 +1,8 @@
 import { Accordion, AccordionDetails, AccordionSummary, Box, Button, ButtonBase, MenuItem, TextField, Typography } from "@mui/material";
 import { useEffect, useState, type FormEvent } from "react";
 import { AccessTime, Email, ExpandMore, LocationOn, Send } from "@mui/icons-material";
-import { brandPalette } from "../theme";
-import { TIENDA, WHATSAPP_NUMBER } from "../data/contacto.config";
+import { brandPalette } from "../theme/palette";
+import { useShop } from "../context/ShopContext";
 
 type Campos = {
   nombre: string;
@@ -61,7 +61,10 @@ const PASOS = [
 ];
 
 const MapaUbicacion = () => {
-  const url = `https://www.google.com/maps?q=${encodeURIComponent(TIENDA.direccion)}&output=embed&hl=es`;
+  // Datos de contacto desde la configuración de la tienda (fuente única).
+  const { config } = useShop();
+  const direccion = config.contacto.direccion ?? "";
+  const url = `https://www.google.com/maps?q=${encodeURIComponent(direccion)}&output=embed&hl=es`;
 
   return (
     <Box component="section" sx={{ mt: { xs: 7, md: 11 }, maxWidth: 900, mx: "auto", bgcolor: "#fff", border: `1px solid ${brandPalette.border}`, borderRadius: "20px", overflow: "hidden", p: { xs: 3, md: 6 } }}>
@@ -69,7 +72,7 @@ const MapaUbicacion = () => {
         <Typography component="h2" sx={{ fontSize: "2rem", fontWeight: 700, color: brandPalette.textPrimary, mb: 1 }}>
           Nuestra ubicación
         </Typography>
-        <Typography sx={{ color: brandPalette.textSecondary }}>{TIENDA.direccion}</Typography>
+        <Typography sx={{ color: brandPalette.textSecondary }}>{direccion}</Typography>
       </Box>
       <Box
         sx={{
@@ -89,7 +92,7 @@ const MapaUbicacion = () => {
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0, display: "block" }}
-          title={`Ubicación de ${TIENDA.nombre}`}
+          title={`Ubicación de ${config.nombre}`}
         />
       </Box>
     </Box>
@@ -99,10 +102,12 @@ const MapaUbicacion = () => {
 const ContactoPage = () => {
   const [form, setForm] = useState<Campos>({ nombre: "", asunto: "", mensaje: "" });
   const [intentado, setIntentado] = useState(false);
+  // Identidad y contacto desde la configuración de la tienda (fuente única).
+  const { config } = useShop();
 
   useEffect(() => {
-    document.title = `Contacto — ${TIENDA.nombre}`;
-  }, []);
+    document.title = `Contacto — ${config.nombre}`;
+  }, [config.nombre]);
 
   const vacio = (valor: string) => !valor.trim();
 
@@ -128,15 +133,15 @@ const ContactoPage = () => {
     if (Object.values(form).some(vacio)) return;
 
     // No hay backend: se abre WhatsApp con el mensaje ya redactado.
-    const texto = `*Nuevo contacto — ${TIENDA.nombre}*\n\n*Nombre:* ${form.nombre}\n*Asunto:* ${form.asunto}\n*Mensaje:* ${form.mensaje}`;
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
+    const texto = `*Nuevo contacto — ${config.nombre}*\n\n*Nombre:* ${form.nombre}\n*Asunto:* ${form.asunto}\n*Mensaje:* ${form.mensaje}`;
+    const url = `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(texto)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const datos = [
-    { titulo: "Visítanos", icono: <LocationOn />, texto: TIENDA.direccion },
-    { titulo: "Horario", icono: <AccessTime />, texto: TIENDA.horario },
-    { titulo: "Correo", icono: <Email />, texto: TIENDA.email, href: `mailto:${TIENDA.email}` },
+    { titulo: "Visítanos", icono: <LocationOn />, texto: config.contacto.direccion ?? "" },
+    { titulo: "Horario", icono: <AccessTime />, texto: config.contacto.horario ?? "" },
+    { titulo: "Correo", icono: <Email />, texto: config.contacto.email ?? "", href: `mailto:${config.contacto.email ?? ""}` },
   ];
 
   return (

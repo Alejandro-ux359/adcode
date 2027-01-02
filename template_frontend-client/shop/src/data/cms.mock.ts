@@ -17,11 +17,21 @@ export const cmsConfig = {
     telefono: "+54 9 11 2345-6789",
     email: "info@mitienda.com",
     direccion: "Av. Siempre Viva 123, Ciudad",
+    horario: "Lunes a sábado: 9:00 – 18:00",
+    whatsappLabel: "+53 51 234567",
+    ubicacion: { lat: 23.1346, lng: -82.3776 },
   },
   enlacesFooter: [
     { label: "Inicio", href: "/" },
     { label: "Catálogo", href: "/productos" },
     { label: "Contacto", href: "#contacto" },
+  ],
+  // Menú principal de la tienda (Navbar). El CMS controla label, href,
+  // visibilidad y orden. `visible` omitido equivale a visible.
+  navegacion: [
+    { label: "Inicio", href: "/" },
+    { label: "Catálogo", href: "/productos" },
+    { label: "Contacto", href: "/contacto" },
   ],
   hero: {
     titulo: "Descubre productos únicos",
@@ -29,7 +39,10 @@ export const cmsConfig = {
       "Calidad, estilo y diseño para cada momento de tu vida. Explora nuestro catálogo y encuentra lo que necesitas.",
     imagen: "/products/portaVinodetras.png",
     imagenAlt: "Hero principal",
+    destacado: "ENVÍOS A TODO EL PAÍS",
   },
+  // Paleta completa de la tienda. Única fuente de verdad de los colores:
+  // el ThemeProvider la proyecta como variables CSS que leen MUI y Tailwind.
   colores: {
     fondo: "#FAF7F1",
     superficie: "#FFFFFF",
@@ -37,6 +50,43 @@ export const cmsConfig = {
     secundario: "#6B5E52",
     acento: "#B85C2E",
     footer: "#1C1612",
+    surfaceHover: "#f5f0e8",
+    acentoOscuro: "#a35a2e",
+    acentoClaro: "#f0d4b8",
+    textoSuave: "#9a8778",
+    borde: "#e8ddd0",
+    estrella: "#d4a03c",
+    estrellaVacia: "#d9d0c5",
+    whatsapp: "#25d366",
+    whatsappOscuro: "#1da851",
+  },
+  // Tipografías de la tienda. `principal` aplica a todo el texto MUI;
+  // `encabezados` es opcional (si se omite, los encabezados usan `principal`);
+  // `secundaria` es la fuente display (clases Tailwind font-display).
+  tipografia: {
+    principal: '"DM Sans", system-ui, sans-serif',
+    encabezados: undefined as string | undefined,
+    secundaria: '"Playfair Display", Georgia, serif',
+  },
+  // Secciones de la página de inicio: tipo, visibilidad y orden.
+  inicio: {
+    secciones: [
+      { tipo: "mas-vendidos" as const },
+      { tipo: "promociones" as const },
+    ],
+  },
+  // SEO por tienda. SeoManager lo proyecta en document head en runtime.
+  seo: {
+    titulo: "Madera Fina — Artesanía en Madera | Llaveros, Repisas y Más",
+    descripcion:
+      "Artesanía en madera fina hecha a mano. Llaveros de madera, repisas, portaobjetos, mesas y decoración artesanal. Productos únicos de carpintería artesanal que embellecen tu hogar. ¡Pide el tuyo por WhatsApp!",
+    imagen: "/banner/bannerHome.webp",
+    urlCanonica: undefined as string | undefined,
+  },
+  // Modo mantenimiento. El CMS lo controla remotamente; `activoLocal` es el
+  // respaldo para desarrollo (ver src/lib/mantenimiento.ts).
+  mantenimiento: {
+    activo: false,
   },
   monedaBase: "USD",
   monedas: [
@@ -447,5 +497,3 @@ export const products: Product[] = [
     weight: 0.7,
   },
 ];
-
-export const WHATSAPP_NUMBER = "5351234567";
