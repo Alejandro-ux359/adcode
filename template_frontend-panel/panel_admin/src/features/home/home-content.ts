@@ -4,9 +4,10 @@ export type RecentChangeVariant = 'info' | 'accent'
 
 export type RecentChange = {
   id: string
-  title: string
-  meta: string
-  badgeLabel: string
+  /** Clave i18n resuelta en tiempo de render con t() (ver RecentChangesCard). */
+  titleKey: string
+  metaKey: string
+  badgeLabelKey: string
   badgeVariant: RecentChangeVariant
   thumbnail: RecentChangeKind
 }
@@ -14,25 +15,25 @@ export type RecentChange = {
 export const recentChanges: RecentChange[] = [
   {
     id: 'zapatillas-urbanas',
-    title: 'Zapatillas Urbanas',
-    meta: 'Hace 2 horas • Producto actualizado',
-    badgeLabel: 'Producto',
+    titleKey: 'home.recentSneakersTitle',
+    metaKey: 'home.recentSneakersMeta',
+    badgeLabelKey: 'home.badgeProduct',
     badgeVariant: 'info',
     thumbnail: 'sneaker',
   },
   {
     id: 'camiseta-premium',
-    title: 'Camiseta Premium',
-    meta: 'Hace 4 horas • Producto agregado',
-    badgeLabel: 'Producto',
+    titleKey: 'home.recentTshirtTitle',
+    metaKey: 'home.recentTshirtMeta',
+    badgeLabelKey: 'home.badgeProduct',
     badgeVariant: 'info',
     thumbnail: 'tshirt',
   },
   {
     id: 'tema-moderno',
-    title: 'Tema Moderno',
-    meta: 'Ayer • Tema actualizado',
-    badgeLabel: 'Tema',
+    titleKey: 'home.recentThemeTitle',
+    metaKey: 'home.recentThemeMeta',
+    badgeLabelKey: 'home.badgeTheme',
     badgeVariant: 'accent',
     thumbnail: 'theme',
   },

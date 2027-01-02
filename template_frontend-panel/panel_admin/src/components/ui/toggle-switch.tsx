@@ -17,7 +17,7 @@ export function ToggleSwitch({ checked = false, label, className, onClick }: Tog
       onClick={onClick}
       className={cn(
         'relative inline-flex h-[30px] w-[54px] shrink-0 items-center rounded-full p-[3px] transition-colors',
-        checked ? 'bg-[#0d5bf2]' : 'bg-[#cfd5e6]',
+        checked ? 'bg-primary' : 'bg-[#cfd5e6] dark:bg-white/25',
         className,
       )}
     >

@@ -8,6 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { t } from '@/lib/i18n'
 
 type ConfirmDialogProps = {
   open: boolean
@@ -25,8 +26,8 @@ export function ConfirmDialog({
   onOpenChange,
   title,
   description,
-  confirmLabel = 'Confirmar',
-  cancelLabel = 'Cancelar',
+  confirmLabel = t('common.confirm'),
+  cancelLabel = t('common.cancel'),
   tone = 'primary',
   onConfirm,
 }: ConfirmDialogProps) {
@@ -41,7 +42,7 @@ export function ConfirmDialog({
           <ActionButton
             variant="outline"
             size="sm"
-            className="h-[44px] rounded-[12px] px-5 text-[14.5px] font-semibold text-[#0b1434]"
+            className="h-[44px] rounded-[12px] px-5 text-[14.5px] font-semibold text-foreground"
             onClick={() => onOpenChange(false)}
           >
             {cancelLabel}

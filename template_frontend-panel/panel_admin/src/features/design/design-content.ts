@@ -15,26 +15,30 @@ import {
 
 export type DeviceOption = {
   id: 'desktop' | 'tablet' | 'mobile'
-  label: string
+  /** Clave i18n (`design.*`); se resuelve con `t()` en el momento del render. */
+  labelKey: string
   Icono: LucideIcon
 }
 
 export type PaletteComponent = {
   id: string
-  label: string
+  /** Clave i18n (`design.*`); se resuelve con `t()` en el momento del render. */
+  labelKey: string
   Icono?: LucideIcon
   customIcon?: 'separator'
 }
 
 export type PaletteTab = {
   id: string
-  label: string
+  /** Clave i18n (`design.*`); se resuelve con `t()` en el momento del render. */
+  labelKey: string
   Icono: LucideIcon
 }
 
 export type WidthOption = {
   id: string
-  label: string
+  /** Clave i18n (`design.*`); se resuelve con `t()` en el momento del render. */
+  labelKey: string
   active?: boolean
 }
 
@@ -46,31 +50,39 @@ export type FeaturedProduct = {
 }
 
 export const designDevices: DeviceOption[] = [
-  { id: 'desktop', label: 'Escritorio', Icono: Monitor },
-  { id: 'tablet', label: 'Tableta', Icono: Tablet },
-  { id: 'mobile', label: 'Móvil', Icono: Smartphone },
+  { id: 'desktop', labelKey: 'design.device.desktop', Icono: Monitor },
+  { id: 'tablet', labelKey: 'design.device.tablet', Icono: Tablet },
+  { id: 'mobile', labelKey: 'design.device.mobile', Icono: Smartphone },
 ]
 
 export const paletteTabs: PaletteTab[] = [
-  { id: 'components', label: 'Componentes', Icono: LayoutGrid },
-  { id: 'settings', label: 'Ajustes', Icono: Settings },
+  { id: 'components', labelKey: 'design.palette.tab.components', Icono: LayoutGrid },
+  { id: 'settings', labelKey: 'design.palette.tab.settings', Icono: Settings },
 ]
 
 export const paletteComponents: PaletteComponent[] = [
-  { id: 'main-image', label: 'Imagen principal', Icono: Image },
-  { id: 'promo-banner', label: 'Banner promocional', Icono: Star },
-  { id: 'custom-text', label: 'Texto personalizado', Icono: Type },
-  { id: 'featured-products', label: 'Productos destacados', Icono: Box },
-  { id: 'categories', label: 'Categorías', Icono: LayoutGrid },
-  { id: 'contact-form', label: 'Formulario de contacto', Icono: Mail },
-  { id: 'separator', label: 'Separador', customIcon: 'separator' },
-  { id: 'social-links', label: 'Redes sociales', Icono: Share2 },
+  { id: 'main-image', labelKey: 'design.palette.item.mainImage', Icono: Image },
+  { id: 'promo-banner', labelKey: 'design.palette.item.promoBanner', Icono: Star },
+  { id: 'custom-text', labelKey: 'design.palette.item.customText', Icono: Type },
+  {
+    id: 'featured-products',
+    labelKey: 'design.palette.item.featuredProducts',
+    Icono: Box,
+  },
+  { id: 'categories', labelKey: 'design.palette.item.categories', Icono: LayoutGrid },
+  { id: 'contact-form', labelKey: 'design.palette.item.contactForm', Icono: Mail },
+  {
+    id: 'separator',
+    labelKey: 'design.palette.item.separator',
+    customIcon: 'separator',
+  },
+  { id: 'social-links', labelKey: 'design.palette.item.socialLinks', Icono: Share2 },
 ]
 
 export const widthOptions: WidthOption[] = [
-  { id: 'narrow', label: 'Estrecho' },
-  { id: 'normal', label: 'Normal', active: true },
-  { id: 'wide', label: 'Ancho' },
+  { id: 'narrow', labelKey: 'design.theme.width.narrow' },
+  { id: 'normal', labelKey: 'design.theme.width.normal', active: true },
+  { id: 'wide', labelKey: 'design.theme.width.wide' },
 ]
 
 export const featuredProducts: FeaturedProduct[] = [

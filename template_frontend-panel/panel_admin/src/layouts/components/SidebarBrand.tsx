@@ -1,4 +1,5 @@
 import { BrandLogo } from './BrandLogo'
+import { t } from '@/lib/i18n'
 
 export function SidebarBrand() {
   return (
@@ -6,10 +7,10 @@ export function SidebarBrand() {
       <BrandLogo className="size-[50px] shrink-0 text-white" />
       <div className="min-w-0">
         <p className="text-[21px] leading-none font-bold tracking-tight text-white">
-          ADCode CMS
+          {t('shell.brand')}
         </p>
         <p className="mt-1.5 text-[12.5px] leading-none whitespace-nowrap text-[#9fb0d3]">
-          Panel de administración
+          {t('shell.adminPanel')}
         </p>
       </div>
     </div>

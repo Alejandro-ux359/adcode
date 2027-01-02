@@ -10,7 +10,7 @@ import { getProfileState, subscribe } from '../profile-store'
 import { t } from '../i18n'
 
 const ACTION_CLASS =
-  'h-[46px] w-[130px] gap-2 rounded-[10px] border border-[#9db7f4] bg-white font-semibold text-[#1d5cf0] transition-colors hover:bg-[#eef6ff] disabled:pointer-events-none disabled:opacity-50'
+  'h-[46px] w-[130px] gap-2 rounded-[10px] border border-input bg-card font-semibold text-primary transition-colors hover:bg-accent disabled:pointer-events-none disabled:opacity-50'
 
 type SecurityRowProps = {
   icon: ReactNode
@@ -21,11 +21,11 @@ type SecurityRowProps = {
 
 function SecurityRow({ icon, title, subtitle, children }: SecurityRowProps) {
   return (
-    <div className="flex items-center gap-5 border-b border-[#eef1fa] py-4 last:border-0 last:pb-0">
-      <div className="flex w-8 shrink-0 justify-center text-[#0b1434]">{icon}</div>
+    <div className="flex items-center gap-5 border-b border-border py-4 last:border-0 last:pb-0">
+      <div className="flex w-8 shrink-0 justify-center text-foreground">{icon}</div>
       <div className="min-w-0 flex-1">
-        <span className="block text-[15px] font-semibold text-[#0b1434]">{title}</span>
-        <p className="text-[13px] text-[#64708f]">{subtitle}</p>
+        <span className="block text-[15px] font-semibold text-foreground">{title}</span>
+        <p className="text-[13px] text-muted-foreground">{subtitle}</p>
       </div>
       <div className="shrink-0">{children}</div>
     </div>
@@ -47,18 +47,18 @@ export function SecurityCard() {
 
   return (
     <section>
-      <Card className="gap-0 lg:min-h-[384px] rounded-[14px] border border-[#e5e9f5] bg-white p-6 shadow-sm">
+      <Card className="gap-0 lg:min-h-[384px] rounded-[14px] border border-border bg-card p-6 shadow-sm">
         <CardHeader className="p-0">
           <div className="flex items-center gap-5">
             <ShieldCheck
-              className="size-8 shrink-0 text-[#0b1434] [&>path:last-child]:stroke-white"
+              className="size-8 shrink-0 text-foreground [&>path:last-child]:stroke-white dark:[&>path:last-child]:stroke-[#121b35]"
               fill="currentColor"
             />
             <div className="flex flex-col gap-0.5">
-              <CardTitle className="text-[18px] font-semibold text-[#0b1434]">
+              <CardTitle className="text-[18px] font-semibold text-foreground">
                 {t('card.security.title')}
               </CardTitle>
-              <CardDescription className="text-[13.5px] text-[#64708f]">
+              <CardDescription className="text-[13.5px] text-muted-foreground">
                 {t('card.security.subtitle')}
               </CardDescription>
             </div>
@@ -105,12 +105,12 @@ export function SecurityCard() {
           </SecurityRow>
 
           {totpEnabled ? (
-            <p className="mt-3 flex items-center gap-2 text-[12px] text-[#1c9d53]">
+            <p className="mt-3 flex items-center gap-2 text-[12px] text-[#1c9d53] dark:text-[#34c48d]">
               <Check className="size-4" />
               Cuenta protegida con doble autenticación.
             </p>
           ) : (
-            <p className="mt-3 text-[12px] text-[#64708f]">
+            <p className="mt-3 text-[12px] text-muted-foreground">
               Activa primero la doble autenticación (TOTP).
             </p>
           )}

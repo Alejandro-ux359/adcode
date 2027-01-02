@@ -2,6 +2,7 @@ import * as React from 'react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
 import { X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { t } from '@/lib/i18n'
 
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
@@ -55,7 +56,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[560px] -translate-x-1/2 -translate-y-1/2 flex-col gap-5 overflow-y-auto overscroll-contain rounded-[20px] border border-[#e5e7f3] bg-white p-6 shadow-[0_24px_60px_rgba(11,20,52,0.22)] outline-none',
+          'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[560px] -translate-x-1/2 -translate-y-1/2 flex-col gap-5 overflow-y-auto overscroll-contain rounded-[20px] border border-border bg-card p-6 shadow-[0_24px_60px_rgba(11,20,52,0.22)] outline-none',
           className,
         )}
         {...props}
@@ -64,10 +65,10 @@ function DialogContent({
         {showCloseButton ? (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            className="absolute top-4 right-4 grid size-[36px] place-items-center rounded-[10px] text-[#64708f] transition-colors outline-none hover:bg-[#f1f4fb] hover:text-[#0b1434] focus-visible:ring-2 focus-visible:ring-[#0d5bf2]/30"
+            className="absolute top-4 right-4 grid size-[36px] place-items-center rounded-[10px] text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/30"
           >
             <X className="size-[19px]" strokeWidth={2.2} />
-            <span className="sr-only">Cerrar</span>
+            <span className="sr-only">{t('common.close')}</span>
           </DialogPrimitive.Close>
         ) : null}
       </DialogPrimitive.Content>
@@ -93,7 +94,7 @@ function DialogTitle({
     <DialogPrimitive.Title
       data-slot="dialog-title"
       className={cn(
-        'text-[22px] leading-tight font-semibold text-[#0b1434]',
+        'text-[22px] leading-tight font-semibold text-foreground',
         className,
       )}
       {...props}
@@ -108,7 +109,7 @@ function DialogDescription({
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn('text-[15px] leading-snug text-[#64708f]', className)}
+      className={cn('text-[15px] leading-snug text-muted-foreground', className)}
       {...props}
     />
   )

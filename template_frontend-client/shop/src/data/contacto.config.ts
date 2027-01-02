@@ -20,4 +20,5 @@ export const TIENDA = {
   direccion: "Av. Artesanía 123, Ciudad",
   horario: "Lunes a sábado: 9:00 – 18:00",
   email: "info@maderafina.com",
+  ubicacion: { lat: 23.1346, lng: -82.3776 },
 } as const;

@@ -28,10 +28,10 @@ export function VisualCheckbox({
       disabled={disabled}
       onClick={() => onChange?.(!checked)}
       className={cn(
-        'grid size-[21px] shrink-0 place-items-center rounded-[6px] border-[1.8px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#0d5bf2]/30',
+        'grid size-[21px] shrink-0 place-items-center rounded-[6px] border-[1.8px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary/30',
         active
-          ? 'border-[#0d5bf2] bg-[#0d5bf2] text-white'
-          : 'border-[#cdd6ec] bg-white',
+          ? 'border-primary bg-primary text-white'
+          : 'border-input bg-card',
         disabled && 'cursor-not-allowed opacity-50',
         className,
       )}

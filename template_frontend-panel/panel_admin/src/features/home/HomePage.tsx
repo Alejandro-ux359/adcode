@@ -1,3 +1,4 @@
+import { t, useLanguage } from '@/lib/i18n'
 import { CustomizeStoreCard } from './components/CustomizeStoreCard'
 import { ProductsStatCard } from './components/ProductsStatCard'
 import { QuickActionsCard } from './components/QuickActionsCard'
@@ -7,48 +8,51 @@ import { WelcomeBanner } from './components/WelcomeBanner'
 import { recentChanges } from './home-content'
 
 export function HomePage() {
+  // Suscribe la página al idioma activo: todo el subárbol se re-renderiza al cambiarlo.
+  useLanguage()
+
   return (
     <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-5 xl:gap-6">
       <WelcomeBanner
-        title="¡Bienvenido a ADCode CMS!"
-        subtitle="Gestiona tu tienda de forma simple y eficiente."
-        ctaLabel="Ver mi tienda"
+        title={t('home.welcomeTitle')}
+        subtitle={t('home.welcomeSubtitle')}
+        ctaLabel={t('home.viewStoreCta')}
         imageSrc="/image/page/latop_maseta.png"
-        imageAlt="Laptop con una tienda en línea"
+        imageAlt={t('home.welcomeImageAlt')}
       />
 
       <div className="grid gap-4 xl:grid-cols-[0.97fr_1fr_1.28fr] xl:gap-5">
         <StoreStatusCard
-          label="Tienda"
-          value="Publicada"
-          description="Tu tienda está en línea"
-          statusLabel="En línea"
+          label={t('home.storeLabel')}
+          value={t('home.storePublished')}
+          description={t('home.storeOnlineDescription')}
+          statusLabel={t('home.storeOnlineBadge')}
         />
         <ProductsStatCard
-          label="Productos"
+          label={t('home.productsLabel')}
           value="24"
-          caption="Total de productos"
-          actionLabel="Ver productos"
+          caption={t('home.productsCaption')}
+          actionLabel={t('home.viewProducts')}
         />
         <QuickActionsCard
-          title="Acciones rápidas"
-          description="Gestiona tu tienda al instante"
-          actionLabel="Ir a acciones rápidas"
+          title={t('home.quickActionsTitle')}
+          description={t('home.quickActionsDescription')}
+          actionLabel={t('home.quickActionsAria')}
         />
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[0.906fr_1fr] xl:gap-5">
         <RecentChangesCard
-          title="Últimas modificaciones"
-          actionLabel="Ver todas"
+          title={t('home.recentChangesTitle')}
+          actionLabel={t('home.viewAll')}
           items={recentChanges}
         />
         <CustomizeStoreCard
-          title={'Diseña tu tienda\na tu medida'}
-          description="Personaliza el diseño, organiza tus productos y ofrece una experiencia única a tus clientes."
-          ctaLabel="Personalizar tema"
+          title={t('home.customizeTitle')}
+          description={t('home.customizeDescription')}
+          ctaLabel={t('home.customizeCta')}
           imageSrc="/image/page/tablet_pencil.png"
-          imageAlt="Tablet y pincel para personalizar el diseño de la tienda"
+          imageAlt={t('home.customizeImageAlt')}
         />
       </div>
     </div>

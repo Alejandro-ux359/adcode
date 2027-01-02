@@ -60,6 +60,42 @@ const PASOS = [
   { titulo: "Recibe tu pieza", texto: "Coordinamos la entrega o el retiro cuando esté lista." },
 ];
 
+const MapaUbicacion = () => {
+  const url = `https://www.google.com/maps?q=${encodeURIComponent(TIENDA.direccion)}&output=embed&hl=es`;
+
+  return (
+    <Box component="section" sx={{ mt: { xs: 7, md: 11 }, maxWidth: 900, mx: "auto", bgcolor: "#fff", border: `1px solid ${brandPalette.border}`, borderRadius: "20px", overflow: "hidden", p: { xs: 3, md: 6 } }}>
+      <Box sx={{ textAlign: "center", mb: 4 }}>
+        <Typography component="h2" sx={{ fontSize: "2rem", fontWeight: 700, color: brandPalette.textPrimary, mb: 1 }}>
+          Nuestra ubicación
+        </Typography>
+        <Typography sx={{ color: brandPalette.textSecondary }}>{TIENDA.direccion}</Typography>
+      </Box>
+      <Box
+        sx={{
+          position: "relative",
+          width: "100%",
+          aspectRatio: { xs: "auto", md: 16 / 9 },
+          minHeight: { xs: 260, md: 360 },
+          borderRadius: "12px",
+          overflow: "hidden",
+          border: `1px solid ${brandPalette.border}`,
+          bgcolor: brandPalette.bg,
+        }}
+      >
+        <iframe
+          src={url}
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0, display: "block" }}
+          title={`Ubicación de ${TIENDA.nombre}`}
+        />
+      </Box>
+    </Box>
+  );
+};
+
 const ContactoPage = () => {
   const [form, setForm] = useState<Campos>({ nombre: "", asunto: "", mensaje: "" });
   const [intentado, setIntentado] = useState(false);
@@ -252,6 +288,8 @@ const ContactoPage = () => {
             ))}
           </Box>
         </Box>
+
+        <MapaUbicacion />
 
         <Box component="section" sx={{ maxWidth: 800, mx: "auto", mt: { xs: 7, md: 11 } }}>
           <Typography

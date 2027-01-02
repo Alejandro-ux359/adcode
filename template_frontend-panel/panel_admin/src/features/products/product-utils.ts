@@ -1,5 +1,7 @@
-const MONTHS = [
-  'ene',
+import { t } from '@/lib/i18n'
+
+const MONTH_KEYS = [
+  'jan',
   'feb',
   'mar',
   'abr',
@@ -11,7 +13,22 @@ const MONTHS = [
   'oct',
   'nov',
   'dic',
-]
+] as const
+
+/**
+ * Traduce una clave y reemplaza sus marcadores `{param}`.
+ * `t()` no acepta parámetros, así que las interpolaciones se hacen aquí.
+ */
+export function tWith(
+  key: string,
+  params: Record<string, string | number>,
+): string {
+  let text = t(key)
+  for (const [name, value] of Object.entries(params)) {
+    text = text.split(`{${name}}`).join(String(value))
+  }
+  return text
+}
 
 export function formatProductPrice(price: number): string {
   const safe = Number.isFinite(price) ? price : 0
@@ -32,7 +49,7 @@ export function formatProductDate(iso: string): {
   const minutes = String(value.getMinutes()).padStart(2, '0')
   const period = hours24 >= 12 ? 'PM' : 'AM'
   return {
-    date: `${value.getDate()} ${MONTHS[value.getMonth()]}. ${value.getFullYear()}`,
+    date: `${value.getDate()} ${t(`products.month.${MONTH_KEYS[value.getMonth()]}`)}. ${value.getFullYear()}`,
     time: `${String(hours12).padStart(2, '0')}:${minutes} ${period}`,
   }
 }

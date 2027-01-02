@@ -1,4 +1,5 @@
 import { ChevronDown, Palette } from 'lucide-react'
+import { t } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import { widthOptions } from '../design-content'
 
@@ -18,7 +19,7 @@ function ColorWheel({ className }: { className?: string }) {
             'conic-gradient(from 0deg, #ff3b30, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #5856d6, #af52de, #ff2d55, #ff3b30)',
         }}
       />
-      <span className="absolute size-[12px] rounded-full bg-white" />
+      <span className="absolute size-[12px] rounded-full bg-card" />
       <span
         className="absolute size-[6px] rounded-full"
         style={{
@@ -46,10 +47,10 @@ function ColorRow({
         className="size-[28px] shrink-0 rounded-full"
         style={{ backgroundColor: color }}
       />
-      <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[#0b1434]">
+      <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">
         {label}
       </span>
-      <span className="flex h-[34px] w-[78px] shrink-0 items-center justify-center rounded-[10px] border border-[#e2e7f3] bg-white text-[12.5px] font-semibold tracking-[0.01em] text-[#0b1434]">
+      <span className="flex h-[34px] w-[78px] shrink-0 items-center justify-center rounded-[10px] border border-border bg-card text-[12.5px] font-semibold tracking-[0.01em] text-foreground">
         {hex}
       </span>
       <ColorWheel />
@@ -130,54 +131,64 @@ export function ThemeOptionsPanel({ className }: { className?: string }) {
   return (
     <aside
       className={cn(
-        'flex flex-col overflow-hidden rounded-[16px] border border-[#e8ebf4] bg-white shadow-[0_4px_16px_rgba(15,29,66,0.05)]',
+        'flex flex-col overflow-hidden rounded-[16px] border border-border bg-card shadow-[0_4px_16px_rgba(15,29,66,0.05)]',
         className,
       )}
     >
-      <div className="flex h-[54px] shrink-0 items-center gap-2.5 border-b border-[#edf0f7] px-5">
-        <Palette className="size-[20px] text-[#0b1434]" strokeWidth={2.1} />
-        <h2 className="text-[16.5px] font-bold tracking-[-0.01em] text-[#0b1434]">
-          Opciones del tema
+      <div className="flex h-[54px] shrink-0 items-center gap-2.5 border-b border-border px-5">
+        <Palette className="size-[20px] text-foreground" strokeWidth={2.1} />
+        <h2 className="text-[16.5px] font-bold tracking-[-0.01em] text-foreground">
+          {t('design.theme.title')}
         </h2>
       </div>
 
       <div className="flex flex-col px-5 pt-4 pb-2">
-        <h3 className="text-[15.5px] font-bold text-[#0b1434]">
-          Colores principales
+        <h3 className="text-[15.5px] font-bold text-foreground">
+          {t('design.theme.colors.title')}
         </h3>
         <div className="mt-3.5 flex flex-col gap-3">
-          <ColorRow color="#1e5bf0" label="Color primario" hex="#2563EB" />
-          <ColorRow color="#1f2937" label="Color secundario" hex="#1F2937" />
+          <ColorRow
+            color="#1e5bf0"
+            label={t('design.theme.colors.primary')}
+            hex="#2563EB"
+          />
+          <ColorRow
+            color="#1f2937"
+            label={t('design.theme.colors.secondary')}
+            hex="#1F2937"
+          />
         </div>
 
-        <span aria-hidden="true" className="my-4 block h-px bg-[#edf0f7]" />
+        <span aria-hidden="true" className="my-4 block h-px bg-muted" />
 
-        <h3 className="text-[15.5px] font-bold text-[#0b1434]">Tipografía</h3>
-        <div className="mt-3 flex items-center gap-3 rounded-[14px] border border-[#e4e8f3] bg-white p-2">
-          <span className="grid size-[58px] shrink-0 place-items-center rounded-[10px] bg-[#f4f6fb] text-[26px] font-bold tracking-[-0.02em] text-[#0b1434]">
+        <h3 className="text-[15.5px] font-bold text-foreground">
+          {t('design.theme.typography.title')}
+        </h3>
+        <div className="mt-3 flex items-center gap-3 rounded-[14px] border border-border bg-card p-2">
+          <span className="grid size-[58px] shrink-0 place-items-center rounded-[10px] bg-muted text-[26px] font-bold tracking-[-0.02em] text-foreground">
             Aa
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[15px] font-bold text-[#0b1434]">
+              <span className="text-[15px] font-bold text-foreground">
                 Poppins
               </span>
               <ChevronDown
-                className="size-[18px] shrink-0 text-[#0b1434]"
+                className="size-[18px] shrink-0 text-foreground"
                 strokeWidth={2.2}
               />
             </div>
-            <p className="mt-1 text-[11.5px] leading-snug text-[#5d6887]">
-              Fuente principal de tu tienda
+            <p className="mt-1 text-[11.5px] leading-snug text-muted-foreground">
+              {t('design.theme.typography.note')}
             </p>
           </div>
         </div>
 
-        <h3 className="mt-4 text-[15.5px] font-bold text-[#0b1434]">
-          Diseño general
+        <h3 className="mt-4 text-[15.5px] font-bold text-foreground">
+          {t('design.theme.layout.title')}
         </h3>
-        <p className="mt-1.5 text-[14px] text-[#263252]">
-          Ancho del contenido
+        <p className="mt-1.5 text-[14px] text-foreground">
+          {t('design.theme.layout.width')}
         </p>
         <div className="mt-2.5 grid grid-cols-3 gap-2">
           {widthOptions.map((option) => (
@@ -188,23 +199,23 @@ export function ThemeOptionsPanel({ className }: { className?: string }) {
               className={cn(
                 'flex h-[74px] flex-col items-center justify-center gap-1.5 rounded-[12px] border text-[12.5px] font-medium transition-colors',
                 option.active
-                  ? 'border-[#2f6df6] bg-[#eef4ff] text-[#1557f2]'
-                  : 'border-[#e4e8f3] bg-white text-[#263252]',
+                  ? 'border-[#2f6df6] bg-muted text-primary'
+                  : 'border-border bg-card text-foreground',
               )}
             >
               <WidthIcon id={option.id} active={option.active} />
-              {option.label}
+              {t(option.labelKey)}
             </button>
           ))}
         </div>
 
-        <span aria-hidden="true" className="my-4 block h-px bg-[#edf0f7]" />
+        <span aria-hidden="true" className="my-4 block h-px bg-muted" />
 
         <button
           type="button"
-          className="flex h-[56px] shrink-0 items-center justify-between gap-2 text-left text-[15.5px] font-semibold text-[#0b1434]"
+          className="flex h-[56px] shrink-0 items-center justify-between gap-2 text-left text-[15.5px] font-semibold text-foreground"
         >
-          Más opciones
+          {t('design.theme.more')}
           <ChevronDown className="size-[19px]" strokeWidth={2.2} />
         </button>
       </div>

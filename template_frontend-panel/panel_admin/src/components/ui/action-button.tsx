@@ -12,9 +12,9 @@ const actionButtonVariants = cva(
         danger:
           'bg-[#e5484d] text-white shadow-[0_8px_18px_rgba(229,72,77,0.26)] hover:bg-[#d63a3f]',
         outline:
-          'border border-[#cfdcf7] bg-white text-[#1d5cf0] shadow-[0_2px_8px_rgba(15,29,66,0.04)]',
-        soft: 'bg-[#e8f0fe] text-[#1d5cf0]',
-        ghost: 'text-[#1d5cf0]',
+          'border border-input bg-card text-primary shadow-[0_2px_8px_rgba(15,29,66,0.04)]',
+        soft: 'bg-muted text-primary',
+        ghost: 'text-primary',
       },
       size: {
         sm: 'h-[40px] px-4 text-[14px]',

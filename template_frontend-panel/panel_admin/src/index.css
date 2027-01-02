@@ -49,6 +49,35 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+    /* Stitch design system colors */
+    --color-stitch-card: #FFFFFF;
+    --color-stitch-surface: #F5F7FC;
+    --color-stitch-header-banner: #DCE8FF;
+    --color-stitch-border: #E2E7F0;
+    --color-stitch-on-surface: #101B3A;
+    --color-stitch-on-surface-muted: #64718D;
+    --color-stitch-primary: #1260ED;
+    --color-stitch-primary-hover: #0E4FC7;
+    --color-stitch-primary-soft: #EEF4FF;
+    --color-stitch-surface-subtle: #F8FAFC;
+    --color-stitch-sidebar: #101D3D;
+    --color-stitch-sidebar-card: #17274D;
+    --color-stitch-on-sidebar: #FFFFFF;
+    --color-stitch-on-sidebar-muted: #94A3B8;
+    --color-stitch-error: #EF5265;
+    --color-stitch-error-hover: #D93A4D;
+    --color-stitch-error-soft: #FEECEE;
+    --color-stitch-success: #16B978;
+    /* Stitch spacing */
+    --spacing-stitch-gutter-xs: 4px;
+    --spacing-stitch-gutter-sm: 8px;
+    --spacing-stitch-gutter-md: 12px;
+    --spacing-stitch-gutter-lg: 16px;
+    --spacing-stitch-gutter-xl: 20px;
+    --spacing-stitch-card-pad: 24px;
+    --spacing-stitch-page-pad: 24px;
+    /* Stitch border radius */
+    --radius-stitch-card: 15px;
 }
 
 :root {

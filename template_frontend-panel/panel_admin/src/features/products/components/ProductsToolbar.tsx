@@ -5,30 +5,22 @@ import { SearchField } from '@/components/ui/search-field'
 import { SelectPill } from '@/components/ui/select-pill'
 import { ToggleSwitch } from '@/components/ui/toggle-switch'
 import { cn } from '@/lib/utils'
+import { t } from '@/lib/i18n'
 import {
   LOW_STOCK_THRESHOLD,
-  productSortOptions,
+  getProductSortOptions,
   type ProductSort,
 } from '../product-filters'
+import { tWith } from '../product-utils'
 import {
-  productCategoryOptions,
-  productStatusOptions,
+  getProductCategoryOptions,
+  getProductStatusOptions,
   type ProductCategory,
   type ProductStatus,
 } from '../products-content'
 
 export type ProductStatusFilter = ProductStatus | 'all'
 export type ProductCategoryFilter = ProductCategory | 'all'
-
-const statusFilterOptions = [
-  { value: 'all', label: 'Todos los estados' },
-  ...productStatusOptions,
-]
-
-const categoryFilterOptions = [
-  { value: 'all', label: 'Todos los tipos' },
-  ...productCategoryOptions,
-]
 
 type ProductsToolbarProps = {
   query: string
@@ -46,7 +38,7 @@ type ProductsToolbarProps = {
 }
 
 const secondaryButtonClasses =
-  'h-[52px] rounded-[14px] border-[#e2e7f4] px-5 text-[15px] font-semibold text-[#0b1434]'
+  'h-[52px] rounded-[14px] border-border px-5 text-[15px] font-semibold text-foreground'
 
 export function ProductsToolbar({
   query,
@@ -64,23 +56,34 @@ export function ProductsToolbar({
 }: ProductsToolbarProps) {
   const [filtersOpen, setFiltersOpen] = useState(false)
 
+  // Las opciones se resuelven en cada render para reflejar el idioma activo.
+  const statusFilterOptions = [
+    { value: 'all', label: t('products.toolbar.allStatuses') },
+    ...getProductStatusOptions(),
+  ]
+
+  const categoryFilterOptions = [
+    { value: 'all', label: t('products.toolbar.allCategories') },
+    ...getProductCategoryOptions(),
+  ]
+
   return (
     <div className="flex flex-col gap-4">
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_209px_190px_126px] xl:gap-5">
         <SearchField
-          placeholder="Buscar productos..."
+          placeholder={t('products.toolbar.searchPlaceholder')}
           value={query}
           onChange={onQueryChange}
           onClear={() => onQueryChange('')}
         />
         <SelectPill
-          ariaLabel="Filtrar por estado"
+          ariaLabel={t('products.toolbar.filterByStatus')}
           value={status}
           options={statusFilterOptions}
           onChange={(value) => onStatusChange(value as ProductStatusFilter)}
         />
         <SelectPill
-          ariaLabel="Filtrar por tipo de producto"
+          ariaLabel={t('products.toolbar.filterByCategory')}
           value={category}
           options={categoryFilterOptions}
           onChange={(value) => onCategoryChange(value as ProductCategoryFilter)}
@@ -92,29 +95,29 @@ export function ProductsToolbar({
           className={cn(
             secondaryButtonClasses,
             (filtersOpen || hasActiveFilters) &&
-              'border-[#1d5cf0] text-[#1d5cf0]',
+              'border-primary text-primary',
           )}
           onClick={() => setFiltersOpen((open) => !open)}
         >
           <Funnel className="size-[19px]" strokeWidth={2} />
-          Filtros
+          {t('products.toolbar.filters')}
         </ActionButton>
       </div>
 
       {filtersOpen ? (
         <div
           id="productos-filtros-avanzados"
-          className="flex flex-col gap-4 rounded-[16px] border border-[#e2e7f4] bg-white p-4 shadow-[0_1px_6px_rgba(15,29,66,0.03)] sm:flex-row sm:items-end sm:justify-between"
+          className="flex flex-col gap-4 rounded-[16px] border border-border bg-card p-4 shadow-[0_1px_6px_rgba(15,29,66,0.03)] sm:flex-row sm:items-end sm:justify-between"
         >
           <div className="grid flex-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-2">
-              <span className="text-[14px] font-medium text-[#64708f]">
-                Ordenar por
+              <span className="text-[14px] font-medium text-muted-foreground">
+                {t('products.toolbar.sortBy')}
               </span>
               <SelectPill
-                ariaLabel="Ordenar productos"
+                ariaLabel={t('products.toolbar.sortAria')}
                 value={sort}
-                options={productSortOptions}
+                options={getProductSortOptions()}
                 onChange={(value) => onSortChange(value as ProductSort)}
                 className="h-[46px] rounded-[12px]"
               />
@@ -122,11 +125,13 @@ export function ProductsToolbar({
             <div className="flex items-center gap-3 sm:pt-6">
               <ToggleSwitch
                 checked={onlyLowStock}
-                label="Solo productos con stock bajo"
+                label={t('products.toolbar.onlyLowStock')}
                 onClick={() => onOnlyLowStockChange(!onlyLowStock)}
               />
-              <span className="text-[15px] font-medium text-[#0b1434]">
-                Solo stock bajo (≤ {LOW_STOCK_THRESHOLD})
+              <span className="text-[15px] font-medium text-foreground">
+                {tWith('products.toolbar.lowStockLabel', {
+                  threshold: LOW_STOCK_THRESHOLD,
+                })}
               </span>
             </div>
           </div>
@@ -138,7 +143,7 @@ export function ProductsToolbar({
             onClick={onResetFilters}
           >
             <X className="size-[16px]" strokeWidth={2.4} />
-            Limpiar filtros
+            {t('products.toolbar.clearFilters')}
           </ActionButton>
         </div>
       ) : null}

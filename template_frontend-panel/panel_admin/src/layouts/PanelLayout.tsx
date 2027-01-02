@@ -8,9 +8,12 @@ import {
 } from '@/components/ui/sheet'
 import { Sidebar } from './components/Sidebar'
 import { Topbar } from './components/Topbar'
+import { useLanguage, t } from '@/lib/i18n'
 
 export function PanelLayout() {
   const [menuAbierto, setMenuAbierto] = useState(false)
+  // Se suscribe al idioma para re-renderizar las etiquetas del drawer al cambiarlo.
+  useLanguage()
 
   return (
     <div className="flex min-h-dvh bg-background">
@@ -21,9 +24,9 @@ export function PanelLayout() {
           side="left"
           className="w-[272px] gap-0 border-0 bg-sidebar p-0 text-sidebar-foreground [&>button]:text-white [&>button:hover]:bg-white/10"
         >
-          <SheetTitle className="sr-only">Menú de navegación</SheetTitle>
+          <SheetTitle className="sr-only">{t('shell.navigationMenu')}</SheetTitle>
           <SheetDescription className="sr-only">
-            Navegación principal del panel de administración.
+            {t('shell.navigationDescription')}
           </SheetDescription>
           <Sidebar className="w-full" onNavegar={() => setMenuAbierto(false)} />
         </SheetContent>

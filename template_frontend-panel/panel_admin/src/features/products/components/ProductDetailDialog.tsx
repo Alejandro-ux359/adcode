@@ -10,12 +10,13 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { ProductThumb } from './ProductThumb'
+import { t } from '@/lib/i18n'
 import {
-  productCategoryLabels,
-  productStatusLabels,
+  getProductCategoryLabel,
+  getProductStatusLabel,
   type Product,
 } from '../products-content'
-import { formatProductDateTime } from '../product-utils'
+import { formatProductDateTime, tWith } from '../product-utils'
 
 type ProductDetailDialogProps = {
   open: boolean
@@ -38,9 +39,9 @@ export function ProductDetailDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Detalle del producto</DialogTitle>
+          <DialogTitle>{t('products.detail.title')}</DialogTitle>
           <DialogDescription>
-            Información registrada del producto.
+            {t('products.detail.description')}
           </DialogDescription>
         </DialogHeader>
 
@@ -53,15 +54,15 @@ export function ProductDetailDialog({
             />
           ) : null}
           <div className="min-w-0 flex-1">
-            <h3 className="text-[20px] leading-tight font-semibold text-[#0b1434]">
+            <h3 className="text-[20px] leading-tight font-semibold text-foreground">
               {product.name}
             </h3>
             {product.descriptionShort ? (
-              <p className="mt-1 text-[13px] leading-snug text-[#64708f]">
+              <p className="mt-1 text-[13px] leading-snug text-muted-foreground">
                 {product.descriptionShort}
               </p>
             ) : null}
-            <p className="mt-1 text-[15px] leading-snug text-[#64708f]">
+            <p className="mt-1 text-[15px] leading-snug text-muted-foreground">
               {product.descriptionLong}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -71,38 +72,42 @@ export function ProductDetailDialog({
               >
                 <span
                   aria-hidden="true"
-                  className={`size-2 rounded-full ${published ? 'bg-[#22a45d]' : 'bg-[#1d5cf0]'}`}
+                  className={`size-2 rounded-full ${published ? 'bg-[#22a45d]' : 'bg-primary'}`}
                 />
-                {productStatusLabels[product.status]}
+                {getProductStatusLabel(product.status)}
               </Badge>
               <Badge
                 variant="accent"
                 className="h-[30px] px-3 py-0 text-[13px] font-semibold"
               >
-                {productCategoryLabels[product.category]}
+                {getProductCategoryLabel(product.category)}
               </Badge>
             </div>
           </div>
         </div>
 
-        <dl className="grid gap-4 rounded-[16px] border border-[#e5e7f3] bg-[#fafbff] p-4 sm:grid-cols-2">
+        <dl className="grid gap-4 rounded-[16px] border border-border bg-muted p-4 sm:grid-cols-2">
           <div>
-            <dt className="text-[13px] font-medium text-[#64708f]">Precio</dt>
-            <dd className="mt-1 text-[17px] font-semibold text-[#0b1434] tabular-nums">
+            <dt className="text-[13px] font-medium text-muted-foreground">
+              {t('products.table.price')}
+            </dt>
+            <dd className="mt-1 text-[17px] font-semibold text-foreground tabular-nums">
               —
             </dd>
           </div>
           <div>
-            <dt className="text-[13px] font-medium text-[#64708f]">Stock</dt>
-            <dd className="mt-1 text-[17px] font-semibold text-[#0b1434] tabular-nums">
+            <dt className="text-[13px] font-medium text-muted-foreground">
+              {t('products.table.stock')}
+            </dt>
+            <dd className="mt-1 text-[17px] font-semibold text-foreground tabular-nums">
               —
             </dd>
           </div>
           <div className="sm:col-span-2">
-            <dt className="text-[13px] font-medium text-[#64708f]">
-              Última actualización
+            <dt className="text-[13px] font-medium text-muted-foreground">
+              {t('products.detail.lastUpdate')}
             </dt>
-            <dd className="mt-1 text-[15px] font-medium text-[#0b1434]">
+            <dd className="mt-1 text-[15px] font-medium text-foreground">
               {formatProductDateTime(product.updatedAt)}
             </dd>
           </div>
@@ -111,15 +116,17 @@ export function ProductDetailDialog({
         {secondaryImages != null &&
           secondaryImages.length > 0 && (
           <section className="mt-6 flex flex-col gap-3">
-            <dt className="text-[13px] font-medium text-[#64708f]">
-              Subimágenes
+            <dt className="text-[13px] font-medium text-muted-foreground">
+              {t('products.detail.secondaryImages')}
             </dt>
             <div className="flex flex-wrap gap-2">
               {secondaryImages.map((src, i) => (
                 <ProductThumb
                   key={i}
                   src={src}
-                  alt={`Subimagen ${i + 1}`}
+                  alt={tWith('products.detail.secondaryImageAlt', {
+                    n: i + 1,
+                  })}
                   className="h-[86px] w-[118px]"
                 />
               ))}
@@ -131,10 +138,10 @@ export function ProductDetailDialog({
           <ActionButton
             variant="outline"
             size="sm"
-            className="h-[44px] rounded-[12px] px-5 text-[14.5px] font-semibold text-[#0b1434]"
+            className="h-[44px] rounded-[12px] px-5 text-[14.5px] font-semibold text-foreground"
             onClick={() => onOpenChange(false)}
           >
-            Cerrar
+            {t('products.action.close')}
           </ActionButton>
           {onEdit ? (
             <ActionButton
@@ -144,7 +151,7 @@ export function ProductDetailDialog({
               onClick={() => onEdit(product)}
             >
               <Pencil className="size-[17px]" strokeWidth={2.2} />
-              Editar producto
+              {t('products.form.editTitle')}
             </ActionButton>
           ) : null}
         </DialogFooter>

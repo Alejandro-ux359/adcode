@@ -1,6 +1,7 @@
 import { ArrowRight, History } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { SurfaceCard } from '@/components/ui/surface-card'
+import { t, useLanguage } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import type { RecentChange } from '../home-content'
 import { ChangeThumbnail } from './ChangeThumbnail'
@@ -18,18 +19,21 @@ export function RecentChangesCard({
   items,
   className,
 }: RecentChangesCardProps) {
+  // Suscribe la tarjeta al idioma activo: los títulos, metas y badges se resuelven con t().
+  useLanguage()
+
   return (
     <SurfaceCard className={cn('flex flex-col px-6 py-5', className)}>
       <div className="flex items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-4">
-          <History className="size-[26px] shrink-0 text-[#0b1434]" strokeWidth={2} />
-          <h2 className="truncate text-[20px] leading-tight font-bold tracking-[-0.01em] text-[#0b1434]">
+          <History className="size-[26px] shrink-0 text-foreground" strokeWidth={2} />
+          <h2 className="truncate text-[20px] leading-tight font-bold tracking-[-0.01em] text-foreground">
             {title}
           </h2>
         </div>
         <button
           type="button"
-          className="inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold text-[#1d5cf0]"
+          className="inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold text-primary"
         >
           {actionLabel}
           <ArrowRight className="size-[18px]" strokeWidth={2.2} />
@@ -42,25 +46,25 @@ export function RecentChangesCard({
             {index > 0 && (
               <span
                 aria-hidden="true"
-                className="my-2 ml-[100px] h-px bg-[#eef0f7]"
+                className="my-2 ml-[100px] h-px bg-muted"
               />
             )}
             <div className="flex items-center gap-7">
               <ChangeThumbnail kind={item.thumbnail} />
               <div className="flex h-[63px] min-w-0 flex-1 items-center justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="truncate text-[16px] leading-tight font-semibold text-[#0b1434]">
-                    {item.title}
+                  <p className="truncate text-[16px] leading-tight font-semibold text-foreground">
+                    {t(item.titleKey)}
                   </p>
-                  <p className="mt-1.5 truncate text-[14px] leading-tight text-[#64708f]">
-                    {item.meta}
+                  <p className="mt-1.5 truncate text-[14px] leading-tight text-muted-foreground">
+                    {t(item.metaKey)}
                   </p>
                 </div>
                 <Badge
                   variant={item.badgeVariant}
                   className="h-[23px] px-5 py-0 text-[13px] leading-none font-medium"
                 >
-                  {item.badgeLabel}
+                  {t(item.badgeLabelKey)}
                 </Badge>
               </div>
             </div>

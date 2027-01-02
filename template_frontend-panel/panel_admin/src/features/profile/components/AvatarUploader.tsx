@@ -65,7 +65,7 @@ export function AvatarUploader({ photoUrl, onChange, className }: AvatarUploader
   return (
     <section
       className={[
-        'rounded-[12px] border border-[#e5e9f5] bg-white p-4 flex flex-col items-center gap-2 shadow-sm',
+        'rounded-[12px] border border-border bg-card p-4 flex flex-col items-center gap-2 shadow-sm',
         className,
       ].join(' ')}
     >
@@ -76,13 +76,13 @@ export function AvatarUploader({ photoUrl, onChange, className }: AvatarUploader
             <img
               src={preview}
               alt="Vista previa de la foto"
-              className="size-[100px] rounded-full object-cover border border-[#e5e9f5]"
+              className="size-[100px] rounded-full object-cover border border-border"
             />
             <button
               type="button"
               onClick={handleRemove}
               aria-label="Eliminar foto"
-              className="absolute -right-1 -bottom-1 size-5 rounded-full bg-white border border-[#e5e9f5] flex items-center justify-center shadow-sm hover:bg-[#eef6ff] transition-colors"
+              className="absolute -right-1 -bottom-1 size-5 rounded-full bg-card border border-border flex items-center justify-center shadow-sm hover:bg-muted transition-colors"
             >
               <X className="size-3_5" strokeWidth={2} />
             </button>
@@ -92,23 +92,23 @@ export function AvatarUploader({ photoUrl, onChange, className }: AvatarUploader
             <img
               src={photoUrl}
               alt="Foto de perfil"
-              className="size-[100px] rounded-full object-cover border border-[#e5e9f5]"
+              className="size-[100px] rounded-full object-cover border border-border"
             />
             <button
               type="button"
               onClick={handleRemove}
               aria-label="Eliminar foto"
-              className="absolute -right-1 -bottom-1 size-5 rounded-full bg-white border border-[#e5e9f5] flex items-center justify-center shadow-sm hover:bg-[#eef6ff] transition-colors"
+              className="absolute -right-1 -bottom-1 size-5 rounded-full bg-card border border-border flex items-center justify-center shadow-sm hover:bg-muted transition-colors"
             >
               <X className="size-3_5" strokeWidth={2} />
             </button>
           </>
         ) : (
           <div className="flex flex-col items-center gap-1">
-            <div className="size-[100px] rounded-full bg-[#f1f4fb] flex items-center justify-center border border-[#dfe5f3]">
-              <Image className="size-[36px] text-[#64708f]" strokeWidth={1.6} />
+            <div className="size-[100px] rounded-full bg-muted flex items-center justify-center border border-input">
+              <Image className="size-[36px] text-muted-foreground" strokeWidth={1.6} />
             </div>
-            <p className="text-[12.5px] text-[#64708f]">Sin fotografía</p>
+            <p className="text-[12.5px] text-muted-foreground">Sin fotografía</p>
           </div>
         )}
       </div>

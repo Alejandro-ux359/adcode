@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import { t } from '@/lib/i18n'
 
 type UserAvatarProps = {
   className?: string
@@ -13,14 +14,14 @@ export function UserAvatar({ className, src, status = false }: UserAvatarProps) 
     <span
       className={cn(
         'relative inline-flex shrink-0 items-center justify-center rounded-full overflow-hidden',
-        src ? 'bg-[#f1f4fb]' : 'bg-[#152040] text-white',
+        src ? 'bg-muted' : 'bg-[#152040] text-white dark:bg-muted',
         className,
       )}
     >
       {src ? (
         <img
           src={src}
-          alt="Foto de perfil"
+          alt={t('field.photo')}
           className="size-full block"
         />
       ) : (

@@ -39,17 +39,17 @@ export function Modal({ open, onClose, title, children, className }: ModalProps)
       />
       <div
         className={cn(
-          'fixed z-50 top-[10%] left-1/2 -translate-x-1/2 w-full max-w-md rounded-[18px] bg-white border border-[#e5e9f5] shadow-[0_24px_48px_rgba(15,29,66,0.18)] flex flex-col',
+          'fixed z-50 top-[10%] left-1/2 -translate-x-1/2 w-full max-w-md rounded-[18px] bg-card border border-border shadow-[0_24px_48px_rgba(15,29,66,0.18)] flex flex-col',
           className,
         )}
       >
-        <div className="flex items-center justify-between gap-2 rounded-t-[18px] bg-[#f8fafc]/60 px-5 py-4 border-b border-[#eef1fa]">
-          <h2 className="text-[17px] font-semibold text-[#0b1434]">{title}</h2>
+        <div className="flex items-center justify-between gap-2 rounded-t-[18px] bg-muted/60 px-5 py-4 border-b border-border">
+          <h2 className="text-[17px] font-semibold text-foreground">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="shrink-0 rounded-md p-1.5 text-[#64708f] hover:bg-[#eef1fa] transition-colors"
+            className="shrink-0 rounded-md p-1.5 text-muted-foreground hover:bg-accent transition-colors"
           >
             <X className="size-5" strokeWidth={2} />
           </button>

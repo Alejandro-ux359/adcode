@@ -8,9 +8,9 @@ const iconButtonVariants = cva(
     variants: {
       tone: {
         outline:
-          'border-[#e2e7f4] bg-white text-[#0b1434] shadow-[0_1px_4px_rgba(15,29,66,0.04)]',
-        soft: 'border-transparent bg-[#f1f4fb] text-[#0b1434]',
-        primary: 'border-transparent bg-[#0d5bf2] text-white',
+          'border-border bg-card text-foreground shadow-[0_1px_4px_rgba(15,29,66,0.04)]',
+        soft: 'border-transparent bg-muted text-foreground',
+        primary: 'border-transparent bg-primary text-white',
       },
       size: {
         sm: 'size-[38px] [&_svg]:size-[19px]',

@@ -25,11 +25,11 @@ export function ProductsStatCard({
         <Box className="size-[32px]" strokeWidth={2.2} />
       </IconTile>
       <div className="min-w-0">
-        <p className="text-[15px] leading-none text-[#64708f]">{label}</p>
-        <p className="mt-2 text-[27px] leading-none font-bold tracking-[-0.01em] text-[#0b1434]">
+        <p className="text-[15px] leading-none text-muted-foreground">{label}</p>
+        <p className="mt-2 text-[27px] leading-none font-bold tracking-[-0.01em] text-foreground">
           {value}
         </p>
-        <p className="mt-2 text-[14px] leading-none text-[#64708f]">{caption}</p>
+        <p className="mt-2 text-[14px] leading-none text-muted-foreground">{caption}</p>
       </div>
       <CircleArrow tone="outline" label={actionLabel} className="ml-auto" />
     </SurfaceCard>

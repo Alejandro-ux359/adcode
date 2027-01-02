@@ -1,5 +1,6 @@
 import { Camera, Store } from 'lucide-react'
 import { TextField } from '@/components/ui/text-field'
+import { t } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import { storeInfoFields } from '../settings-content'
 
@@ -49,18 +50,18 @@ export function StoreInfoCard({ className }: { className?: string }) {
   return (
     <section
       className={cn(
-        'rounded-[18px] border border-[#e7ebf5] bg-white p-7 shadow-[0_4px_16px_rgba(15,29,66,0.04)]',
+        'rounded-stitch-card border border-border bg-card p-stitch-card-pad shadow-[0_2px_8px_rgba(16,27,58,0.04)]',
         className,
       )}
     >
       <div className="flex items-start gap-3.5">
-        <Store className="mt-0.5 size-[27px] shrink-0 text-[#14215a]" strokeWidth={2.1} />
+        <Store className="mt-0.5 size-[27px] shrink-0 text-foreground" strokeWidth={2.1} />
         <div>
-          <h2 className="text-[21px] leading-tight font-bold tracking-[-0.01em] text-[#0b1434]">
-            Información de la tienda
+          <h2 className="text-stitch-title-lg leading-tight font-bold tracking-[-0.01em] text-foreground">
+            {t('settings.storeInfo.title')}
           </h2>
-          <p className="mt-1.5 text-[14.5px] leading-snug text-[#3f4a69]">
-            Define el nombre y la descripción de tu tienda.
+          <p className="mt-1.5 text-[14.5px] leading-snug text-muted-foreground">
+            {t('settings.storeInfo.subtitle')}
           </p>
         </div>
       </div>
@@ -70,29 +71,29 @@ export function StoreInfoCard({ className }: { className?: string }) {
           <TextField
             id="store-name"
             name="store-name"
-            label={storeInfoFields.name.label}
+            label={t(storeInfoFields.name.labelKey)}
             defaultValue={storeInfoFields.name.value}
-            className="max-w-[392px] [&>label]:text-[16px] [&>label]:font-medium [&>label]:text-[#0b1434]"
-            inputClassName="h-[48px] rounded-[12px] border-[#dbe2f2] bg-[#fcfdff] px-4 text-[16px] font-semibold text-[#0b1434]"
+            className="max-w-[392px] [&>label]:text-[16px] [&>label]:font-medium [&>label]:text-foreground"
+            inputClassName="h-[48px] rounded-[12px] border-border bg-background px-4 text-[16px] font-semibold text-foreground"
           />
           <TextField
             id="store-description"
             name="store-description"
-            label={storeInfoFields.description.label}
+            label={t(storeInfoFields.description.labelKey)}
             defaultValue={storeInfoFields.description.value}
-            className="max-w-[392px] [&>label]:text-[16px] [&>label]:font-medium [&>label]:text-[#0b1434]"
-            inputClassName="h-[48px] rounded-[12px] border-[#dbe2f2] bg-[#fcfdff] px-4 text-[16px] font-semibold text-[#0b1434]"
+            className="max-w-[392px] [&>label]:text-[16px] [&>label]:font-medium [&>label]:text-foreground"
+            inputClassName="h-[48px] rounded-[12px] border-border bg-background px-4 text-[16px] font-semibold text-foreground"
           />
         </div>
 
-        <div className="flex h-[240px] w-full shrink-0 flex-col items-center justify-between rounded-[16px] bg-[#e9f1ff] px-4 pt-5 pb-4 xl:w-[208px]">
+        <div className="flex h-[240px] w-full shrink-0 flex-col items-center justify-between rounded-[16px] bg-muted px-4 pt-5 pb-4 xl:w-[208px]">
           <LogoBagIllustration />
           <button
             type="button"
-            className="flex h-[42px] w-full items-center justify-center gap-2 rounded-[12px] border border-[#d7e1f6] bg-white text-[14.5px] font-semibold text-[#1d5cf0] shadow-[0_2px_8px_rgba(15,29,66,0.05)]"
+            className="flex h-[42px] w-full items-center justify-center gap-2 rounded-[12px] border border-border bg-card text-[14.5px] font-semibold text-primary shadow-[0_2px_8px_rgba(16,27,58,0.05)]"
           >
             <Camera className="size-[18px]" strokeWidth={2.1} />
-            Cambiar logo
+            {t('settings.storeInfo.changeLogo')}
           </button>
         </div>
       </div>

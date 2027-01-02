@@ -42,7 +42,7 @@ export function TextField({
       {label ? (
         <label
           htmlFor={inputId}
-          className="text-[15.5px] font-medium text-[#0b1434]"
+          className="text-[15.5px] font-medium text-foreground"
         >
           {label}
         </label>
@@ -61,9 +61,9 @@ export function TextField({
             id={inputId}
             aria-invalid={error ? true : undefined}
             className={cn(
-              'min-h-[112px] w-full rounded-[12px] border border-[#dfe5f3] bg-white px-4 py-3 text-[15.5px] font-medium text-[#0b1434] outline-none placeholder:text-[#8b94ad] focus-visible:border-[#1d5cf0] resize-y',
+              'min-h-[112px] w-full rounded-[12px] border border-input bg-card px-4 py-3 text-[15.5px] font-medium text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primary resize-y',
               leading && 'pl-11',
-              error && 'border-[#e5484d] focus-visible:border-[#e5484d]',
+              error && 'border-destructive focus-visible:border-destructive',
               inputClassName,
             )}
             {...(rest as React.ComponentProps<'textarea'>)}
@@ -73,9 +73,9 @@ export function TextField({
             id={inputId}
             aria-invalid={error ? true : undefined}
             className={cn(
-              'h-[48px] w-full rounded-[12px] border border-[#dfe5f3] bg-white px-4 text-[15.5px] font-medium text-[#0b1434] outline-none placeholder:text-[#8b94ad] focus-visible:border-[#1d5cf0]',
+              'h-[48px] w-full rounded-[12px] border border-input bg-card px-4 text-[15.5px] font-medium text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primary',
               leading && 'pl-11',
-              error && 'border-[#e5484d] focus-visible:border-[#e5484d]',
+              error && 'border-destructive focus-visible:border-destructive',
               inputClassName,
             )}
             {...(rest as React.ComponentProps<'input'>)}
@@ -83,7 +83,7 @@ export function TextField({
         )}
       </div>
       {error ? (
-        <p role="alert" className="text-[13px] font-medium text-[#d92d20]">
+        <p role="alert" className="text-[13px] font-medium text-destructive">
           {error}
         </p>
       ) : null}

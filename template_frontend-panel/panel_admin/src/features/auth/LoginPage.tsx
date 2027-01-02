@@ -13,10 +13,14 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useAuth } from './auth'
+import { t, useLanguage } from '@/lib/i18n'
 
 export function LoginPage() {
   const { token, login } = useAuth()
   const [error, setError] = useState('')
+
+  // Se suscribe al idioma para re-renderizar al cambiarlo.
+  useLanguage()
 
   if (token) return <Navigate to="/" replace />
 
@@ -26,7 +30,7 @@ export function LoginPage() {
     try {
       await login(String(datos.get('email')), String(datos.get('password')))
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'No se pudo iniciar sesión.')
+      setError(err instanceof Error ? err.message : t('auth.loginError'))
     }
   }
 
@@ -42,9 +46,9 @@ export function LoginPage() {
         <Card className="w-full">
           <CardHeader>
             <CardTitle>
-              <h1 className="text-lg font-semibold tracking-tight">Entra a tu tienda</h1>
+              <h1 className="text-lg font-semibold tracking-tight">{t('auth.title')}</h1>
             </CardTitle>
-            <CardDescription>Accede al panel para administrar tu tienda.</CardDescription>
+            <CardDescription>{t('auth.subtitle')}</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={entrar} className="grid gap-4">
@@ -54,7 +58,7 @@ export function LoginPage() {
                 </Alert>
               )}
               <div className="grid gap-2">
-                <Label htmlFor="email">Correo</Label>
+                <Label htmlFor="email">{t('auth.email')}</Label>
                 <Input
                   id="email"
                   name="email"
@@ -65,7 +69,7 @@ export function LoginPage() {
                 />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="password">Contraseña</Label>
+                <Label htmlFor="password">{t('auth.password')}</Label>
                 <Input
                   id="password"
                   name="password"
@@ -75,7 +79,7 @@ export function LoginPage() {
                 />
               </div>
               <Button type="submit" size="lg">
-                Entrar
+                {t('auth.login')}
               </Button>
             </form>
           </CardContent>

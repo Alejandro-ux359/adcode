@@ -1,47 +1,49 @@
 import { Box, Home, Palette, Settings, SlidersHorizontal, User } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import type { TranslationKey } from '@/lib/i18n'
 
 export type ModuloNav = {
   to: string
-  texto: string
-  /** Nombre que se muestra en el breadcrumb del topbar. */
-  titulo: string
+  /** Clave de traducción del texto del enlace en el sidebar. */
+  textoKey: TranslationKey
+  /** Clave de traducción del nombre mostrado en el breadcrumb del topbar. */
+  tituloKey: TranslationKey
   Icono: LucideIcon
 }
 
 export type SeccionNav = {
-  titulo: string
+  tituloKey: TranslationKey
   modulos: ModuloNav[]
 }
 
 export const seccionesNav: SeccionNav[] = [
   {
-    titulo: 'General',
-    modulos: [{ to: '/', texto: 'Inicio', titulo: 'Inicio', Icono: Home }],
+    tituloKey: 'nav.section.general',
+    modulos: [{ to: '/', textoKey: 'nav.home', tituloKey: 'nav.home', Icono: Home }],
   },
   {
-    titulo: 'Tienda',
+    tituloKey: 'nav.section.store',
     modulos: [
-      { to: '/productos', texto: 'Productos', titulo: 'Productos', Icono: Box },
-      { to: '/tema', texto: 'Tema', titulo: 'Tema', Icono: Palette },
+      { to: '/productos', textoKey: 'nav.products', tituloKey: 'nav.products', Icono: Box },
+      { to: '/tema', textoKey: 'nav.theme', tituloKey: 'nav.theme', Icono: Palette },
       {
         to: '/diseno',
-        texto: 'Diseño del tema',
-        titulo: 'Diseño del tema',
+        textoKey: 'nav.design',
+        tituloKey: 'nav.design',
         Icono: SlidersHorizontal,
       },
     ],
   },
   {
-    titulo: 'Sistema',
+    tituloKey: 'nav.section.system',
     modulos: [
       {
         to: '/configuracion',
-        texto: 'Configuración',
-        titulo: 'Configuración',
+        textoKey: 'nav.settings',
+        tituloKey: 'nav.settings',
         Icono: Settings,
       },
-      { to: '/perfil', texto: 'Mi Perfil', titulo: 'Perfil', Icono: User },
+      { to: '/perfil', textoKey: 'nav.profile', tituloKey: 'nav.profile', Icono: User },
     ],
   },
 ]

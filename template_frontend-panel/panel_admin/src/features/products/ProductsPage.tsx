@@ -19,6 +19,8 @@ import {
   type ProductSort,
 } from './product-filters'
 import { useProducts } from './useProducts'
+import { t, useLanguage } from '@/lib/i18n'
+import { tWith } from './product-utils'
 
 const DEFAULT_PAGE_SIZE = 5
 
@@ -28,6 +30,8 @@ type DeleteTarget =
   | null
 
 export function ProductsPage() {
+  // Reacciona al cambio de idioma para que todo el subtree se vuelva a renderizar.
+  useLanguage()
   const {
     products,
     createProduct,
@@ -157,35 +161,39 @@ export function ProductsPage() {
 
   const deleteTitle =
     deleteTarget?.kind === 'bulk'
-      ? `Eliminar ${deleteTarget.ids.length} productos`
-      : 'Eliminar producto'
+      ? tWith('products.delete.titleBulk', {
+          count: deleteTarget.ids.length,
+        })
+      : t('products.delete.title')
 
   const deleteDescription =
     deleteTarget?.kind === 'bulk' ? (
       <>
-        ¿Seguro que quieres eliminar{' '}
-        <strong className="font-semibold text-[#0b1434]">
-          {deleteTarget.ids.length} productos
+        {t('products.delete.confirmPrefix')}{' '}
+        <strong className="font-semibold text-foreground">
+          {tWith('products.delete.bulkName', {
+            count: deleteTarget.ids.length,
+          })}
         </strong>
-        ? Esta acción no se puede deshacer.
+        {t('products.delete.confirmSuffix')}
       </>
     ) : deleteTarget?.kind === 'single' ? (
       <>
-        ¿Seguro que quieres eliminar{' '}
-        <strong className="font-semibold text-[#0b1434]">
+        {t('products.delete.confirmPrefix')}{' '}
+        <strong className="font-semibold text-foreground">
           {deleteTarget.product.name}
         </strong>
-        ? Esta acción no se puede deshacer.
+        {t('products.delete.confirmSuffix')}
       </>
     ) : null
 
   return (
     <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-[22px]">
       <PageHero
-        title="Productos"
-        subtitle="Administra el catálogo de tu tienda de forma simple y rápida."
+        title={t('products.page.title')}
+        subtitle={t('products.page.subtitle')}
         imageSrc="/image/page/bolsos.png"
-        imageAlt="Bolsas de compra azul y blanca"
+        imageAlt={t('products.page.heroImageAlt')}
         className="min-h-[130px] xl:h-[157px]"
         imageClassName="bottom-[-6px] left-[46px] hidden h-[146px] w-auto max-w-none md:block"
         contentClassName="px-6 sm:px-10 xl:pl-[323px] xl:pr-8"
@@ -203,7 +211,7 @@ export function ProductsPage() {
           className="flex h-[98px] items-center justify-center gap-3 rounded-[20px] bg-[linear-gradient(100deg,#0a57f3_0%,#2169f5_100%)] text-[17px] font-semibold text-white shadow-[0_10px_22px_rgba(20,88,240,0.28)]"
         >
           <Plus className="size-[28px]" strokeWidth={2.4} />
-          Agregar producto
+          {t('products.action.addProduct')}
         </button>
       </div>
 
@@ -223,29 +231,31 @@ export function ProductsPage() {
       />
 
       {activeSelectedIds.length > 0 ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[#d9e4fb] bg-[#f4f8ff] px-5 py-3">
-          <p className="text-[15px] font-medium text-[#0b1434]">
-            {activeSelectedIds.length}{' '}
-            {activeSelectedIds.length === 1
-              ? 'producto seleccionado'
-              : 'productos seleccionados'}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-border bg-muted px-5 py-3">
+          <p className="text-[15px] font-medium text-foreground">
+            {tWith(
+              activeSelectedIds.length === 1
+                ? 'products.selection.one'
+                : 'products.selection.many',
+              { count: activeSelectedIds.length },
+            )}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <ActionButton
               variant="outline"
               size="sm"
-              className="h-[40px] rounded-[10px] border-[#d3e0f7] px-4 text-[14px] font-semibold text-[#0b1434]"
+              className="h-[40px] rounded-[10px] border-border px-4 text-[14px] font-semibold text-foreground"
               onClick={() => handleBulkStatus('published')}
             >
-              Publicar
+              {t('products.action.publish')}
             </ActionButton>
             <ActionButton
               variant="outline"
               size="sm"
-              className="h-[40px] rounded-[10px] border-[#d3e0f7] px-4 text-[14px] font-semibold text-[#0b1434]"
+              className="h-[40px] rounded-[10px] border-border px-4 text-[14px] font-semibold text-foreground"
               onClick={() => handleBulkStatus('hidden')}
             >
-              Ocultar
+              {t('products.action.hide')}
             </ActionButton>
             <ActionButton
               variant="danger"
@@ -258,15 +268,15 @@ export function ProductsPage() {
                 })
               }
             >
-              Eliminar
+              {t('products.action.delete')}
             </ActionButton>
             <ActionButton
               variant="ghost"
               size="sm"
-              className="h-[40px] rounded-[10px] px-4 text-[14px] font-semibold text-[#64708f]"
+              className="h-[40px] rounded-[10px] px-4 text-[14px] font-semibold text-muted-foreground"
               onClick={() => setSelectedIds([])}
             >
-              Cancelar
+              {t('products.action.cancel')}
             </ActionButton>
           </div>
         </div>
@@ -283,15 +293,15 @@ export function ProductsPage() {
         onPageChange={setCurrentPage}
         emptyState={
           <div className="flex flex-col items-center gap-1.5">
-            <p className="text-[16px] font-semibold text-[#0b1434]">
+            <p className="text-[16px] font-semibold text-foreground">
               {hasActiveFilters
-                ? 'Sin resultados'
-                : 'Todavía no hay productos'}
+                ? t('products.empty.noResults')
+                : t('products.empty.noProducts')}
             </p>
-            <p className="text-[14px] text-[#64708f]">
+            <p className="text-[14px] text-muted-foreground">
               {hasActiveFilters
-                ? 'Prueba ajustar la búsqueda o los filtros.'
-                : 'Usa el botón "Agregar producto" para crear el primero.'}
+                ? t('products.empty.noResultsHint')
+                : t('products.empty.noProductsHint')}
             </p>
           </div>
         }
@@ -323,7 +333,7 @@ export function ProductsPage() {
         }}
         title={deleteTitle}
         description={deleteDescription}
-        confirmLabel="Eliminar"
+        confirmLabel={t('products.action.delete')}
         tone="danger"
         onConfirm={handleConfirmDelete}
       />

@@ -56,7 +56,7 @@ export function PageHero({
   return (
     <section
       className={cn(
-        'relative isolate overflow-hidden rounded-[22px] bg-[linear-gradient(104deg,#eef4ff_0%,#e2ecfe_44%,#cadcfe_100%)]',
+        'relative isolate overflow-hidden rounded-[22px] bg-[linear-gradient(104deg,#eef4ff_0%,#e2ecfe_44%,#cadcfe_100%)] dark:bg-[linear-gradient(104deg,#101a3c_0%,#132048_44%,#1a2a5e_100%)]',
         className,
       )}
     >
@@ -80,13 +80,13 @@ export function PageHero({
         <div className="min-w-0">
           <h1
             className={cn(
-              'font-bold tracking-[-0.01em] text-[#0b1434]',
+              'font-bold tracking-[-0.01em] text-foreground',
               titleClassName,
             )}
           >
             {title}
           </h1>
-          <p className={cn('text-[#1c2545]', subtitleClassName)}>
+          <p className={cn('text-foreground', subtitleClassName)}>
             {subtitle}
           </p>
         </div>

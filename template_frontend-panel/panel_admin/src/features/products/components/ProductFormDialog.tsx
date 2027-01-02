@@ -15,44 +15,53 @@ import {
 import { SelectField } from '@/components/ui/select-field'
 import { TextField } from '@/components/ui/text-field'
 import { ProductThumb } from './ProductThumb'
+import { t } from '@/lib/i18n'
 import {
   productCategories,
-  productCategoryOptions,
-  productStatusOptions,
+  getProductCategoryOptions,
+  getProductStatusOptions,
   productStatuses,
   productThumbKinds,
   type Product,
   type ProductInput,
 } from '../products-content'
-import { readProductImage } from '../product-utils'
-const productFormSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(2, 'El nombre debe tener al menos 2 caracteres.'),
-  descriptionShort: z
-    .string()
-    .trim()
-    .min(2, 'La descripción corta debe tener al menos 2 caracteres.')
-    .max(100, 'La descripción corta no puede superar los 100 caracteres.'),
-  descriptionLong: z
-    .string()
-    .trim()
-    .min(2, 'La descripción larga debe tener al menos 2 caracteres.'),
-  price: z
-    .number({ error: 'Ingresa un precio válido.' })
-    .min(0, 'El precio no puede ser negativo.'),
-  stock: z
-    .number({ error: 'Ingresa un stock válido.' })
-    .int('El stock debe ser un número entero.')
-    .min(0, 'El stock no puede ser negativo.'),
-  category: z.enum(productCategories),
-  status: z.enum(productStatuses),
-  thumbnail: z.enum(productThumbKinds),
-  image: z.string().optional(),
-  secondaryImages: z.array(z.string()).default([]),
-})
-type ProductFormValues = z.input<typeof productFormSchema>
+import { readProductImage, tWith } from '../product-utils'
+
+/**
+ * El esquema se construye en tiempo de render para que los mensajes de
+ * validación se resuelvan con `t()` en el idioma activo (no se congelan
+ * al cargar el módulo).
+ */
+function buildProductFormSchema() {
+  return z.object({
+    name: z
+      .string()
+      .trim()
+      .min(2, t('products.form.error.nameMin')),
+    descriptionShort: z
+      .string()
+      .trim()
+      .min(2, t('products.form.error.descriptionShortMin'))
+      .max(100, t('products.form.error.descriptionShortMax')),
+    descriptionLong: z
+      .string()
+      .trim()
+      .min(2, t('products.form.error.descriptionLongMin')),
+    price: z
+      .number({ error: t('products.form.error.priceInvalid') })
+      .min(0, t('products.form.error.priceNegative')),
+    stock: z
+      .number({ error: t('products.form.error.stockInvalid') })
+      .int(t('products.form.error.stockInteger'))
+      .min(0, t('products.form.error.stockNegative')),
+    category: z.enum(productCategories),
+    status: z.enum(productStatuses),
+    thumbnail: z.enum(productThumbKinds),
+    image: z.string().optional(),
+    secondaryImages: z.array(z.string()).default([]),
+  })
+}
+type ProductFormValues = z.input<ReturnType<typeof buildProductFormSchema>>
 const defaultFormValues: ProductFormValues = {
   name: '',
   descriptionShort: '',
@@ -155,7 +164,7 @@ type ProductFormProps = {
 }
 function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
   const { control, handleSubmit } = useForm<ProductFormValues>({
-    resolver: zodResolver(productFormSchema),
+    resolver: zodResolver(buildProductFormSchema()),
     defaultValues: toFormValues(product),
   })
   const [imageError, setImageError] = useState('')
@@ -173,11 +182,11 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
     if (!file) return
     setImageError('')
     if (!file.type.startsWith('image/')) {
-      setImageError('Selecciona un archivo de imagen válido.')
+      setImageError(t('products.form.error.invalidImage'))
       return
     }
     if (file.size > 5 * 1024 * 1024) {
-      setImageError('La imagen no puede superar 5 MB.')
+      setImageError(t('products.form.error.imageTooLarge'))
       return
     }
     setImageLoading(true)
@@ -185,7 +194,7 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
       const dataUrl = await readProductImage(file)
       onChange(dataUrl)
     } catch {
-      setImageError('No se pudo procesar la imagen.')
+      setImageError(t('products.form.error.imageProcessFailed'))
     } finally {
       setImageLoading(false)
     }
@@ -201,20 +210,18 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
     const list = Array.from(files)
     const availableSlots = MAX_SECONDARY_IMAGES - secondaryImages.length
     if (availableSlots <= 0) {
-      setSecondaryError(
-        'Ya alcanzaste el máximo de 6 imágenes secundarias por producto.',
-      )
+      setSecondaryError(t('products.form.error.secondaryLimitReached'))
       return
     }
     const toProcess = list.slice(0, availableSlots)
     const added: string[] = []
     for (const file of toProcess) {
       if (!file.type.startsWith('image/')) {
-        setSecondaryError('Selecciona solo archivos de imagen.')
+        setSecondaryError(t('products.form.error.imagesOnly'))
         continue
       }
       if (file.size > 5 * 1024 * 1024) {
-        setSecondaryError('Cada imagen no puede superar 5 MB.')
+        setSecondaryError(t('products.form.error.secondaryImageTooLarge'))
         continue
       }
       try {
@@ -222,7 +229,7 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
         const dataUrl = await readProductImage(file)
         added.push(dataUrl)
       } catch {
-        setSecondaryError('No se pudo procesar una imagen secundaria.')
+        setSecondaryError(t('products.form.error.secondaryProcessFailed'))
       } finally {
         setSecondaryLoading(false)
       }
@@ -233,9 +240,7 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
       onChange(next)
     }
     if (list.length > availableSlots || secondaryImages.length + added.length >= MAX_SECONDARY_IMAGES) {
-      setSecondaryError(
-        'Se alcanzó el máximo de 6 imágenes secundarias por producto.',
-      )
+      setSecondaryError(t('products.form.error.secondaryMaxReached'))
     }
   }
   return (
@@ -251,9 +256,9 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
             name="name"
             render={({ field, fieldState }) => (
               <TextField
-                label="Nombre"
+                label={t('products.form.name')}
                 name={field.name}
-                placeholder="Ej. Zapatillas Urbanas"
+                placeholder={t('products.form.namePlaceholder')}
                 className="sm:col-span-2"
                 value={field.value}
                 onChange={(event) => field.onChange(event.target.value)}
@@ -267,9 +272,9 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
             name="descriptionShort"
             render={({ field, fieldState }) => (
               <TextField
-                label="Descripción corta"
+                label={t('products.form.descriptionShort')}
                 name={field.name}
-                placeholder="Describe el producto brevemente"
+                placeholder={t('products.form.descriptionShortPlaceholder')}
                 maxLength={100}
                 className="sm:col-span-2"
                 value={field.value}
@@ -284,9 +289,9 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
             name="descriptionLong"
             render={({ field, fieldState }) => (
               <TextField
-                label="Descripción larga"
+                label={t('products.form.descriptionLong')}
                 name={field.name}
-                placeholder="Describe el producto con más detalle"
+                placeholder={t('products.form.descriptionLongPlaceholder')}
                 multiline
                 className="sm:col-span-2"
                 value={field.value}
@@ -301,39 +306,39 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
             name="image"
             render={({ field }) => (
               <div className="flex flex-col gap-2 sm:col-span-2">
-                <span className="text-[15.5px] font-medium text-[#0b1434]">
-                  Imagen del producto
+                <span className="text-[15.5px] font-medium text-foreground">
+                  {t('products.form.image')}
                 </span>
-                <div className="flex flex-wrap items-center gap-4 rounded-[14px] border border-dashed border-[#d7e0f3] bg-[#fafbff] p-4">
+                <div className="flex flex-wrap items-center gap-4 rounded-[14px] border border-dashed border-border bg-muted p-4">
                   <ProductThumb
                     src={field.value}
-                    alt="Vista previa del producto"
+                    alt={t('products.form.imagePreviewAlt')}
                     className="h-[86px] w-[118px]"
                   />
                   <div className="flex min-w-0 flex-1 flex-col gap-2">
                     <div className="flex flex-wrap items-center gap-2">
                       <label
                         htmlFor="product-image-input"
-                        className="inline-flex h-[42px] cursor-pointer items-center justify-center gap-2 rounded-[12px] border border-[#cfdcf7] bg-white px-4 text-[14px] font-semibold text-[#1d5cf0] shadow-[0_2px_8px_rgba(15,29,66,0.04)] transition-colors hover:bg-[#f5f8ff]"
+                        className="inline-flex h-[42px] cursor-pointer items-center justify-center gap-2 rounded-[12px] border border-border bg-card px-4 text-[14px] font-semibold text-primary shadow-[0_2px_8px_rgba(15,29,66,0.04)] transition-colors hover:bg-muted"
                       >
                         <ImagePlus className="size-[18px]" strokeWidth={2} />
                         {imageLoading
-                          ? 'Procesando...'
+                          ? t('products.form.processing')
                           : field.value
-                            ? 'Cambiar imagen'
-                            : 'Subir imagen'}
+                            ? t('products.form.changeImage')
+                            : t('products.form.uploadImage')}
                       </label>
                       {field.value ? (
                         <button
                           type="button"
-                          className="inline-flex h-[42px] items-center justify-center gap-2 rounded-[12px] px-3 text-[14px] font-semibold text-[#64708f] transition-colors hover:bg-[#f1f4fb]"
+                          className="inline-flex h-[42px] items-center justify-center gap-2 rounded-[12px] px-3 text-[14px] font-semibold text-muted-foreground transition-colors hover:bg-muted"
                           onClick={() => {
                             field.onChange(undefined)
                             setImageError('')
                           }}
                         >
                           <X className="size-[17px]" strokeWidth={2.2} />
-                          Quitar
+                          {t('products.form.remove')}
                         </button>
                       ) : null}
                       <input
@@ -349,14 +354,13 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
                         }}
                       />
                     </div>
-                    <p className="text-[13px] leading-snug text-[#64708f]">
-                      PNG, JPG o WebP (máx. 5 MB). Si no subís una imagen se
-                      usa el ícono de respaldo.
+                    <p className="text-[13px] leading-snug text-muted-foreground">
+                      {t('products.form.imageHint')}
                     </p>
                     {imageError ? (
                       <p
                         role="alert"
-                        className="text-[13px] font-medium text-[#d92d20]"
+                        className="text-[13px] font-medium text-destructive"
                       >
                         {imageError}
                       </p>
@@ -379,22 +383,27 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
                 <div className="flex flex-col gap-2 sm:col-span-2">
                   {secondaryImages.length > 0 ? (
                     <>
-                      <span className="text-[15.5px] font-medium text-[#0b1434]">
-                        Imágenes secundarias
+                      <span className="text-[15.5px] font-medium text-foreground">
+                        {t('products.form.secondaryImages')}
                       </span>
                       <div className="flex flex-wrap gap-2 max-h-[220px] overflow-y-auto">
                         {secondaryImages.map((src, i) => (
                           <div key={i} className="relative group shrink-0">
                             <ProductThumb
                               src={src}
-                              alt={'Imagen secundaria ' + (i + 1)}
+                              alt={tWith('products.form.secondaryImageAlt', {
+                                n: i + 1,
+                              })}
                               className="h-[86px] w-[118px]"
                             />
                             <button
                               type="button"
                               onClick={() => remove(i)}
-                              className="absolute -top-2 -right-2 h-[24px] w-[24px] rounded-full border border-[#dfe5f3] bg-white text-[#d92d20] text-[10px] font-bold hover:bg-[#fdecea] transition-colors"
-                              aria-label={'Quitar imagen secundaria ' + (i + 1)}
+                              className="absolute -top-2 -right-2 h-[24px] w-[24px] rounded-full border border-input bg-card text-destructive text-[10px] font-bold hover:bg-destructive/10 transition-colors"
+                              aria-label={tWith(
+                                'products.form.removeSecondaryImage',
+                                { n: i + 1 },
+                              )}
                             >
                               ×
                             </button>
@@ -404,10 +413,12 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
                       <div className="mt-2">
                         <label
                           htmlFor="secondary-images-input"
-                          className="inline-flex h-[42px] cursor-pointer items-center justify-center gap-2 rounded-[12px] border border-[#cfdcf7] bg-white px-4 text-[14px] font-semibold text-[#1d5cf0] shadow-[0_2px_8px_rgba(15,29,66,0.04)] transition-colors hover:bg-[#f5f8ff]"
+                          className="inline-flex h-[42px] cursor-pointer items-center justify-center gap-2 rounded-[12px] border border-border bg-card px-4 text-[14px] font-semibold text-primary shadow-[0_2px_8px_rgba(15,29,66,0.04)] transition-colors hover:bg-muted"
                         >
                           <ImagePlus className="size-[18px]" strokeWidth={2} />
-                          {secondaryLoading ? 'Procesando...' : 'Agregar imágenes secundarias'}
+                          {secondaryLoading
+                            ? t('products.form.processing')
+                            : t('products.form.addSecondaryImages')}
                         </label>
                         <input
                           id="secondary-images-input"
@@ -431,23 +442,23 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
                       {secondaryError ? (
                         <p
                           role="alert"
-                          className="text-[13px] font-medium text-[#d92d20]"
+                          className="text-[13px] font-medium text-destructive"
                         >
                           {secondaryError}
                         </p>
                       ) : null}
-                      <p className="text-[13px] leading-snug text-[#64708f]">
-                        PNG, JPG o WebP (máx. 5 MB cada una).
+                      <p className="text-[13px] leading-snug text-muted-foreground">
+                        {t('products.form.secondaryHint')}
                       </p>
                     </>
                   ) : (
                     <>
                       <label
                         htmlFor="secondary-images-input"
-                        className="inline-flex h-[42px] cursor-pointer items-center justify-center gap-2 rounded-[12px] border border-[#cfdcf7] bg-white px-4 text-[14px] font-semibold text-[#1d5cf0] shadow-[0_2px_8px_rgba(15,29,66,0.04)] transition-colors hover:bg-[#f5f8ff]"
+                        className="inline-flex h-[42px] cursor-pointer items-center justify-center gap-2 rounded-[12px] border border-border bg-card px-4 text-[14px] font-semibold text-primary shadow-[0_2px_8px_rgba(15,29,66,0.04)] transition-colors hover:bg-muted"
                       >
                         <ImagePlus className="size-[18px]" strokeWidth={2} />
-                        Agregar imágenes secundarias
+                        {t('products.form.addSecondaryImages')}
                       </label>
                       <input
                         id="secondary-images-input"
@@ -478,7 +489,7 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
             name="price"
             render={({ field, fieldState }) => (
               <PriceField
-                label="Precio (CUP)"
+                label={t('products.form.price')}
                 name={field.name}
                 value={field.value}
                 onChange={field.onChange}
@@ -492,7 +503,7 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
             name="stock"
             render={({ field, fieldState }) => (
               <TextField
-                label="Stock"
+                label={t('products.form.stock')}
                 name={field.name}
                 type="number"
                 inputMode="numeric"
@@ -520,9 +531,9 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
             name="category"
             render={({ field, fieldState }) => (
               <SelectField
-                label="Categoría"
+                label={t('products.form.category')}
                 value={field.value}
-                options={productCategoryOptions}
+                options={getProductCategoryOptions()}
                 onChange={field.onChange}
                 error={fieldState.error?.message}
               />
@@ -533,9 +544,9 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
             name="status"
             render={({ field, fieldState }) => (
               <SelectField
-                label="Estado"
+                label={t('products.form.status')}
                 value={field.value}
-                options={productStatusOptions}
+                options={getProductStatusOptions()}
                 onChange={field.onChange}
                 error={fieldState.error?.message}
               />
@@ -543,14 +554,14 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
           />
         </div>
       </div>
-      <DialogFooter className="border-t border-[#eef0f7] px-6 py-4">
+      <DialogFooter className="border-t border-border px-6 py-4">
         <ActionButton
           variant="outline"
           size="sm"
-          className="h-[46px] rounded-[12px] px-5 text-[14.5px] font-semibold text-[#0b1434]"
+          className="h-[46px] rounded-[12px] px-5 text-[14.5px] font-semibold text-foreground"
           onClick={onCancel}
         >
-          Cancelar
+          {t('products.action.cancel')}
         </ActionButton>
         <ActionButton
           type="submit"
@@ -558,7 +569,9 @@ function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
           size="sm"
           className="h-[46px] rounded-[12px] px-5 text-[14.5px] font-semibold"
         >
-          {product ? 'Guardar cambios' : 'Agregar producto'}
+          {product
+            ? t('products.form.saveChanges')
+            : t('products.action.addProduct')}
         </ActionButton>
       </DialogFooter>
     </form>
@@ -582,12 +595,14 @@ export function ProductFormDialog({
       <DialogContent className="max-w-[620px] gap-0 overflow-hidden p-0">
         <DialogHeader className="pt-6 pr-14 pb-4 pl-6">
           <DialogTitle>
-            {editing ? 'Editar producto' : 'Agregar producto'}
+            {editing
+              ? t('products.form.editTitle')
+              : t('products.action.addProduct')}
           </DialogTitle>
           <DialogDescription>
             {editing
-              ? 'Actualiza la información del producto y guarda los cambios.'
-              : 'Completa los datos para agregar un nuevo producto al catálogo.'}
+              ? t('products.form.editDescription')
+              : t('products.form.addDescription')}
           </DialogDescription>
         </DialogHeader>
         {open ? (

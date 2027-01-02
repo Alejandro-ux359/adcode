@@ -7,7 +7,7 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        info: "bg-[#e7eefe] text-[#1d5cf0]",
+        info: "bg-muted text-primary",
         accent: "bg-[#ece8fd] text-[#6447d8]",
         success: "bg-[#e2f3e9] text-[#1c9d53]",
       },

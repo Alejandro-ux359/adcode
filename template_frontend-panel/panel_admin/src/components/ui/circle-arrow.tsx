@@ -9,9 +9,9 @@ const circleArrowVariants = cva(
     variants: {
       tone: {
         outline:
-          "border border-[#e5e9f4] bg-white text-[#0b1434] shadow-[0_2px_8px_rgba(15,29,66,0.07)]",
+          "border border-border bg-card text-foreground shadow-[0_2px_8px_rgba(15,29,66,0.07)]",
         primary:
-          "bg-white text-[#1d5cf0] shadow-[0_6px_16px_rgba(8,30,100,0.18)]",
+          "bg-card text-primary shadow-[0_6px_16px_rgba(8,30,100,0.18)]",
       },
     },
     defaultVariants: {

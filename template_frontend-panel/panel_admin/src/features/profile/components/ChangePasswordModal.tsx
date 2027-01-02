@@ -73,8 +73,8 @@ export function ChangePasswordModal({
     <Modal open={open} onClose={onClose} title={t('modal.password.title')}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4">
         <div className="flex items-center gap-2">
-          <Lock className="size-4 text-[#1d5cf0]" strokeWidth={2} />
-          <span className="text-[13px] font-medium text-[#64708f]">
+          <Lock className="size-4 text-primary" strokeWidth={2} />
+          <span className="text-[13px] font-medium text-muted-foreground">
             {passwordSet
               ? 'Verifica tu contraseña actual'
               : 'Establece tu contraseña'}
@@ -88,10 +88,10 @@ export function ChangePasswordModal({
               id="cp-current"
               type="password"
               {...form.register('current')}
-              className="h-[44px] rounded-[10px] border border-[#dfe5f3] px-3 text-[15px] focus-visible:ring-[#1d5cf0]"
+              className="h-[44px] rounded-[10px] border border-input px-3 text-[15px] focus-visible:ring-primary"
             />
             {form.formState.errors.current?.message && (
-              <p className="text-[12px] text-[#dc2626]">
+              <p className="text-[12px] text-destructive">
                 {form.formState.errors.current.message}
               </p>
             )}
@@ -102,10 +102,10 @@ export function ChangePasswordModal({
               id="cp-new"
               type="password"
               {...form.register('newPassword')}
-              className="h-[44px] rounded-[10px] border border-[#dfe5f3] px-3 text-[15px] focus-visible:ring-[#1d5cf0]"
+              className="h-[44px] rounded-[10px] border border-input px-3 text-[15px] focus-visible:ring-primary"
             />
             {form.formState.errors.newPassword?.message && (
-              <p className="text-[12px] text-[#dc2626]">
+              <p className="text-[12px] text-destructive">
                 {form.formState.errors.newPassword.message}
               </p>
             )}
@@ -116,10 +116,10 @@ export function ChangePasswordModal({
               id="cp-confirm"
               type="password"
               {...form.register('confirm')}
-              className="h-[44px] rounded-[10px] border border-[#dfe5f3] px-3 text-[15px] focus-visible:ring-[#1d5cf0]"
+              className="h-[44px] rounded-[10px] border border-input px-3 text-[15px] focus-visible:ring-primary"
             />
             {form.formState.errors.confirm?.message && (
-              <p className="text-[12px] text-[#dc2626]">
+              <p className="text-[12px] text-destructive">
                 {form.formState.errors.confirm.message}
               </p>
             )}
@@ -132,7 +132,7 @@ export function ChangePasswordModal({
             <span>{message}</span>
           </div>
         ) : status === 'error' ? (
-          <div className="flex items-center gap-2 rounded-lg bg-[#fdecea] px-3 py-2 text-[13px] text-[#dc2626]">
+          <div className="flex items-center gap-2 rounded-lg bg-destructive/10 px-3 py-2 text-[13px] text-destructive">
             <AlertCircle className="size-4 shrink-0" strokeWidth={2} />
             <span>{message}</span>
           </div>
@@ -147,7 +147,7 @@ export function ChangePasswordModal({
           <Button
             type="submit"
             disabled={form.formState.isSubmitting}
-            className="bg-[#1d5cf0] text-white hover:bg-[#1558f2]"
+            className="bg-primary text-white hover:bg-primary"
           >
             {form.formState.isSubmitting ? (
               <>

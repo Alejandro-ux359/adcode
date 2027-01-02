@@ -10,6 +10,7 @@ export type PillTabItem = {
 type PillTabsProps = {
   items: PillTabItem[]
   activeId: string
+  onChange?: (id: string) => void
   className?: string
   itemClassName?: string
 }
@@ -17,6 +18,7 @@ type PillTabsProps = {
 export function PillTabs({
   items,
   activeId,
+  onChange,
   className,
   itemClassName,
 }: PillTabsProps) {
@@ -33,11 +35,12 @@ export function PillTabs({
             type="button"
             role="tab"
             aria-selected={active}
+            onClick={() => onChange?.(id)}
             className={cn(
               'inline-flex h-[52px] shrink-0 items-center gap-2.5 rounded-[15px] px-5 text-[15.5px] font-semibold transition-colors',
               active
                 ? 'bg-[linear-gradient(100deg,#0b58f2_0%,#1e67f4_100%)] text-white shadow-[0_8px_18px_rgba(20,88,240,0.24)]'
-                : 'border border-[#e2e7f4] bg-white text-[#0b1434] shadow-[0_1px_6px_rgba(15,29,66,0.03)]',
+                : 'border border-border bg-card text-foreground shadow-[0_1px_6px_rgba(15,29,66,0.03)]',
               itemClassName,
             )}
           >

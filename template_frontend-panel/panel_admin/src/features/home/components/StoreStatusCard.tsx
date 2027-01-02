@@ -40,8 +40,8 @@ export function StoreStatusCard({
         <StoreStatusGlyph />
       </IconTile>
       <div className="min-w-0">
-        <p className="text-[15px] leading-none text-[#64708f]">{label}</p>
-        <p className="mt-2 text-[27px] leading-none font-bold tracking-[-0.01em] text-[#0b1434]">
+        <p className="text-[15px] leading-none text-muted-foreground">{label}</p>
+        <p className="mt-2 text-[27px] leading-none font-bold tracking-[-0.01em] text-foreground">
           {value}
         </p>
         <p className="mt-2 text-[14px] leading-none font-medium text-[#1c9d55]">

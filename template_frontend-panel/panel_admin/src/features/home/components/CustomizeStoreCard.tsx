@@ -43,22 +43,22 @@ export function CustomizeStoreCard({
   return (
     <section
       className={cn(
-        'relative isolate min-h-[300px] overflow-hidden rounded-[20px] border border-[#e4eaf9] bg-[linear-gradient(125deg,#f2f6ff_0%,#e7eefe_50%,#dbe6fd_100%)] shadow-[0_2px_16px_rgba(15,29,66,0.04)] xl:min-h-[320px]',
+        'relative isolate min-h-[300px] overflow-hidden rounded-[20px] border border-border bg-[linear-gradient(125deg,#f2f6ff_0%,#e7eefe_50%,#dbe6fd_100%)] dark:bg-[linear-gradient(125deg,#131e46_0%,#16234f_50%,#1b2c60_100%)] shadow-[0_2px_16px_rgba(15,29,66,0.04)] xl:min-h-[320px]',
         className,
       )}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -top-24 -left-20 size-72 rounded-full bg-white/50 blur-2xl" />
         <div className="absolute -right-16 -bottom-24 size-[340px] rounded-full bg-[#cbd9fd]/80 blur-2xl" />
-        <div className="absolute top-8 right-[34%] size-40 rounded-full bg-[#e9efff]/80 blur-xl" />
+        <div className="absolute top-8 right-[34%] size-40 rounded-full bg-muted/80 blur-xl" />
       </div>
 
       <div className="relative z-10 flex min-h-[300px] flex-col justify-center px-7 py-8 xl:min-h-[320px]">
         <div className="max-w-full md:max-w-[58%]">
-          <h2 className="text-[25px] leading-[1.35] font-bold tracking-[-0.01em] whitespace-pre-line text-[#0b1434] xl:text-[28px]">
+          <h2 className="text-[25px] leading-[1.35] font-bold tracking-[-0.01em] whitespace-pre-line text-foreground xl:text-[28px]">
             {title}
           </h2>
-          <p className="mt-4 max-w-[356px] text-[14.5px] leading-[1.7] text-[#2a3454] xl:text-[15px] xl:leading-[1.8] 2xl:text-[16px] 2xl:leading-[1.85]">
+          <p className="mt-4 max-w-[356px] text-[14.5px] leading-[1.7] text-foreground xl:text-[15px] xl:leading-[1.8] 2xl:text-[16px] 2xl:leading-[1.85]">
             {description}
           </p>
           <button

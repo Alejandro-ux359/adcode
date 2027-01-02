@@ -1,19 +1,23 @@
 import { RefreshCw } from 'lucide-react'
 import { ActionButton } from '@/components/ui/action-button'
 import { PageHero } from '@/components/ui/page-hero'
+import { t, useLanguage } from '@/lib/i18n'
 import { ComponentPalette } from './components/ComponentPalette'
 import { DesignToolbar } from './components/DesignToolbar'
 import { StorePreview } from './components/StorePreview'
 import { ThemeOptionsPanel } from './components/ThemeOptionsPanel'
 
 export function DesignPage() {
+  // Vuelve a renderizar toda la subtree al cambiar el idioma.
+  useLanguage()
+
   return (
     <div className="mx-auto flex w-full max-w-[1500px] flex-col">
       <PageHero
-        title="Diseño del tema"
-        subtitle="Personaliza el aspecto de tu tienda de forma fácil y visual."
+        title={t('design.page.title')}
+        subtitle={t('design.page.subtitle')}
         imageSrc="/image/page/tablet_pencil.png"
-        imageAlt="Tableta con lápiz de diseño"
+        imageAlt={t('design.page.imageAlt')}
         className="min-h-[108px] xl:h-[116px]"
         imageClassName="bottom-0 left-[20px] hidden h-[168px] w-auto max-w-none md:block"
         contentClassName="px-6 sm:px-10 xl:pl-[238px] xl:pr-6"
@@ -22,10 +26,10 @@ export function DesignPage() {
         action={
           <ActionButton
             variant="outline"
-            className="h-[50px] rounded-[12px] border-[#9db7f4] bg-white px-5 text-[15px] font-semibold text-[#1d5cf0] shadow-[0_2px_8px_rgba(15,29,66,0.04)]"
+            className="h-[50px] rounded-[12px] border-[#9db7f4] bg-card px-5 text-[15px] font-semibold text-primary shadow-[0_2px_8px_rgba(15,29,66,0.04)]"
           >
             <RefreshCw className="size-[18px]" strokeWidth={2.2} />
-            Restablecer cambios
+            {t('design.page.reset')}
           </ActionButton>
         }
       />

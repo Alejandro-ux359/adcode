@@ -222,7 +222,7 @@ export function StorePreview({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'flex h-[552px] flex-col overflow-hidden rounded-[14px] border border-[#e8ebf4] bg-white shadow-[0_8px_26px_rgba(15,29,66,0.07)]',
+        'flex h-[552px] flex-col overflow-hidden rounded-[14px] border border-border bg-white shadow-[0_8px_26px_rgba(15,29,66,0.07)]',
         className,
       )}
     >
@@ -230,15 +230,15 @@ export function StorePreview({ className }: { className?: string }) {
         <span className="grid size-[22px] place-items-center rounded-[6px] bg-[#1f6ef5] text-white">
           <ShoppingBag className="size-[13px]" strokeWidth={2.2} />
         </span>
-        <span className="text-[13px] font-bold tracking-[-0.01em] text-[#0f1830]">
+        <span className="text-[13px] font-bold tracking-[-0.01em] text-foreground">
           Mi Tienda
         </span>
-        <span className="ml-[22px] flex items-center gap-4 text-[9.5px] font-medium text-[#202a44]">
+        <span className="ml-[22px] flex items-center gap-4 text-[9.5px] font-medium text-foreground">
           <span>Inicio</span>
           <span>Tienda</span>
           <span>Contacto</span>
         </span>
-        <span className="ml-auto flex items-center gap-3.5 text-[#0f1830]">
+        <span className="ml-auto flex items-center gap-3.5 text-foreground">
           <Search className="size-[15px]" strokeWidth={2.2} />
           <span className="relative">
             <ShoppingCart className="size-[15px]" strokeWidth={2.2} />
@@ -276,7 +276,7 @@ export function StorePreview({ className }: { className?: string }) {
       </div>
 
       <div className="shrink-0 pt-[30px] text-center">
-        <h3 className="text-[21px] leading-none font-bold tracking-[-0.01em] text-[#101728]">
+        <h3 className="text-[21px] leading-none font-bold tracking-[-0.01em] text-foreground">
           Productos destacados
         </h3>
         <span className="mx-auto mt-2.5 block h-[2.5px] w-[34px] rounded-full bg-[#2f6df6]" />

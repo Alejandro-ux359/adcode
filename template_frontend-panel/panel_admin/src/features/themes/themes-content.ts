@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import { Gift, LayoutGrid, Crown } from 'lucide-react'
+import { t } from '@/lib/i18n'
 
 export type ThemePreviewVariant = 'modern' | 'elegance' | 'tech'
 export type ThemeBadgeTone = 'info' | 'accent'
@@ -21,42 +22,45 @@ export type ThemeItem = {
   cta: 'preview' | 'activate'
 }
 
-export const themeFilterTabs: ThemeFilterTab[] = [
-  { id: 'all', label: 'Todos (3)', Icono: LayoutGrid },
-  { id: 'free', label: 'Gratuitos (1)', Icono: Gift },
-  { id: 'premium', label: 'Premium (2)', Icono: Crown },
-]
+// Los textos se resuelven con t() en cada render (no al cargar el módulo)
+// para que respondan al cambio de idioma. Los ids se mantienen estables.
+export function getThemeFilterTabs(): ThemeFilterTab[] {
+  return [
+    { id: 'all', label: `${t('themes.filter.all')} (3)`, Icono: LayoutGrid },
+    { id: 'free', label: `${t('themes.filter.free')} (1)`, Icono: Gift },
+    { id: 'premium', label: `${t('themes.filter.premium')} (2)`, Icono: Crown },
+  ]
+}
 
-export const themes: ThemeItem[] = [
-  {
-    id: 'modern-store',
-    name: 'Modern Store',
-    description:
-      'Un tema moderno y elegante, perfecto para cualquier tipo de tienda.',
-    preview: 'modern',
-    badgeLabel: 'Gratis',
-    badgeTone: 'info',
-    current: true,
-    cta: 'preview',
-  },
-  {
-    id: 'elegance-shop',
-    name: 'Elegance Shop',
-    description:
-      'Diseño sofisticado y minimalista, ideal para destacar tus productos.',
-    preview: 'elegance',
-    badgeLabel: 'Premium',
-    badgeTone: 'accent',
-    cta: 'activate',
-  },
-  {
-    id: 'techstore',
-    name: 'TechStore',
-    description:
-      'Un tema moderno orientado a tiendas de tecnología y gadgets.',
-    preview: 'tech',
-    badgeLabel: 'Premium',
-    badgeTone: 'accent',
-    cta: 'preview',
-  },
-]
+export function getThemes(): ThemeItem[] {
+  return [
+    {
+      id: 'modern-store',
+      name: t('themes.items.modern.name'),
+      description: t('themes.items.modern.description'),
+      preview: 'modern',
+      badgeLabel: t('themes.badge.free'),
+      badgeTone: 'info',
+      current: true,
+      cta: 'preview',
+    },
+    {
+      id: 'elegance-shop',
+      name: t('themes.items.elegance.name'),
+      description: t('themes.items.elegance.description'),
+      preview: 'elegance',
+      badgeLabel: t('themes.badge.premium'),
+      badgeTone: 'accent',
+      cta: 'activate',
+    },
+    {
+      id: 'techstore',
+      name: t('themes.items.tech.name'),
+      description: t('themes.items.tech.description'),
+      preview: 'tech',
+      badgeLabel: t('themes.badge.premium'),
+      badgeTone: 'accent',
+      cta: 'preview',
+    },
+  ]
+}

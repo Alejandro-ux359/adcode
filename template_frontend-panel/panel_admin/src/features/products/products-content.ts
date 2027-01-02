@@ -1,3 +1,5 @@
+import { t } from '@/lib/i18n'
+
 export const productThumbKinds = [
   'sneaker',
   'tshirt',
@@ -45,43 +47,52 @@ export type ProductStat = {
   id: string
   kind: ProductStatKind
   value: string
+  /** Clave de traducción (`products.*`); se resuelve con `t()` al renderizar. */
   label: string
 }
 
-export const productStatusLabels: Record<ProductStatus, string> = {
-  published: 'Publicado',
-  hidden: 'Oculto',
+/** Etiquetas resueltas en tiempo de render (no se congelan al cargar el módulo). */
+export function getProductStatusLabel(status: ProductStatus): string {
+  return t(`products.status.${status}`)
 }
 
-export const productCategoryLabels: Record<ProductCategory, string> = {
-  calzado: 'Calzado',
-  ropa: 'Ropa',
-  accesorios: 'Accesorios',
-  bolsos: 'Bolsos',
+export function getProductCategoryLabel(category: ProductCategory): string {
+  return t(`products.category.${category}`)
 }
 
-export const productThumbLabels: Record<ProductThumbKind, string> = {
-  sneaker: 'Zapatilla',
-  tshirt: 'Camiseta',
-  cap: 'Gorra',
-  backpack: 'Mochila',
-  sunglasses: 'Gafas de sol',
+export function getProductThumbLabel(kind: ProductThumbKind): string {
+  return t(`products.thumb.${kind}`)
 }
 
-export const productStatusOptions = productStatuses.map((value) => ({
-  value,
-  label: productStatusLabels[value],
-}))
+export function getProductStatusOptions(): {
+  value: ProductStatus
+  label: string
+}[] {
+  return productStatuses.map((value) => ({
+    value,
+    label: getProductStatusLabel(value),
+  }))
+}
 
-export const productCategoryOptions = productCategories.map((value) => ({
-  value,
-  label: productCategoryLabels[value],
-}))
+export function getProductCategoryOptions(): {
+  value: ProductCategory
+  label: string
+}[] {
+  return productCategories.map((value) => ({
+    value,
+    label: getProductCategoryLabel(value),
+  }))
+}
 
-export const productThumbOptions = productThumbKinds.map((value) => ({
-  value,
-  label: productThumbLabels[value],
-}))
+export function getProductThumbOptions(): {
+  value: ProductThumbKind
+  label: string
+}[] {
+  return productThumbKinds.map((value) => ({
+    value,
+    label: getProductThumbLabel(value),
+  }))
+}
 
 export const initialProducts: Product[] = [
   {
@@ -152,9 +163,11 @@ export function buildProductStats(products: Product[]): ProductStat[] {
     (product) => product.status === 'published',
   ).length
   const hidden = total - active
+  // `label` guarda la clave de traducción; `ProductStatCard` la resuelve con
+  // `t()` en cada render para que cambie de idioma sin recargar los datos.
   return [
-    { id: 'total', kind: 'total', value: String(total), label: 'Productos totales' },
-    { id: 'active', kind: 'active', value: String(active), label: 'Activos' },
-    { id: 'hidden', kind: 'hidden', value: String(hidden), label: 'Ocultos' },
+    { id: 'total', kind: 'total', value: String(total), label: 'products.stats.total' },
+    { id: 'active', kind: 'active', value: String(active), label: 'products.stats.active' },
+    { id: 'hidden', kind: 'hidden', value: String(hidden), label: 'products.stats.hidden' },
   ]
 }

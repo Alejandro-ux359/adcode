@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router'
 import { cn } from '@/lib/utils'
 import type { ModuloNav } from '../nav'
+import { t } from '@/lib/i18n'
 
 type SidebarNavItemProps = {
   modulo: ModuloNav
@@ -8,7 +9,7 @@ type SidebarNavItemProps = {
 }
 
 export function SidebarNavItem({ modulo, onNavegar }: SidebarNavItemProps) {
-  const { to, texto, Icono } = modulo
+  const { to, textoKey, Icono } = modulo
 
   return (
     <NavLink
@@ -23,7 +24,7 @@ export function SidebarNavItem({ modulo, onNavegar }: SidebarNavItemProps) {
       }
     >
       <Icono className="size-6 shrink-0" strokeWidth={2} />
-      <span className="truncate">{texto}</span>
+      <span className="truncate">{t(textoKey)}</span>
     </NavLink>
   )
 }

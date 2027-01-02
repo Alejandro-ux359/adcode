@@ -13,5 +13,4 @@ export type Product = {
   colors: string[]
   featured: boolean
   visible: boolean
-  available: boolean
 }

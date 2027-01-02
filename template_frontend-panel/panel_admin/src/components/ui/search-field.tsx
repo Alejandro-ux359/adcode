@@ -1,5 +1,6 @@
 import { Search, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { t } from '@/lib/i18n'
 
 type SearchFieldProps = {
   placeholder: string
@@ -22,13 +23,13 @@ export function SearchField({
   return (
     <label
       className={cn(
-        'flex h-[52px] items-center gap-3 rounded-[14px] border border-[#e2e7f4] bg-white px-4 shadow-[0_1px_6px_rgba(15,29,66,0.03)] focus-within:border-[#1d5cf0]',
+        'flex h-[52px] items-center gap-3 rounded-[14px] border border-border bg-card px-4 shadow-[0_1px_6px_rgba(15,29,66,0.03)] focus-within:border-primary',
         className,
       )}
     >
       <Search
         aria-hidden="true"
-        className="size-[22px] shrink-0 text-[#0b1434]"
+        className="size-[22px] shrink-0 text-foreground"
         strokeWidth={2}
       />
       <input
@@ -38,16 +39,16 @@ export function SearchField({
         value={value}
         onChange={onChange ? (event) => onChange(event.target.value) : undefined}
         className={cn(
-          'h-full w-full min-w-0 bg-transparent text-[15.5px] text-[#0b1434] outline-none placeholder:text-[#7480a0]',
+          'h-full w-full min-w-0 bg-transparent text-[15.5px] text-foreground outline-none placeholder:text-muted-foreground',
           inputClassName,
         )}
       />
       {hasValue && onClear ? (
         <button
           type="button"
-          aria-label="Limpiar búsqueda"
+          aria-label={t('shell.clearSearch')}
           onClick={onClear}
-          className="flex items-center justify-center shrink-0 p-1 text-[#64708f] hover:text-[#0b1434] rounded-full hover:bg-[#f4f5f9] transition-colors"
+          className="flex items-center justify-center shrink-0 p-1 text-muted-foreground hover:text-foreground rounded-full hover:bg-muted transition-colors"
         >
           <X size={16} strokeWidth={2} />
         </button>

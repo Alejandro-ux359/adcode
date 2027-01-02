@@ -1,4 +1,5 @@
 import { ArrowRight, Search, ShoppingBag, ShoppingCart } from 'lucide-react'
+import { t } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import type { ThemePreviewVariant } from '../themes-content'
 
@@ -27,9 +28,9 @@ function MiniNav({ tone }: { tone: 'dark' | 'cream' | 'navy' }) {
         />
       </span>
       <span className="flex items-center gap-4 text-[7.5px] font-medium">
-        <span>Inicio</span>
-        <span>Tienda</span>
-        <span>Contacto</span>
+        <span>{t('themes.preview.nav.home')}</span>
+        <span>{t('themes.preview.nav.store')}</span>
+        <span>{t('themes.preview.nav.contact')}</span>
       </span>
       <span className="ml-auto flex items-center gap-3">
         <Search className="size-[11px]" strokeWidth={2} />
@@ -206,18 +207,18 @@ export function ThemePreview({ variant, className }: ThemePreviewProps) {
           <SneakerHero />
           <div className="relative z-10 pt-[22px] pl-[22px]">
             <p className="text-[21px] leading-[1.14] font-bold tracking-[-0.01em] text-white">
-              Estilo que
+              {t('themes.preview.modern.titleLine1')}
               <br />
-              te distingue
+              {t('themes.preview.modern.titleLine2')}
             </p>
             <p className="mt-2 text-[8.5px] text-white/70">
-              Descubre lo mejor en nuestra tienda
+              {t('themes.preview.modern.subtitle')}
             </p>
             <button
               type="button"
               className="mt-3.5 inline-flex h-[23px] items-center gap-1 rounded-full bg-white px-3 text-[8px] font-semibold text-[#17191f]"
             >
-              Comprar ahora
+              {t('themes.preview.buyNow')}
               <ArrowRight className="size-[9px]" strokeWidth={2.4} />
             </button>
           </div>
@@ -239,18 +240,18 @@ export function ThemePreview({ variant, className }: ThemePreviewProps) {
           <HandbagHero />
           <div className="relative z-10 pt-[24px] pl-[22px]">
             <p className="text-[21px] leading-[1.14] font-bold tracking-[-0.01em] text-[#201c18]">
-              Calidad y estilo
+              {t('themes.preview.elegance.titleLine1')}
               <br />
-              en un solo lugar
+              {t('themes.preview.elegance.titleLine2')}
             </p>
             <p className="mt-2 text-[8.5px] text-[#6f665b]">
-              Tu tienda, siempre contigo
+              {t('themes.preview.elegance.subtitle')}
             </p>
             <button
               type="button"
               className="mt-4 inline-flex h-[23px] items-center gap-1 rounded-full bg-[#26211c] px-3 text-[8px] font-semibold text-white"
             >
-              Comprar ahora
+              {t('themes.preview.buyNow')}
               <ArrowRight className="size-[9px]" strokeWidth={2.4} />
             </button>
           </div>
@@ -273,18 +274,18 @@ export function ThemePreview({ variant, className }: ThemePreviewProps) {
         <HeadphonesHero />
         <div className="relative z-10 pt-[24px] pl-[22px]">
           <p className="text-[21px] leading-[1.12] font-bold tracking-[-0.01em] text-white">
-            Tecnología
+            {t('themes.preview.tech.titleLine1')}
             <br />
-            al alcance de todos
+            {t('themes.preview.tech.titleLine2')}
           </p>
           <p className="mt-2 text-[8.5px] text-white/75">
-            Innovación y rendimiento
+            {t('themes.preview.tech.subtitle')}
           </p>
           <button
             type="button"
             className="mt-4 inline-flex h-[23px] items-center gap-1 rounded-full bg-[#0d5bf2] px-3 text-[8px] font-semibold text-white"
           >
-            Comprar ahora
+            {t('themes.preview.buyNow')}
             <ArrowRight className="size-[9px]" strokeWidth={2.4} />
           </button>
         </div>

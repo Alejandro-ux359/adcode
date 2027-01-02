@@ -14,16 +14,16 @@ type AccountRowProps = {
 
 function AccountRow({ icon, label, value, variant = 'default' }: AccountRowProps) {
   return (
-    <div className="flex items-center gap-5 border-b border-[#eef1fa] py-3 last:border-0">
-      <div className="flex w-8 shrink-0 justify-center text-[#0b1434]">{icon}</div>
-      <span className="text-[14.5px] font-semibold text-[#0b1434]">{label}</span>
+    <div className="flex items-center gap-5 border-b border-border py-3 last:border-0">
+      <div className="flex w-8 shrink-0 justify-center text-foreground">{icon}</div>
+      <span className="text-[14.5px] font-semibold text-foreground">{label}</span>
       <div className="ml-auto text-right">
         {variant === 'version' ? (
-          <span className="inline-flex rounded-full bg-[#eef6ff] px-3 py-0.5 text-[13px] font-semibold text-[#1d5cf0]">
+          <span className="inline-flex rounded-full bg-accent px-3 py-0.5 text-[13px] font-semibold text-primary">
             {value}
           </span>
         ) : (
-          <span className="text-[14px] font-medium text-[#0b1434]">{value}</span>
+          <span className="text-[14px] font-medium text-foreground">{value}</span>
         )}
       </div>
     </div>
@@ -59,18 +59,18 @@ export function AccountInfoCard() {
 
   return (
     <section>
-      <Card className="gap-0 lg:min-h-[256px] rounded-[14px] border border-[#e5e9f5] bg-white p-6 shadow-sm">
+      <Card className="gap-0 lg:min-h-[256px] rounded-[14px] border border-border bg-card p-6 shadow-sm">
         <CardHeader className="p-0">
           <div className="flex items-center gap-5">
             <Info
-              className="size-8 shrink-0 text-[#0b1434] [&>path]:stroke-white"
+              className="size-8 shrink-0 text-foreground [&>path]:stroke-white dark:[&>path]:stroke-[#121b35]"
               fill="currentColor"
             />
             <div className="flex flex-col gap-0.5">
-              <CardTitle className="text-[18px] font-semibold text-[#0b1434]">
+              <CardTitle className="text-[18px] font-semibold text-foreground">
                 {t('card.account.title')}
               </CardTitle>
-              <CardDescription className="text-[13.5px] text-[#64708f]">
+              <CardDescription className="text-[13.5px] text-muted-foreground">
                 {t('card.account.subtitle')}
               </CardDescription>
             </div>

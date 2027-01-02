@@ -102,7 +102,7 @@ export function ChangeThumbnail({ kind, className }: ChangeThumbnailProps) {
     <span
       className={cn(
         'grid h-[63px] w-[72px] shrink-0 place-items-center overflow-hidden rounded-[14px]',
-        kind === 'theme' ? 'bg-[#f5f4fd]' : 'bg-[#f2f3f7]',
+        'bg-muted',
         className,
       )}
     >

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
+import { t } from '@/lib/i18n'
 import {
-  productCategoryLabels,
+  getProductCategoryLabel,
   type Product,
   type ProductCategory,
   type ProductStatus,
@@ -17,15 +18,18 @@ export type ProductSort =
   | 'stock-asc'
   | 'stock-desc'
 
-export const productSortOptions: { value: ProductSort; label: string }[] = [
-  { value: 'recent', label: 'Más recientes' },
-  { value: 'name-asc', label: 'Nombre (A-Z)' },
-  { value: 'name-desc', label: 'Nombre (Z-A)' },
-  { value: 'price-asc', label: 'Precio: menor a mayor' },
-  { value: 'price-desc', label: 'Precio: mayor a menor' },
-  { value: 'stock-asc', label: 'Stock: menor a mayor' },
-  { value: 'stock-desc', label: 'Stock: mayor a menor' },
-]
+/** Opciones de orden con etiquetas resueltas en tiempo de render. */
+export function getProductSortOptions(): { value: ProductSort; label: string }[] {
+  return [
+    { value: 'recent', label: t('products.sort.recent') },
+    { value: 'name-asc', label: t('products.sort.nameAsc') },
+    { value: 'name-desc', label: t('products.sort.nameDesc') },
+    { value: 'price-asc', label: t('products.sort.priceAsc') },
+    { value: 'price-desc', label: t('products.sort.priceDesc') },
+    { value: 'stock-asc', label: t('products.sort.stockAsc') },
+    { value: 'stock-desc', label: t('products.sort.stockDesc') },
+  ]
+}
 
 export type ProductFilters = {
   query: string
@@ -86,11 +90,14 @@ export function filterProducts(
       return false
     }
     if (query) {
+      // Se incluye tanto la etiqueta traducida como el id crudo de categoría
+      // para que la búsqueda funcione igual en ambos idiomas.
       const haystack = [
         product.name,
         product.descriptionShort,
         product.descriptionLong,
-        productCategoryLabels[product.category],
+        getProductCategoryLabel(product.category),
+        product.category,
       ]
         .join(' ')
         .toLowerCase()

@@ -15,7 +15,7 @@ export function ProductThumb({
   return (
     <span
       className={cn(
-        'grid h-[58px] w-[80px] shrink-0 place-items-center overflow-hidden rounded-[12px] bg-[#f4f5f9]',
+        'grid h-[58px] w-[80px] shrink-0 place-items-center overflow-hidden rounded-[12px] bg-muted',
         className,
       )}
     >

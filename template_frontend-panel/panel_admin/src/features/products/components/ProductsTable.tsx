@@ -2,10 +2,12 @@ import { Eye, Pencil, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { IconButton } from "@/components/ui/icon-button";
 import { VisualCheckbox } from "@/components/ui/visual-checkbox";
-import { productStatusLabels, type Product } from "../products-content";
+import { t } from "@/lib/i18n";
+import { getProductStatusLabel, type Product } from "../products-content";
 import {
   formatProductDate,
   formatProductPrice,
+  tWith,
 } from "../product-utils";
 import { ProductThumb } from "./ProductThumb";
 
@@ -21,21 +23,21 @@ const gridCols =
 export function ProductsTable({ products, className }: ProductsTableProps) {
   return (
     <div
-      className={`overflow-x-auto rounded-[20px] border border-[#e5e7f3] bg-[#fcfcfe] shadow-[0_2px_14px_rgba(15,29,66,0.04)] ${className ?? ""}`}
+      className={`overflow-x-auto rounded-[20px] border border-border bg-muted shadow-[0_2px_14px_rgba(15,29,66,0.04)] ${className ?? ""}`}
     >
       <div className="min-w-[912px]">
         <div
-          className={`${gridCols} h-[56px] bg-[#edf0fc] text-[14px] font-semibold whitespace-nowrap text-[#0b1434]`}
+          className={`${gridCols} h-[56px] bg-muted text-[14px] font-semibold whitespace-nowrap text-foreground`}
         >
           <div className="flex">
-            <VisualCheckbox label="Seleccionar todos los productos" />
+            <VisualCheckbox label={t("products.table.selectAll")} />
           </div>
-          <div>Producto</div>
-          <div className="text-right">Stock</div>
-          <div className="text-right">Precio</div>
-          <div>Estado</div>
-          <div>Actualización</div>
-          <div className="text-right">Acciones</div>
+          <div>{t("products.table.product")}</div>
+          <div className="text-right">{t("products.table.stock")}</div>
+          <div className="text-right">{t("products.table.price")}</div>
+          <div>{t("products.table.status")}</div>
+          <div>{t("products.table.updated")}</div>
+          <div className="text-right">{t("products.table.actions")}</div>
         </div>
 
         <ul>
@@ -46,10 +48,14 @@ export function ProductsTable({ products, className }: ProductsTableProps) {
             return (
               <li
                 key={product.id}
-                className={`${gridCols} min-h-[76px] border-b border-[#eef0f7] py-2 last:border-b-0`}
+                className={`${gridCols} min-h-[76px] border-b border-border py-2 last:border-b-0`}
               >
                 <div className="flex">
-                  <VisualCheckbox label={`Seleccionar ${product.name}`} />
+                  <VisualCheckbox
+                    label={tWith("products.table.selectOne", {
+                      name: product.name,
+                    })}
+                  />
                 </div>
                 <div className="flex min-w-0 items-center gap-4">
                   <div className="shrink-0">
@@ -59,18 +65,18 @@ export function ProductsTable({ products, className }: ProductsTableProps) {
                     />
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate text-[16px] leading-tight font-semibold text-[#0b1434]">
+                    <p className="truncate text-[16px] leading-tight font-semibold text-foreground">
                       {product.name}
                     </p>
-                    <p className="mt-1 truncate text-[14px] leading-tight text-[#64708f]">
+                    <p className="mt-1 truncate text-[14px] leading-tight text-muted-foreground">
                       {product.descriptionShort}
                     </p>
                   </div>
                 </div>
-                <div className="text-right text-[16px] font-semibold text-[#0b1434] tabular-nums">
+                <div className="text-right text-[16px] font-semibold text-foreground tabular-nums">
                   {product.stock}
                 </div>
-                <div className="text-right text-[16px] font-semibold whitespace-nowrap text-[#0b1434] tabular-nums">
+                <div className="text-right text-[16px] font-semibold whitespace-nowrap text-foreground tabular-nums">
                   {formatProductPrice(product.price)}
                 </div>
                 <div>
@@ -80,23 +86,34 @@ export function ProductsTable({ products, className }: ProductsTableProps) {
                   >
                     <span
                       aria-hidden="true"
-                      className={`size-2 rounded-full ${published ? "bg-[#22a45d]" : "bg-[#1d5cf0]"}`}
+                      className={`size-2 rounded-full ${published ? "bg-[#22a45d]" : "bg-primary"}`}
                     />
-                    {productStatusLabels[product.status]}
+                    {getProductStatusLabel(product.status)}
                   </Badge>
                 </div>
                 <div className="leading-snug whitespace-nowrap">
-                  <p className="text-[14px] text-[#1c2545]">{date}</p>
-                  {time && <p className="text-[13px] text-[#64708f]">{time}</p>}
+                  <p className="text-[14px] text-foreground">{date}</p>
+                  {time && <p className="text-[13px] text-muted-foreground">{time}</p>}
                 </div>
                 <div className="flex items-center justify-end gap-2">
-                  <IconButton tone="outline" label={`Ver ${product.name}`}>
+                  <IconButton
+                    tone="outline"
+                    label={tWith("products.table.view", { name: product.name })}
+                  >
                     <Eye strokeWidth={2} />
                   </IconButton>
-                  <IconButton tone="outline" label={`Editar ${product.name}`}>
+                  <IconButton
+                    tone="outline"
+                    label={tWith("products.table.edit", { name: product.name })}
+                  >
                     <Pencil strokeWidth={2} />
                   </IconButton>
-                  <IconButton tone="outline" label={`Eliminar ${product.name}`}>
+                  <IconButton
+                    tone="outline"
+                    label={tWith("products.table.delete", {
+                      name: product.name,
+                    })}
+                  >
                     <Trash2 strokeWidth={2} />
                   </IconButton>
                 </div>

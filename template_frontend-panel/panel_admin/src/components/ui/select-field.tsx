@@ -24,7 +24,7 @@ export function SelectField({
 }: SelectFieldProps) {
   return (
     <div className={cn('flex flex-col gap-2', className)}>
-      <span className="text-[15.5px] font-medium text-[#0b1434]">{label}</span>
+      <span className="text-[15.5px] font-medium text-foreground">{label}</span>
       <SelectPill
         ariaLabel={label}
         value={value}
@@ -32,10 +32,10 @@ export function SelectField({
         options={options}
         placeholder={placeholder}
         disabled={disabled}
-        className={error ? 'border-[#e5484d]' : undefined}
+        className={error ? 'border-destructive' : undefined}
       />
       {error ? (
-        <p role="alert" className="text-[13px] font-medium text-[#d92d20]">
+        <p role="alert" className="text-[13px] font-medium text-destructive">
           {error}
         </p>
       ) : null}

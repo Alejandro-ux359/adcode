@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { QRCodeSVG } from 'qrcode.react'
 import { Shield, Key, CheckCircle2, AlertCircle, Loader2, Copy } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -110,7 +111,7 @@ export function TotpSetupModal({
           }}
           className="grid gap-4"
         >
-          <div className="flex items-center gap-2 text-[13px] text-[#64708f]">
+          <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
             <Shield className="size-4 shrink-0" strokeWidth={2} />
             La cuenta tiene la doble autenticación activada.
           </div>
@@ -121,11 +122,11 @@ export function TotpSetupModal({
               type="password"
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              className="h-[44px] rounded-[10px] border border-[#dfe5f3] px-3 text-[15px] focus-visible:ring-[#1d5cf0]"
+              className="h-[44px] rounded-[10px] border border-input px-3 text-[15px] focus-visible:ring-primary"
             />
           </div>
           {status === 'error' && (
-            <div className="flex items-center gap-2 rounded-lg bg-[#fdecea] px-3 py-2 text-[13px] text-[#dc2626]">
+            <div className="flex items-center gap-2 rounded-lg bg-destructive/10 px-3 py-2 text-[13px] text-destructive">
               <AlertCircle className="size-4 shrink-0" strokeWidth={2} />
               <span>{message}</span>
             </div>
@@ -137,7 +138,7 @@ export function TotpSetupModal({
             <Button
               type="submit"
               disabled={submitting}
-              className="bg-[#dc2626] text-white hover:bg-[#b91c1c]"
+              className="bg-destructive text-white hover:bg-[#b91c1c]"
             >
               {submitting ? (
                 <Loader2 className="size-4 shrink-0 animate-spin" strokeWidth={2} />
@@ -151,14 +152,14 @@ export function TotpSetupModal({
         <>
           {step === 'secret' ? (
             <>
-              <div className="text-[13px] text-[#64708f] mb-2">
+              <div className="text-[13px] text-muted-foreground mb-2">
                 {t('modal.totp.subtitle')}
               </div>
               {!secret ? (
                 <div className="flex justify-center">
                   <Button
                     onClick={generate}
-                    className="bg-[#1d5cf0] text-white hover:bg-[#1558f2]"
+                    className="bg-primary text-white hover:bg-primary"
                   >
                     <Key className="size-4 shrink-0" strokeWidth={2} />
                     Generar clave secreta
@@ -168,11 +169,11 @@ export function TotpSetupModal({
                 <>
                   <div className="grid gap-3">
                     <div className="flex flex-col gap-1">
-                      <span className="text-[12px] font-medium text-[#64708f]">
+                      <span className="text-[12px] font-medium text-muted-foreground">
                         {t('modal.totp.secret')}
                       </span>
                       <div className="flex items-center gap-2">
-                        <span className="break-all text-[13px] font-mono text-[#0b1434] select-text">
+                        <span className="break-all text-[13px] font-mono text-foreground dark:text-white select-text">
                           {secret}
                         </span>
                         <Button
@@ -190,11 +191,11 @@ export function TotpSetupModal({
                       </div>
                     </div>
                     <div className="flex flex-col gap-1">
-                      <span className="text-[12px] font-medium text-[#64708f]">
+                      <span className="text-[12px] font-medium text-muted-foreground">
                         URL de configuración (otpauth)
                       </span>
                       <div className="flex items-center gap-2">
-                        <span className="flex-1 truncate text-[12px] font-mono text-[#64708f]">
+                        <span className="flex-1 truncate text-[12px] font-mono text-muted-foreground">
                           {url}
                         </span>
                         <Button
@@ -212,7 +213,15 @@ export function TotpSetupModal({
                       </div>
                     </div>
                   </div>
-                  <p className="mt-2 text-[12.5px] text-[#64708f]">
+                  <div className="mt-3 flex flex-col items-center gap-2">
+                    <div className="rounded-[12px] bg-card p-3 shadow-sm">
+                      <QRCodeSVG value={url} size={168} level="M" bgColor="#FFFFFF" fgColor="#0b1434" />
+                    </div>
+                    <span className="text-[12px] font-medium text-muted-foreground dark:text-[#9aa8c7]">
+                      Escanea este código QR con tu app de autenticación
+                    </span>
+                  </div>
+                  <p className="mt-2 text-[12.5px] text-muted-foreground dark:text-[#9aa8c7]">
                     Escanea el código QR con tu app de autenticación o introduce
                     la clave secreta manualmente. Luego ingresa el código de 6
                     dígitos que genere la app.
@@ -228,17 +237,17 @@ export function TotpSetupModal({
                         onChange={(e) =>
                           setCode(e.target.value.replace(/\D/g, '').slice(0, 6))
                         }
-                        className="h-[44px] rounded-[10px] border border-[#dfe5f3] px-3 text-[15px] font-mono text-center focus-visible:ring-[#1d5cf0]"
+                        className="h-[44px] rounded-[10px] border border-input px-3 text-[15px] font-mono text-center focus-visible:ring-primary"
                       />
                     </div>
                     {remaining <= 0 && (
-                      <p className="text-[12px] text-[#dc2626]">
+                      <p className="text-[12px] text-destructive">
                         Demasiados intentos. Espera unos minutos.
                       </p>
                     )}
                   </div>
                   {status === 'error' && (
-                    <div className="flex items-center gap-2 rounded-lg bg-[#fdecea] px-3 py-2 text-[13px] text-[#dc2626]">
+                    <div className="flex items-center gap-2 rounded-lg bg-destructive/10 px-3 py-2 text-[13px] text-destructive">
                       <AlertCircle className="size-4 shrink-0" strokeWidth={2} />
                       <span>{message}</span>
                     </div>
@@ -250,7 +259,7 @@ export function TotpSetupModal({
                     <Button
                       onClick={handleVerify}
                       disabled={!code || code.length !== 6 || remaining <= 0}
-                      className="bg-[#1d5cf0] text-white hover:bg-[#1558f2]"
+                      className="bg-primary text-white hover:bg-primary"
                     >
                       {t('modal.totp.verify')}
                     </Button>
@@ -261,10 +270,10 @@ export function TotpSetupModal({
           ) : (
             <div className="flex flex-col items-center gap-3 text-center">
               <CheckCircle2 className="size-10 text-[#1c9d53]" strokeWidth={2} />
-              <h3 className="text-[16px] font-semibold text-[#0b1434]">
+              <h3 className="text-[16px] font-semibold text-foreground">
                 {t('modal.totp.enabled')}
               </h3>
-              <p className="text-[13px] text-[#64708f]">
+              <p className="text-[13px] text-muted-foreground">
                 Tu cuenta ya está protegida con doble autenticación.
               </p>
               <div className="flex justify-end">

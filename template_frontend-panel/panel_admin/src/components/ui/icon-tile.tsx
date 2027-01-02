@@ -9,8 +9,8 @@ const iconTileVariants = cva(
       tone: {
         success: "bg-[#e5f4ec] text-[#22a45d]",
         accent: "bg-[#e9e6fc] text-[#6a4fd8]",
-        primary: "bg-[#e8f0fe] text-[#1d5cf0]",
-        neutral: "bg-[#eef1f8] text-[#0b1434]",
+        primary: "bg-muted text-primary",
+        neutral: "bg-muted text-foreground",
       },
       size: {
         md: "size-[70px]",

@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { t } from '@/lib/i18n'
 
 type TopbarBreadcrumbProps = {
   titulo: string
@@ -14,10 +15,10 @@ function HomeGlyph() {
 
 export function TopbarBreadcrumb({ titulo }: TopbarBreadcrumbProps) {
   return (
-    <nav aria-label="Ubicación" className="flex min-w-0 items-center gap-3 text-[15px]">
+    <nav aria-label={t('shell.breadcrumb')} className="flex min-w-0 items-center gap-3 text-[15px]">
       <Link
         to="/"
-        aria-label="Inicio"
+        aria-label={t('nav.home')}
         className="grid size-8 shrink-0 place-items-center rounded-lg text-foreground transition-colors hover:bg-foreground/5"
       >
         <HomeGlyph />

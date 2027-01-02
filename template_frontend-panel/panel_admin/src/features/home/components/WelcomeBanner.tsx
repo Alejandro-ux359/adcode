@@ -21,22 +21,22 @@ export function WelcomeBanner({
   return (
     <section
       className={cn(
-        'relative isolate overflow-hidden rounded-[22px] bg-[linear-gradient(108deg,#eaf0ff_0%,#e3eafd_48%,#dbe5fd_100%)]',
+        'relative isolate overflow-hidden rounded-[22px] bg-[linear-gradient(108deg,#eaf0ff_0%,#e3eafd_48%,#dbe5fd_100%)] dark:bg-[linear-gradient(108deg,#131e46_0%,#16234f_48%,#1b2c60_100%)]',
         className,
       )}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -top-28 -left-24 size-80 rounded-full bg-white/45 blur-2xl" />
         <div className="absolute -bottom-40 left-[22%] size-[420px] rounded-full bg-[#d3e0fe]/70 blur-2xl" />
-        <div className="absolute -top-24 right-[30%] size-72 rounded-full bg-[#eef3ff]/80 blur-2xl" />
+        <div className="absolute -top-24 right-[30%] size-72 rounded-full bg-muted/80 blur-2xl" />
       </div>
 
       <div className="relative z-10 flex min-h-[230px] flex-col justify-center px-6 py-8 sm:px-10 lg:min-h-[252px] lg:px-12">
         <div className="max-w-[560px] lg:max-w-[56%] xl:max-w-[58%]">
-          <h1 className="text-[26px] leading-[1.18] font-bold tracking-[-0.01em] text-[#0b1434] sm:text-[30px] xl:text-[33px] 2xl:text-[39px]">
+          <h1 className="text-[26px] leading-[1.18] font-bold tracking-[-0.01em] text-foreground sm:text-[30px] xl:text-[33px] 2xl:text-[39px]">
             {title}
           </h1>
-          <p className="mt-2 max-w-[520px] text-[15px] leading-relaxed text-[#1c2545] sm:text-[17px] xl:text-[19px] 2xl:text-[21px]">
+          <p className="mt-2 max-w-[520px] text-[15px] leading-relaxed text-foreground sm:text-[17px] xl:text-[19px] 2xl:text-[21px]">
             {subtitle}
           </p>
           <button

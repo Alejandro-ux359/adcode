@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 import { Select as SelectPrimitive } from 'radix-ui'
 import { cn } from '@/lib/utils'
+import { t } from '@/lib/i18n'
 
 export type SelectOption = {
   value: string
@@ -27,7 +28,7 @@ type SelectPillProps = {
 }
 
 const triggerClasses =
-  'flex h-[52px] w-full items-center gap-2 rounded-[14px] border border-[#e2e7f4] bg-white px-4 text-left text-[15px] font-medium text-[#0b1434] shadow-[0_1px_6px_rgba(15,29,66,0.03)] outline-none transition-colors focus-visible:border-[#1d5cf0] data-[state=open]:border-[#1d5cf0] disabled:cursor-not-allowed disabled:opacity-60'
+  'flex h-[52px] w-full items-center gap-2 rounded-[14px] border border-border bg-card px-4 text-left text-[15px] font-medium text-foreground shadow-[0_1px_6px_rgba(15,29,66,0.03)] outline-none transition-colors focus-visible:border-primary data-[state=open]:border-primary disabled:cursor-not-allowed disabled:opacity-60'
 
 export function SelectPill({
   label,
@@ -42,7 +43,7 @@ export function SelectPill({
   contentClassName,
 }: SelectPillProps) {
   const iconNode = icon ? (
-    <span className="shrink-0 text-[#0b1434] [&_svg]:size-[19px]">
+    <span className="shrink-0 text-foreground [&_svg]:size-[19px]">
       {icon}
     </span>
   ) : null
@@ -59,14 +60,14 @@ export function SelectPill({
         <span className="min-w-0 flex-1 truncate">{label}</span>
         <ChevronDown
           aria-hidden="true"
-          className="size-[18px] shrink-0 text-[#0b1434]"
+          className="size-[18px] shrink-0 text-foreground"
           strokeWidth={2}
         />
       </button>
     )
   }
 
-  const accessibleLabel = ariaLabel ?? label ?? placeholder ?? 'Seleccionar opción'
+  const accessibleLabel = ariaLabel ?? label ?? placeholder ?? t('shell.selectOption')
 
   return (
     <SelectPrimitive.Root
@@ -86,7 +87,7 @@ export function SelectPill({
         <SelectPrimitive.Icon asChild>
           <ChevronDown
             aria-hidden="true"
-            className="size-[18px] shrink-0 text-[#0b1434]"
+            className="size-[18px] shrink-0 text-foreground"
             strokeWidth={2}
           />
         </SelectPrimitive.Icon>
@@ -96,7 +97,7 @@ export function SelectPill({
           position="popper"
           sideOffset={6}
           className={cn(
-            'z-[60] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-[14px] border border-[#e2e7f4] bg-white p-1.5 shadow-[0_14px_34px_rgba(15,29,66,0.14)]',
+            'z-[60] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-[14px] border border-border bg-card p-1.5 shadow-[0_14px_34px_rgba(15,29,66,0.14)]',
             contentClassName,
           )}
         >
@@ -105,7 +106,7 @@ export function SelectPill({
               <SelectPrimitive.Item
                 key={option.value}
                 value={option.value}
-                className="relative flex cursor-pointer items-center gap-2 rounded-[10px] px-3 py-2.5 pr-8 text-[15px] font-medium text-[#0b1434] outline-none select-none data-[highlighted]:bg-[#f1f5ff] data-[state=checked]:text-[#1d5cf0]"
+                className="relative flex cursor-pointer items-center gap-2 rounded-[10px] px-3 py-2.5 pr-8 text-[15px] font-medium text-foreground outline-none select-none data-[highlighted]:bg-muted data-[state=checked]:text-primary"
               >
                 <SelectPrimitive.ItemText>
                   {option.label}

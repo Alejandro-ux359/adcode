@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/lib/i18n'
 import { SidebarBrand } from './SidebarBrand'
 import { SidebarFooter } from './SidebarFooter'
 import { SidebarNav } from './SidebarNav'
@@ -11,6 +12,9 @@ type SidebarProps = {
 }
 
 export function Sidebar({ className, onNavegar }: SidebarProps) {
+  // Se suscribe al idioma para re-renderizar marca, promo y pie al cambiarlo.
+  useLanguage()
+
   return (
     <aside className={cn('flex h-full flex-col bg-sidebar text-sidebar-foreground', className)}>
       <SidebarBrand />

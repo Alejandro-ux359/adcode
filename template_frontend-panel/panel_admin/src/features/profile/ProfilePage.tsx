@@ -1,11 +1,11 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Save, AlertCircle, CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Alert, AlertDescription } from '@/components/ui/alert'
-import { FormProvider } from 'react-hook-form'
+import { FormProvider, useWatch } from 'react-hook-form'
 import { ProfileHeader } from './components/ProfileHeader'
 import { PersonalInfoCard } from './components/PersonalInfoCard'
 import { SecurityCard } from './components/SecurityCard'
@@ -13,10 +13,8 @@ import { PreferencesCard } from './components/PreferencesCard'
 import { AccountInfoCard } from './components/AccountInfoCard'
 import {
   getProfileState,
-  getPhotoState,
   setProfilePatch as updateProfile,
   setLanguageState,
-  subscribe,
   refreshLastAccess,
 } from './profile-store'
 import { useLanguage, t } from './i18n'
@@ -32,17 +30,10 @@ const schema = z.object({
       t('validation.phoneInvalid'),
     ),
 })
-type ProfileForm = z.infer<typeof schema>
+export type ProfileForm = z.infer<typeof schema>
 
 export function ProfilePage() {
   const [language] = useLanguage()
-  const [photo, setPhotoState] = useState<string | null>(getPhotoState())
-
-  // Sincroniza con el store (fotos, idioma, tema desde otras pestañas).
-  useEffect(() => {
-    const unsub = subscribe(() => setPhotoState(getPhotoState()))
-    return unsub
-  }, [])
 
   useEffect(() => {
     refreshLastAccess()
@@ -59,28 +50,27 @@ export function ProfilePage() {
     },
   })
 
-  const [notify, setNotify] = useState<{ kind: 'success' | 'error'; text: string } | null>(null)
+  // useWatch suscribe el render a los cambios del formulario (estado sucio en tiempo real).
+  const values = useWatch({ control: form.control })
+
+  const [notify, setNotify] = useState<{ kind: 'success' | 'error'; text: string } | null>(
+    null,
+  )
 
   // Estado sucio: cualquier cambio respecto a los valores actuales del store.
-  const { name, email, phone } = form.getValues()
   const dirty =
-    name !== current.name ||
-    email !== current.email ||
-    phone !== (current.phone ?? '') ||
-    language !== current.language ||
-    photoChanged()
+    values.name !== current.name ||
+    values.email !== current.email ||
+    (values.phone ?? '') !== (current.phone ?? '') ||
+    language !== current.language
 
-  function photoChanged(): boolean {
-    return current.photoUrl ? current.photoUrl !== getPhotoState() : getPhotoState() !== null
-  }
-
-  const handleSave = async (values: ProfileForm) => {
+  const handleSave = async (valuesToSave: ProfileForm) => {
     setNotify(null)
     try {
       await updateProfile({
-        name: values.name,
-        email: values.email,
-        phone: values.phone || undefined,
+        name: valuesToSave.name,
+        email: valuesToSave.email,
+        phone: valuesToSave.phone || undefined,
       })
       setLanguageState(language)
       setNotify({ kind: 'success', text: t('button.saved') })
@@ -89,18 +79,14 @@ export function ProfilePage() {
     }
   }
 
-  const handlePhotoChange = useCallback(() => {
-    // La persistencia se gestiona dentro de AvatarUploader a través del store.
-  }, [])
-
   return (
     <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-5 xl:gap-6">
-      <ProfileHeader photoUrl={photo} onPhotoChange={handlePhotoChange} />
+      <ProfileHeader />
 
       <div className="grid gap-[16px] xl:grid-cols-2 xl:gap-x-[16px]">
         <div className="flex flex-col gap-[16px]">
           <FormProvider {...form}>
-            <PersonalInfoCard profile={current} />
+            <PersonalInfoCard />
           </FormProvider>
           <PreferencesCard />
         </div>
@@ -129,10 +115,10 @@ export function ProfilePage() {
       <div className="mt-4 flex justify-end">
         <Button
           onClick={() => {
-            handleSave(form.getValues())
+            void form.handleSubmit(handleSave)()
           }}
           disabled={!dirty}
-          className="bg-[#1d5cf0] text-white hover:bg-[#1558f2] h-[46px] rounded-[14px] px-8 font-semibold shadow-[0_8px_18px_rgba(20,88,240,0.26)]"
+          className="bg-primary text-white hover:bg-primary h-[46px] rounded-[14px] px-8 font-semibold shadow-[0_8px_18px_rgba(20,88,240,0.26)]"
         >
           <Save className="size-5 shrink-0 mr-2" strokeWidth={2} />
           {!dirty ? t('button.noChanges') : t('button.save')}

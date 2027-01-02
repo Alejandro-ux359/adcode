@@ -101,8 +101,8 @@ export function RecoveryCodesModal({
     <Modal open={open} onClose={onClose} title={t('modal.recovery.title')}>
       {!totpEnabled ? (
         <div className="flex flex-col items-center gap-3 text-center">
-          <AlertCircle className="size-10 text-[#dc2626]" strokeWidth={2} />
-          <h3 className="text-[15px] font-semibold text-[#0b1434]">
+          <AlertCircle className="size-10 text-destructive" strokeWidth={2} />
+          <h3 className="text-[15px] font-semibold text-foreground">
             {t('modal.recovery.requireTotp')}
           </h3>
           <div className="flex justify-end">
@@ -111,7 +111,7 @@ export function RecoveryCodesModal({
         </div>
       ) : step === 'ask' ? (
         <form onSubmit={(e) => { e.preventDefault(); handleGenerate() }} className="grid gap-4">
-          <div className="flex items-center gap-2 text-[13px] text-[#64708f]">
+          <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
             <RefreshCw className="size-4 shrink-0" strokeWidth={2} />
             {hasCodes
               ? 'Regenerar códigos invalidará los actuales.'
@@ -124,14 +124,14 @@ export function RecoveryCodesModal({
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="h-[44px] rounded-[10px] border border-[#dfe5f3] px-3 text-[15px] focus-visible:ring-[#1d5cf0]"
+              className="h-[44px] rounded-[10px] border border-input px-3 text-[15px] focus-visible:ring-primary"
             />
           </div>
-          <p className="mt-2 text-[12.5px] text-[#64708f]">
+          <p className="mt-2 text-[12.5px] text-muted-foreground">
             {t('modal.recovery.warning')}
           </p>
           {status === 'error' && (
-            <div className="flex items-center gap-2 rounded-lg bg-[#fdecea] px-3 py-2 text-[13px] text-[#dc2626]">
+            <div className="flex items-center gap-2 rounded-lg bg-destructive/10 px-3 py-2 text-[13px] text-destructive">
               <AlertCircle className="size-4 shrink-0" strokeWidth={2} />
               <span>{message}</span>
             </div>
@@ -143,7 +143,7 @@ export function RecoveryCodesModal({
             <Button
               type="submit"
               disabled={submitting || !password}
-              className="bg-[#1d5cf0] text-white hover:bg-[#1558f2]"
+              className="bg-primary text-white hover:bg-primary"
             >
               {submitting ? (
                 <Loader2 className="size-4 shrink-0 animate-spin" strokeWidth={2} />
@@ -159,7 +159,7 @@ export function RecoveryCodesModal({
             <CheckCircle2 className="size-4 shrink-0" strokeWidth={2} />
             <span>{message}</span>
           </div>
-          <p className="text-[13px] text-[#64708f]">
+          <p className="text-[13px] text-muted-foreground">
             Guarda estos {CODE_COUNT} códigos en un lugar seguro. Cada código
             se puede usar una sola vez y se invalida tras usarlo.
           </p>
@@ -167,9 +167,9 @@ export function RecoveryCodesModal({
             {codes.map((code, i) => (
               <div
                 key={i}
-                className="flex items-center justify-between rounded-[10px] border border-[#dfe5f3] bg-[#fafbfd] px-3 py-2"
+                className="flex items-center justify-between rounded-[10px] border border-input bg-muted px-3 py-2"
               >
-                <span className="text-[13px] font-mono text-[#0b1434] select-text">
+                <span className="text-[13px] font-mono text-foreground select-text">
                   {code}
                 </span>
                 <Button
@@ -187,20 +187,20 @@ export function RecoveryCodesModal({
               </div>
             ))}
           </div>
-          <p className="mt-1 text-[12px] text-[#dc2626]">
+          <p className="mt-1 text-[12px] text-destructive">
             {t('modal.recovery.warning')}
           </p>
           <div className="flex justify-end gap-2">
             <Button
               onClick={handleRegenerate}
               variant="outline"
-              className="text-[#dc2626] hover:bg-[#fdecea]"
+              className="text-destructive hover:bg-destructive/10"
             >
               Regenerar códigos
             </Button>
             <Button
               onClick={handleDownload}
-              className="bg-[#1d5cf0] text-white hover:bg-[#1558f2]"
+              className="bg-primary text-white hover:bg-primary"
             >
               <Download className="size-4 shrink-0 mr-2" strokeWidth={2} />
               {t('modal.recovery.download')}
