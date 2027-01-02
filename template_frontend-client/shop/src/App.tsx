@@ -19,6 +19,7 @@ import { estaEnModoMantenimiento } from "./lib/mantenimiento";
 import ErrorBoundary from "./components/common/ErrorBoundary";
 import SeoManager from "./components/common/SeoManager";
 import { ErrorState } from "./components/common/DataStates";
+import { safeErrorMessageFor } from "./services";
 
 function AppContent() {
   const location = useLocation();
@@ -38,9 +39,9 @@ function AppContent() {
   if (status === "error" && !esNotFound && !modoMantenimiento) {
     return (
       <Box component="main" sx={{ minHeight: "100dvh" }}>
+        {/* Mensaje seguro por tipo de error; el detalle técnico va a consola. */}
         <ErrorState
-          message={error?.message}
-          detail={error?.kind}
+          message={error ? safeErrorMessageFor(error.kind) : undefined}
           onRetry={reload}
         />
       </Box>
@@ -52,7 +53,7 @@ function AppContent() {
       {!ocultarLayout && <Navbar />}
       {!ocultarLayout && <CartDrawer isOpen={state.isDrawerOpen} onClose={() => toggleDrawer(false)} />}
       <Box component="main" sx={{ flex: "1 0 auto" }}>
-        <ErrorBoundary>
+        <ErrorBoundary resetSignal={location.pathname}>
           <Routes>
             <Route
               path="/"

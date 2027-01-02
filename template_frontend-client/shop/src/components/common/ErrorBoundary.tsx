@@ -18,6 +18,12 @@ interface ErrorBoundaryProps {
   children: ReactNode;
   /** Mensaje opcional para el usuario (sin información técnica). */
   message?: string;
+  /**
+   * Señal de reinicio: al cambiar su valor, el límite olvida un error
+   * anterior (p. ej. la ruta actual). El subtree NO se remonta; solo se
+   * restablece el estado de error, evitando ciclos de renderizado.
+   */
+  resetSignal?: string | number;
 }
 
 interface ErrorBoundaryState {
@@ -35,6 +41,14 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     // Trazabilidad completa para el equipo de desarrollo; el usuario solo
     // ve el mensaje genérico de abajo.
     console.error("[ErrorBoundary] Error de renderizado:", error, info.componentStack);
+  }
+
+  componentDidUpdate(prevProps: ErrorBoundaryProps): void {
+    // Si el usuario navega a otra ruta, el error que bloqueaba la app deja
+    // de aplicar: se restablece el límite para permitir la recuperación.
+    if (prevProps.resetSignal !== this.props.resetSignal && this.state.hasError) {
+      this.setState({ hasError: false });
+    }
   }
 
   private handleRetry = () => {

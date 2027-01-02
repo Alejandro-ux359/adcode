@@ -1,27 +1,60 @@
 import type { ShopIdentity } from "./types";
 
 /**
- * Resuelve la identidad de la tienda en el contexto de ejecución actual.
+ * Identidad de la tienda en el contexto de ejecución actual.
  *
  * REQUISITO DE INTEGRACIÓN (ADCode): el template debe poder servir a
  * múltiples negocios con una infraestructura compartida, de modo que la
  * configuración, productos, categorías, SEO y preferencias correspondan
- * exclusivamente a la tienda identificada. Para ello el storefront necesita
- * saber qué tienda sirve.
+ * exclusivamente a la tienda identificada.
  *
- * El mecanismo de resolución lo define el contrato del backend ADCode
- * (subdominio por tienda, prefijo de ruta, cabecera de tenant, etc.) y
- * todavía no existe. Hasta entonces:
+ * MECANISMO (el más sencillo compatible con la arquitectura actual):
+ * - La identidad inicial se lee del entorno (`VITE_ADCode_SHOP_ID`, estática
+ *   por build) en `readIdentityFromEnv`.
+ * - `setShopIdentity` permite cambiarla en runtime (lo invocará la
+ *   integración, p. ej. al resolverse el tenant) y notifica a suscriptores.
+ * - `subscribeShopIdentity` + `resolveShopIdentity` la hacen observable con
+ *   `useSyncExternalStore`: `ShopProvider` recarga los datos de la nueva
+ *   tienda y `CartContext` rehidrata el carrito de esa tienda. La referencia
+ *   del snapshot solo cambia en `setShopIdentity` (estabilidad exigida por
+ *   useSyncExternalStore).
  *
- * - Se lee el identificador opcional de la variable de entorno
- *   `VITE_ADCode_SHOP_ID` (útil para despliegues dedicados por tienda).
- * - Si no existe, la identidad queda vacía y la fuente mock sirve la única
- *   tienda configurada, sin mezclar configuraciones.
- *
- * Cuando exista el contrato, `resolveShopIdentity` será el único punto que
- * deba cambiar: la fuente HTTP recibirá la identidad en `load(identity)`.
+ * LÍMITES: este módulo NO valida ni autentica identidad. Un cliente puede
+ * manipular su propio runtime; los controles reales de aislamiento son del
+ * servidor (autorización por tenant en cada endpoint, verificación de
+ * pertenencia tienda-dominio y datos de preview nunca en producción).
  */
-export function resolveShopIdentity(): ShopIdentity {
+
+/** Identidad leída del entorno; se calcula una vez al cargar el módulo. */
+function readIdentityFromEnv(): ShopIdentity {
   const shopId = import.meta.env.VITE_ADCode_SHOP_ID;
   return typeof shopId === "string" && shopId.length > 0 ? { shopId } : {};
+}
+
+let currentIdentity: ShopIdentity = readIdentityFromEnv();
+
+const listeners = new Set<() => void>();
+
+/** Identidad actual. Referencia estable entre cambios reales. */
+export function resolveShopIdentity(): ShopIdentity {
+  return currentIdentity;
+}
+
+/**
+ * Cambia la identidad de tienda en runtime y notifica a los suscriptores.
+ * Los efectos derivados (carga de datos, tema, carrito) reaccionan con la
+ * identidad nueva; las solicitudes en vuelo de la tienda anterior se
+ * invalidan desde el proveedor mediante su cleanup.
+ */
+export function setShopIdentity(identity: ShopIdentity): void {
+  currentIdentity = { ...identity };
+  for (const listener of listeners) listener();
+}
+
+/** Suscribe un listener a los cambios de identidad; devuelve el unsubscribe. */
+export function subscribeShopIdentity(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
 }

@@ -5,6 +5,7 @@ import Hero from "../components/layout/Hero";
 import ProductCard from "../components/products/ProductCard";
 import { useShop } from "../context/ShopContext";
 import { ErrorState, LoadingState } from "../components/common/DataStates";
+import { safeErrorMessageFor } from "../services";
 import { getPrecioVigente } from "../utils/price";
 import { brandPalette } from "../theme/palette";
 import type { HomeSectionTipo } from "../services";
@@ -133,7 +134,12 @@ const HomePage = () => {
 
   if (status === "loading") return <LoadingState message="Cargando la tienda…" />;
   if (status === "error") {
-    return <ErrorState message={error?.message} detail={error?.kind} onRetry={reload} />;
+    return (
+      <ErrorState
+        message={error ? safeErrorMessageFor(error.kind) : undefined}
+        onRetry={reload}
+      />
+    );
   }
 
   return (

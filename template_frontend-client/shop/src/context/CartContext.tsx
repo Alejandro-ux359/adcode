@@ -1,12 +1,20 @@
-import { createContext, useContext, useReducer, useCallback, useEffect, useRef } from "react";
+import { createContext, useContext, useReducer, useCallback, useEffect, useSyncExternalStore } from "react";
 import type { Cart, CartItem, Currency, Product, ProductAttribute, ProductVariant } from "../types";
 import { getPrecioVigente } from "../utils/price";
+import { resolveShopIdentity, subscribeShopIdentity } from "../services";
 import { useShop } from "./ShopContext";
 
 export interface CartState {
   items: CartItem[];
   currency: Currency;
   isDrawerOpen: boolean;
+  /**
+   * Tienda a la que pertenece el estado en memoria (clave de aislamiento).
+   * Lo fija la hidratación; permite que la persistencia y la rehidratación
+   * sepan si el estado actual corresponde a la tienda activa o quedó de la
+   * anterior (cambio de identidad en runtime). No se persiste.
+   */
+  store?: string;
 }
 export type CartAction =
   | { type: "cart/SET_CURRENCY"; payload: Currency }
@@ -15,46 +23,93 @@ export type CartAction =
   | { type: "cart/UPDATE_QUANTITY"; payload: { productId: number | string; variantId?: string; quantity: number } }
   | { type: "cart/CLEAR_CART" }
   | { type: "cart/TOGGLE_DRAWER"; payload?: boolean }
-  | { type: "cart/LOAD"; payload: Cart };
+  | { type: "cart/LOAD"; payload: Cart }
+  /** Hidrata el carrito de una tienda y marca su origen (aislamiento). */
+  | { type: "cart/HYDRATE_STORE"; payload: { store: string; cart: Cart } };
 
-const CURRENCY_STORAGE_KEY = "shop_currency";
-// v2: descarta carritos guardados con la moneda equivocada.
-const CART_STORAGE_KEY = "shop_cart_v2";
+/* ------------------------------------------------------------------ */
+/* Persistencia                                                        */
+/* ------------------------------------------------------------------ */
+/*
+ * Las claves de almacenamiento están aisladas por tienda
+ * (`shop_cart_v2:<tienda>`, `shop_currency:<tienda>`): el carrito y la
+ * moneda de una tienda nunca se leen ni se escriben desde otra (AUD3-01).
+ *
+ * Las claves sin sufijo pertenecen a versiones anteriores al aislamiento:
+ * se leen UNA vez como fallback de migración (así ningún carrito existente
+ * se pierde) pero ya no se les escribe.
+ */
+const LEGACY_CART_KEY = "shop_cart_v2";
+const LEGACY_CURRENCY_KEY = "shop_currency";
+const cartKey = (store: string) => `shop_cart_v2:${store}`;
+const currencyKey = (store: string) => `shop_currency:${store}`;
+const storeKeyOf = (shopId?: string) => shopId ?? "default";
 
-/** Carga la moneda persistida si es válida según la configuración actual. */
-function loadCurrency(monedas: Currency[], monedaBase: string): Currency {
-  const findBase = () => monedas.find((m) => m.code === monedaBase) ?? monedas[0];
-  try {
-    const raw = localStorage.getItem(CURRENCY_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Currency;
-      if (parsed.code && monedas.some((m) => m.code === parsed.code)) return parsed;
-    }
-  } catch {
-    // ignore
-  }
-  return findBase();
+/** Forma mínima esperada del carrito persistido (validación estructural). */
+interface PersistedCart {
+  items?: unknown;
+  currency?: unknown;
 }
 
-function loadCart(monedas: Currency[], monedaBase: string): CartState {
-  const defaultCurrency = loadCurrency(monedas, monedaBase);
+/** Lee la clave de la tienda; si no existe, intenta la clave legacy. */
+function readPersisted(key: string, legacyKey: string): string | null {
   try {
-    const raw = localStorage.getItem(CART_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      const savedCurrency: Currency | undefined = parsed.currency;
-      const currency =
-        savedCurrency?.code && monedas.some((m) => m.code === savedCurrency.code)
-          ? savedCurrency
-          : defaultCurrency;
-      return {
-        items: parsed.items ?? [],
-        currency,
-        isDrawerOpen: false,
-      };
-    }
+    return localStorage.getItem(key) ?? localStorage.getItem(legacyKey);
   } catch {
-    // ignore
+    return null;
+  }
+}
+
+/**
+ * Carga la moneda persistida si es válida según las monedas de la tienda.
+ * Si no existe o no es válida, usa la moneda configurada por la tienda
+ * (base, o la primera de la lista).
+ */
+function loadCurrency(store: string, monedas: Currency[], monedaBase: string): Currency {
+  const fallback = monedas.find((m) => m.code === monedaBase) ?? monedas[0];
+  const raw = readPersisted(currencyKey(store), LEGACY_CURRENCY_KEY);
+  if (raw) {
+    try {
+      const parsed: unknown = JSON.parse(raw);
+      if (typeof parsed === "object" && parsed !== null) {
+        const candidate = parsed as Currency;
+        if (candidate.code && monedas.some((m) => m.code === candidate.code)) return candidate;
+      }
+    } catch {
+      // JSON corrupto: se ignora y se usa la moneda de la tienda.
+    }
+  }
+  return fallback;
+}
+
+/**
+ * Carga el carrito persistido validando su moneda contra las monedas
+ * permitidas por la configuración de la tienda. Preserva productos y
+ * cantidades; una moneda almacenada inválida se sustituye por la de la
+ * tienda.
+ */
+function loadCart(store: string, monedas: Currency[], monedaBase: string): CartState {
+  const defaultCurrency = loadCurrency(store, monedas, monedaBase);
+  const raw = readPersisted(cartKey(store), LEGACY_CART_KEY);
+  if (raw) {
+    try {
+      const parsed: unknown = JSON.parse(raw);
+      if (typeof parsed === "object" && parsed !== null) {
+        const persisted = parsed as PersistedCart;
+        const savedCurrency = persisted.currency as Currency | undefined;
+        const currency =
+          savedCurrency?.code && monedas.some((m) => m.code === savedCurrency.code)
+            ? savedCurrency
+            : defaultCurrency;
+        return {
+          items: Array.isArray(persisted.items) ? (persisted.items as CartItem[]) : [],
+          currency,
+          isDrawerOpen: false,
+        };
+      }
+    } catch {
+      // JSON corrupto: carrito vacío con la moneda de la tienda.
+    }
   }
   return { items: [], currency: defaultCurrency, isDrawerOpen: false };
 }
@@ -132,6 +187,13 @@ function cartReducer(state: CartState, action: CartAction): CartState {
       return { ...state, isDrawerOpen: action.payload ?? !state.isDrawerOpen };
     case "cart/LOAD":
       return { ...action.payload, isDrawerOpen: state.isDrawerOpen };
+    case "cart/HYDRATE_STORE":
+      return {
+        items: action.payload.cart.items,
+        currency: action.payload.cart.currency,
+        isDrawerOpen: state.isDrawerOpen,
+        store: action.payload.store,
+      };
     default:
       return state;
   }
@@ -152,30 +214,50 @@ export const CartContext = createContext<{
 export function CartProvider({ children }: { children: React.ReactNode }) {
   // Las monedas válidas y la moneda base provienen de la configuración de la
   // tienda (fuente única de verdad), nunca de un valor fijo de módulo.
-  const { config } = useShop();
+  const { config, status } = useShop();
+  // Identidad observable: al cambiar de tienda se rehidrata el carrito de
+  // esa tienda (sus claves de almacenamiento también cambian).
+  const identity = useSyncExternalStore(subscribeShopIdentity, resolveShopIdentity);
+  const storeKey = storeKeyOf(identity.shopId);
+
   const [state, dispatch] = useReducer(cartReducer, null, (): CartState => ({
     items: [],
     currency: config.monedas.find((m) => m.code === config.monedaBase) ?? config.monedas[0],
     isDrawerOpen: false,
   }));
-  // Hidratar carrito desde localStorage una sola vez.
-  const hydratedRef = useRef(false);
+
+  // Hidratación (AUD3-04): una sola vez por tienda y SOLO cuando la
+  // configuración de la tienda está lista (`status === "ready"`). Así la
+  // moneda restaurada se valida contra las monedas reales de la tienda (no
+  // contra la moneda predeterminada) y el carrito persistido nunca se
+  // sobrescribe antes de ser leído. El marcador `state.store` evita una
+  // segunda hidratación: una selección de moneda del usuario dentro de la
+  // misma tienda (o tras un `reload`) nunca se sobrescribe. Al cambiar de
+  // identidad, `storeKey` cambia y la tienda nueva se hidrata con sus claves.
   useEffect(() => {
-    if (hydratedRef.current) return;
-    hydratedRef.current = true;
-    const saved = loadCart(config.monedas, config.monedaBase);
-    dispatch({ type: "cart/LOAD", payload: saved });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  // Persistir carrito y moneda cada cambio
+    if (status !== "ready") return;
+    if (state.store === storeKey) return;
+    dispatch({
+      type: "cart/HYDRATE_STORE",
+      payload: { store: storeKey, cart: loadCart(storeKey, config.monedas, config.monedaBase) },
+    });
+  }, [status, storeKey, config, state.store]);
+
+  // Persistir carrito y moneda en cada cambio, pero únicamente del estado que
+  // pertenece a la tienda actual (`state.store`): si la identidad cambió y la
+  // rehidratación aún no se aplica, el estado en memoria es de la tienda
+  // anterior y no debe escribirse bajo las claves nuevas (aislamiento entre
+  // tiendas).
   useEffect(() => {
+    if (state.store !== storeKey) return;
     try {
-      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify({ items: state.items, currency: state.currency }));
-      localStorage.setItem(CURRENCY_STORAGE_KEY, JSON.stringify(state.currency));
+      localStorage.setItem(cartKey(storeKey), JSON.stringify({ items: state.items, currency: state.currency }));
+      localStorage.setItem(currencyKey(storeKey), JSON.stringify(state.currency));
     } catch {
       // ignore
     }
-  }, [state.items, state.currency]);
+  }, [state.items, state.currency, state.store, storeKey]);
+
   const total = state.items.reduce((acc, item) => acc + item.price * item.quantity, 0);
   const itemCount = state.items.reduce((acc, item) => acc + item.quantity, 0);
   const addItem = useCallback(

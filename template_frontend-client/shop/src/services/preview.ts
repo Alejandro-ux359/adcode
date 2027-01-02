@@ -58,13 +58,25 @@ export function isPreviewActive(): boolean {
   return getPreviewConfig() !== null;
 }
 
+const isPlainObject = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
 /**
  * Aplica la vista previa (si existe) sobre una configuración ya validada.
- * El resultado vuelve a pasar por validación: un borrador inválido cae en
- * valores predeterminados seguros en vez de romper la presentación.
+ *
+ * Una vista previa ausente o CORRUPTA (contenido no-objeto: string, número,
+ * array, JSON mal formado) se ignora por completo: la tienda continúa con su
+ * configuración publicada en lugar de ser sustituida por valores
+ * predeterminados.
+ *
+ * Un borrador que sí es un objeto se fusiona sobre la config publicada y se
+ * valida usando ESA MISMA config publicada como base de respaldo: un campo
+ * inválido del borrador conserva el valor publicado (en vez de caer en el
+ * default del template), de modo que una preview imperfecta nunca sustituye
+ * datos publicados por una configuración vacía o predeterminada (AUD3-07).
  */
 export function applyPreviewConfig(config: ShopConfig): ShopConfig {
   const preview = getPreviewConfig();
-  if (preview === null) return config;
-  return validateShopConfig(deepMerge(config, preview)).value;
+  if (preview === null || !isPlainObject(preview)) return config;
+  return validateShopConfig(deepMerge(config, preview), config).value;
 }

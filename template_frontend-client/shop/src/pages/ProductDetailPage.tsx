@@ -5,6 +5,7 @@ import { Add, Remove, ShoppingCart, WhatsApp } from "@mui/icons-material";
 import ProductCard from "../components/products/ProductCard";
 import { useShop } from "../context/ShopContext";
 import { ErrorState, LoadingState } from "../components/common/DataStates";
+import { safeErrorMessageFor } from "../services";
 import { getPrecioVigente } from "../utils/price";
 import { formatPrice } from "../utils/formatPrice";
 import { urlPedido } from "../utils/whatsapp";
@@ -39,7 +40,12 @@ const Detalle = ({ id }: { id?: string }) => {
 
   if (status === "loading") return <LoadingState message="Cargando el producto…" />;
   if (status === "error") {
-    return <ErrorState message={error?.message} detail={error?.kind} onRetry={reload} />;
+    return (
+      <ErrorState
+        message={error ? safeErrorMessageFor(error.kind) : undefined}
+        onRetry={reload}
+      />
+    );
   }
   if (!product) {
     return (

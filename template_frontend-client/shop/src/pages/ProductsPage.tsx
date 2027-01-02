@@ -28,6 +28,7 @@ import ProductCard from "../components/products/ProductCard";
 import { useCart } from "../context/CartContext";
 import { useShop } from "../context/ShopContext";
 import { ErrorState, LoadingState } from "../components/common/DataStates";
+import { safeErrorMessageFor } from "../services";
 import OfertasCarousel from "../components/products/OfertasCarousel";
 
 const ORDENES = [
@@ -228,7 +229,12 @@ const ProductsPage = () => {
   // ---------- Estados de carga y error (fuente de datos) ----------
   if (status === "loading") return <LoadingState message="Cargando el catálogo…" />;
   if (status === "error") {
-    return <ErrorState message={error?.message} detail={error?.kind} onRetry={reload} />;
+    return (
+      <ErrorState
+        message={error ? safeErrorMessageFor(error.kind) : undefined}
+        onRetry={reload}
+      />
+    );
   }
   // ---------- Panel de filtros (escritorio y móvil) ----------
   const filtros = (

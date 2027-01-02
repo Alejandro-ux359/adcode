@@ -33,11 +33,9 @@ export function LoadingState({ message = "Cargando…" }: { message?: string }) 
 
 export function ErrorState({
   message = "No pudimos cargar la información de la tienda.",
-  detail,
   onRetry,
 }: {
   message?: string;
-  detail?: string;
   onRetry?: () => void;
 }) {
   return (
@@ -60,18 +58,6 @@ export function ErrorState({
       <Typography sx={{ color: brandPalette.textSecondary, fontSize: "0.95rem", maxWidth: 480 }}>
         {message}
       </Typography>
-      {detail && (
-        <Typography
-          sx={{
-            color: brandPalette.textMuted,
-            fontSize: "0.8rem",
-            maxWidth: 560,
-            wordBreak: "break-word",
-          }}
-        >
-          {detail}
-        </Typography>
-      )}
       {onRetry && (
         <Button
           onClick={onRetry}

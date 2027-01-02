@@ -4,14 +4,22 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import type { Category, Product } from "../types";
-import { ShopDataError } from "../services";
-import { getDataSource, loadShopData, loadShopDataSync } from "../services";
-import { applyPreviewConfig } from "../services";
-import { DEFAULT_SHOP_CONFIG } from "../services";
+import {
+  ShopDataError,
+  applyPreviewConfig,
+  getDataSource,
+  loadShopData,
+  loadShopDataSync,
+  resolveShopIdentity,
+  subscribeShopIdentity,
+  DEFAULT_SHOP_CONFIG,
+} from "../services";
 import type { ShopConfig, ShopDataStatus } from "../services";
 
 /**
@@ -30,6 +38,17 @@ import type { ShopConfig, ShopDataStatus } from "../services";
  *
  * Con la fuente mock la carga es síncrona: el estado inicial ya es `ready`
  * y no se muestra ninguna pantalla de carga innecesaria.
+ *
+ * REACTIVIDAD DE IDENTIDAD (AUD3-01): la identidad de tienda es observable
+ * (`useSyncExternalStore`). Al cambiar:
+ * - se limpian los datos y el error de la tienda anterior;
+ * - el efecto de carga se re-ejecuta con la identidad nueva (validación y
+ *   vista previa incluidas);
+ * - las solicitudes en vuelo de la tienda anterior quedan invalidadas por el
+ *   cleanup del efecto (`cancelled`), de modo que una respuesta tardía nunca
+ *   sobrescribe los datos de la nueva tienda.
+ * Tema, configuración y contenido se derivan de este contexto, por lo que se
+ * actualizan automáticamente con la nueva identidad.
  */
 
 export interface ShopContextValue {
@@ -54,19 +73,32 @@ const EMPTY_DATA = {
 
 export function ShopProvider({ children }: { children: ReactNode }) {
   const source = useMemo(() => getDataSource(), []);
+  // Identidad observable: snapshot estable garantizado por shopIdentity.
+  const identity = useSyncExternalStore(subscribeShopIdentity, resolveShopIdentity);
   // Fuente síncrona (mock): inicialización directa, sin flash de "cargando".
   const [data, setData] = useState(() => {
-    const sync = loadShopDataSync(source);
+    const sync = loadShopDataSync(source, resolveShopIdentity());
     if (!sync) return null;
     return { ...sync, config: applyPreviewConfig(sync.config) };
   });
   const [error, setError] = useState<ShopContextValue["error"]>(null);
   const [reloadToken, setReloadToken] = useState(0);
+  const identityRef = useRef(identity);
+
+  // Cambio de identidad: limpiar los datos de la tienda anterior. El efecto
+  // de carga (depende de `data` e `identity`) volverá a ejecutarse y traerá
+  // los datos validados de la nueva tienda.
+  useEffect(() => {
+    if (identityRef.current === identity) return;
+    identityRef.current = identity;
+    setData(null);
+    setError(null);
+  }, [identity]);
 
   useEffect(() => {
     if (data !== null) return;
     let cancelled = false;
-    loadShopData(source)
+    loadShopData(source, identity)
       .then((loaded) => {
         if (cancelled) return;
         setData({ ...loaded, config: applyPreviewConfig(loaded.config) });
@@ -77,13 +109,18 @@ export function ShopProvider({ children }: { children: ReactNode }) {
           err instanceof ShopDataError
             ? err
             : new ShopDataError("config", "Error inesperado al cargar los datos de la tienda.", err);
+        // Detalle técnico solo en consola para diagnóstico; la UI muestra un
+        // mensaje seguro según el tipo de error (safeErrorMessageFor).
+        console.error("[ShopContext] Error al cargar los datos de la tienda:", shopError);
         setError({ kind: shopError.kind, message: shopError.message });
         setData({ ...EMPTY_DATA });
       });
     return () => {
+      // Invalida la solicitud en vuelo: si la identidad cambió o el componente
+      // se desmontó, su respuesta se descarta y no sobrescribe datos nuevos.
       cancelled = true;
     };
-  }, [source, data, reloadToken]);
+  }, [source, data, reloadToken, identity]);
 
   const reload = useCallback(() => {
     setError(null);

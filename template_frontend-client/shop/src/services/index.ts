@@ -75,8 +75,9 @@ export function loadShopDataSync(
   return validateShopData(source.loadSync(identity));
 }
 
-export { ShopDataError } from "./errors";
-export { resolveShopIdentity } from "./shopIdentity";
+export { ShopDataError, safeErrorMessageFor } from "./errors";
+export type { ShopDataErrorKind } from "./errors";
+export { resolveShopIdentity, setShopIdentity, subscribeShopIdentity } from "./shopIdentity";
 export { applyPreviewConfig, clearPreview, getPreviewConfig, isPreviewActive, setPreviewConfig } from "./preview";
 export { DEFAULT_SHOP_CONFIG } from "./validate";
 export type {

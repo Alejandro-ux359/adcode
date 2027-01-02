@@ -11,28 +11,59 @@ import { useShop } from "../../context/ShopContext";
  * predeterminados razonables y este componente los actualiza en runtime
  * según la tienda servida (también aplica a la vista previa).
  *
+ * Regla de limpieza: si un campo no existe en la configuración actual, la
+ * etiqueta correspondiente se ELIMINA del documento (en lugar de conservar el
+ * valor de la tienda anterior). Así una tienda nunca hereda metadatos de
+ * otra. Las etiquetas se buscan antes de crearlas, nunca se duplican.
+ *
  * No renderiza nada (componente invisible).
  */
 function setMetaByName(name: string, content: string | undefined) {
-  if (!content) return;
-  let el = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
-  if (!el) {
-    el = document.createElement("meta");
-    el.name = name;
-    document.head.appendChild(el);
+  const el = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
+  if (!content) {
+    el?.remove();
+    return;
   }
-  el.content = content;
+  if (el) {
+    el.content = content;
+    return;
+  }
+  const nuevo = document.createElement("meta");
+  nuevo.name = name;
+  nuevo.content = content;
+  document.head.appendChild(nuevo);
 }
 
 function setMetaByProperty(property: string, content: string | undefined) {
-  if (!content) return;
-  let el = document.querySelector<HTMLMetaElement>(`meta[property="${property}"]`);
-  if (!el) {
-    el = document.createElement("meta");
-    el.setAttribute("property", property);
-    document.head.appendChild(el);
+  const el = document.querySelector<HTMLMetaElement>(`meta[property="${property}"]`);
+  if (!content) {
+    el?.remove();
+    return;
   }
-  el.content = content;
+  if (el) {
+    el.content = content;
+    return;
+  }
+  const nuevo = document.createElement("meta");
+  nuevo.setAttribute("property", property);
+  nuevo.content = content;
+  document.head.appendChild(nuevo);
+}
+
+function setLinkRel(rel: string, href: string | undefined) {
+  const el = document.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
+  if (!href) {
+    el?.remove();
+    return;
+  }
+  if (el) {
+    el.href = href;
+    return;
+  }
+  const nuevo = document.createElement("link");
+  nuevo.rel = rel;
+  nuevo.href = href;
+  document.head.appendChild(nuevo);
 }
 
 const LD_JSON_ID = "adcode-seo-jsonld";
@@ -48,28 +79,17 @@ export function SeoManager() {
     setMetaByName("description", descripcion);
     setMetaByProperty("og:title", titulo);
     setMetaByProperty("og:description", descripcion);
-    if (config.seo.imagen) setMetaByProperty("og:image", config.seo.imagen);
+    setMetaByProperty("og:image", config.seo.imagen);
     setMetaByProperty("og:type", "website");
 
-    // URL canónica (si la configuración la define).
-    if (config.seo.urlCanonica) {
-      let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-      if (!link) {
-        link = document.createElement("link");
-        link.rel = "canonical";
-        document.head.appendChild(link);
-      }
-      link.href = config.seo.urlCanonica;
-    }
+    // URL canónica: se elimina si la configuración actual no la define.
+    setLinkRel("canonical", config.seo.urlCanonica);
 
     // Theme-color con el acento de la tienda.
     setMetaByName("theme-color", config.colores.acento);
 
-    // Favicon con el logo de la tienda.
-    if (config.logo) {
-      const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-      if (icon) icon.href = config.logo;
-    }
+    // Favicon con el logo de la tienda; sin logo, se retira el enlace.
+    setLinkRel("icon", config.logo || undefined);
 
     // Datos estructurados LocalBusiness generados desde la configuración.
     const ldLocalBusiness = {
